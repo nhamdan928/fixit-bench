@@ -57,6 +57,14 @@ header h1 a{color:inherit;text-decoration:none}
 .hit small{display:block;color:var(--mut);font-size:14px;margin-top:3px}
 .hit .tag{display:inline-block;font-size:13px;font-weight:800;background:var(--y);color:#16181b;border-radius:4px;padding:1px 7px;margin-bottom:4px}
 .hit .go{font-weight:800;white-space:nowrap}
+.miss{border:2px dashed var(--ink);border-radius:12px;padding:16px 18px;background:var(--panel)}
+.miss h3{margin:0;font-size:22px;font-weight:850;color:var(--ink)}
+.miss p{margin:6px 0 0;font-size:16px;max-width:60ch}
+.miss .req{display:inline-block;margin-top:12px;background:var(--y);color:#16181b;font-weight:800;text-decoration:none;border:2px solid #16181b;border-radius:10px;padding:9px 16px}
+.miss .req:hover{background:#ffd54d}
+.miss .small{font-size:14px;color:var(--mut)}
+.miss.part{margin-top:8px}
+.miss.part h3{font-size:18px}
 .needbuy{display:inline-block;margin-top:6px;font-size:13px;font-weight:700;border:1.5px solid var(--ink);border-radius:4px;padding:1px 7px}
 .buy{border:2px solid var(--ink);border-radius:12px;padding:14px 18px;margin:0 0 18px;background:var(--yd)}
 .buy .bh{display:flex;align-items:center;gap:10px}
@@ -508,14 +516,20 @@ const ALL={id:'all',name:'All jobs',svg:ico('<circle cx="10" cy="10" r="6.5"/><p
 let view='ask';
 const EX={all:['The kitchen tap keeps dripping','There’s a hole in my wall','Half my outlets have no power','How much paint for my bedroom?'],plumbing:['The kitchen tap keeps dripping','Replace my bathroom faucet','I want to replace my bathroom vanity','Put in a new showerhead','The toilet won’t stop running'],electrical:['Half my outlets have no power','The light switch is broken'],construction:['I want to replace my bathroom vanity','Hang a new kitchen cabinet','There’s a hole in my wall','The bedroom door squeaks'],decorating:['Repaint my walls','Put up curtains','I want to hang a big mirror'],upkeep:['The smoke alarm keeps chirping','Change the furnace filter'],mounting:['Install shelves in the living room','Put a rod and shelf in my closet','Hang a towel bar','Mount my TV on the wall'],measuring:['How much paint for my bedroom?','I need to measure for new carpet']};
 const EXTRA={faucet:'drips drip leaking leak tap spout handle kitchen bathroom water constantly',drain:'slow draining drains standing water backed up blocked clogged smell gurgle basin hair',toilet:'running refilling hissing trickling bowl tank flush stop',caulk:'shower tub bathtub grout seal edge black mold mildew peeling gap',breaker:'power went out lights off dead outlets plugs stopped working no electricity tripped panel half',switch:'light switch broken turn flickering loose replace',drywall:'hole wall dent crack punched doorknob ding repair patch',door:'squeaks squeaky creaks creaky sticks rubs close latch hinge',picture:'hang mirror frame art painting poster nail screw heavy',measure:'size dimensions square footage how big room carpet rug paint much measure',sinkfaucet:'old ugly outdated whole entire',shower:'bathroom better',toiletseat:'potty',paint:'decorate redo freshen colours',curtain:'hanging rail',filter:'furnace dirty',smoke:'alarm going off low',vanity:'sink cabinet under bathroom whole old',cabinet:'upper cupboard kitchen bathroom',shelf:'shelves bookshelf books display wall',closet:'wardrobe clothes hanging bar',towelbar:'towels bathroom towel',tvmount:'tv screen'};
-const STOP=new Set("i my the a an to of in on and or is it its im me we our can do how want need fix help with for from at this that there what are be was has have get got keeps keep wont dont not there's bedroom kitchen bathroom living house home".split(' '));
+const STOP=new Set("i my the a an to of in on and or is it its im me we our can do how want need fix help with for from at this that there what are be was has have get got keeps keep wont dont not there's bedroom kitchen bathroom living house home really very just since yesterday today still always please now suddenly anymore lot little bit some all any hallway hall basement attic garage upstairs downstairs room big large small huge tiny theres whats heres thing stuff".split(' '));
 const stem=w=>w.length>4?w.replace(/(ing|ed|es|s|y)$/,''):w;
 const words=s=>s.toLowerCase().replace(/[’']/g,'').replace(/[^a-z0-9]+/g,' ').split(' ').filter(w=>w.length>1&&!STOP.has(w)).map(stem);
 const IDX=Object.fromEntries(G.map(g=>[g.id,{n:words(g.name),k:words(g.kw+' '+(EXTRA[g.id]||'')),b:words(g.sum+' '+g.steps.map(s=>s.t).join(' '))}]));
 const same=(a,b)=>a===b||(Math.min(a.length,b.length)>=4&&(a.startsWith(b)||b.startsWith(a)));
+const GEN=new Set(words('install installing replace replacing fix fixing repair repairing put hang hanging new change swap mount mounting upgrade broken broke up add remove make set redo build do diy job work'));
+const known=w=>G.some(g=>{const ix=IDX[g.id];return [...ix.n,...ix.k,...ix.b].some(x=>same(w,x))});
+let unknown=[];
 function rank(q,cid){
-  const qs=words(q),c=[ALL,...CATS].find(x=>x.id===cid);if(!qs.length)return [];
-  return G.map(g=>{const ix=IDX[g.id];let sc=0;for(const w of qs)sc+=ix.n.some(x=>same(w,x))?3:ix.k.some(x=>same(w,x))?2:ix.b.some(x=>same(w,x))?1:0;if(sc&&c&&cid!=='all'&&c.ids.includes(g.id))sc+=1;return {g,sc}}).filter(r=>r.sc>=2).sort((a,b)=>b.sc-a.sc).slice(0,4);
+  const qs=words(q),c=[ALL,...CATS].find(x=>x.id===cid);unknown=[];if(!qs.length)return [];
+  const core=qs.filter(w=>!GEN.has(w));unknown=core.filter(w=>!known(w));
+  const res=G.map(g=>{const ix=IDX[g.id];let sc=0,hitCore=0;for(const w of qs){const v=ix.n.some(x=>same(w,x))?3:ix.k.some(x=>same(w,x))?2:ix.b.some(x=>same(w,x))?1:0;sc+=v;if(v&&!GEN.has(w))hitCore++}if(sc&&c&&cid!=='all'&&c.ids.includes(g.id))sc+=1;return {g,sc,hitCore}}).filter(r=>r.sc>=2&&(!core.length||r.hitCore>0)).sort((a,b)=>b.sc-a.sc).slice(0,4);
+  if(res.length&&res[0].hitCore<core.length&&!unknown.length)unknown=['partial'];
+  return res;
 }
 let askCat=null;
 function renderAsk(cid){
@@ -527,11 +541,16 @@ function renderAsk(cid){
   showHits();
 }
 function hitHTML(g,best){return `<button class="hit${best?' best':''}" data-go="${g.id}"><span>${best?'<span class="tag">Best match</span><br>':''}<b>${esc(g.name)}</b><small>${esc(g.sum)}</small>${BUY[g.id]?'<span class="needbuy">Buy first: '+esc(BUY[g.id].items[0])+'</span>':''}</span><span class="go">Show me how ›</span></button>`}
+const REPO='https://github.com/nhamdan928/fixit-bench/issues/new';
+function missHTML(q,partial){
+  const url=REPO+'?title='+encodeURIComponent('Job request: '+q.slice(0,120))+'&body='+encodeURIComponent('Someone searched Fix-It Bench for:\n\n> '+q.slice(0,500)+'\n\nNo guide matched. Please add a job for this.\n\n(Anything else that would help, like the room or what went wrong:)\n');
+  return `<div class="miss${partial?' part':''}"><h3>${partial?'Not what you need? We don’t have that… yet!':'We don’t have that… yet!'}</h3><p>We’re adding new jobs all the time. Let us know what you were looking for and we’ll work on a guide for it.</p><a class="req" href="${url}" target="_blank" rel="noopener">Request this job ›</a><p class="small">Opens a short form on GitHub with your search filled in. Or try describing it another way.</p></div>`;
+}
 function showHits(){
   const q=$('#ask').value.trim();
   if(!q){$('#hits').innerHTML='';return}
   const r=rank(q,askCat);
-  $('#hits').innerHTML=r.length?`<h3>${r.length===1?'Here’s the job for that':'Here’s what fits best'}</h3>`+r.map((x,i)=>hitHTML(x.g,i===0)).join(''):'<h3>I don’t have a guide for that yet. Try describing it another way.</h3>';
+  $('#hits').innerHTML=r.length?`<h3>${r.length===1?'Here’s the job for that':'Here’s what fits best'}</h3>`+r.map((x,i)=>hitHTML(x.g,i===0)).join('')+(unknown.length?missHTML(q,true):''):missHTML(q);
 }
 function openGuide(id){go(id);try{history.replaceState(null,'','#'+id)}catch(err){}scrollTo({top:0,behavior:'smooth'})}
 function renderList(){

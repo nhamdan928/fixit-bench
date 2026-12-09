@@ -57,6 +57,16 @@ header h1 a{color:inherit;text-decoration:none}
 .hit small{display:block;color:var(--mut);font-size:14px;margin-top:3px}
 .hit .tag{display:inline-block;font-size:13px;font-weight:800;background:var(--y);color:#16181b;border-radius:4px;padding:1px 7px;margin-bottom:4px}
 .hit .go{font-weight:800;white-space:nowrap}
+.needbuy{display:inline-block;margin-top:6px;font-size:13px;font-weight:700;border:1.5px solid var(--ink);border-radius:4px;padding:1px 7px}
+.buy{border:2px solid var(--ink);border-radius:12px;padding:14px 18px;margin:0 0 18px;background:var(--yd)}
+.buy .bh{display:flex;align-items:center;gap:10px}
+.buy svg{width:26px;height:26px;fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.buy h3{margin:0;font-size:20px;font-weight:850}
+.buy p{margin:6px 0 0;font-size:15px}
+.buy ul{margin:8px 0 0;padding-left:22px;font-size:16px}
+.buy li{margin:3px 0}
+.buy .bn{max-width:70ch}
+.buy .bn b{font-weight:800}
 .gi{display:flex;gap:12px;align-items:center;text-align:left;border:0;background:none;padding:10px;border-radius:10px;cursor:pointer;min-height:44px;width:100%}
 .gi:hover{background:var(--panel)}
 .gi[aria-current=true]{background:var(--ink);color:var(--bg)}
@@ -356,8 +366,47 @@ steps:[
 {t:'Swap the battery',d:'Put in the new battery, matching + and −, and vacuum the vents to clear dust.'},
 {t:'Put it back and test',d:'Twist it back on and hold the TEST button until it sounds loudly. A chirp can carry on for a minute after a battery change.'},
 {t:'Test monthly',d:'Press TEST on every alarm once a month and change batteries yearly unless they’re sealed 10-year types.',w:'Never pull the battery to silence nuisance alarms. Use the hush button instead.'}],
-pro:['You want hard-wired alarms where there are none: that needs new wiring.','It keeps sounding with no smoke even after a new battery.']}
+pro:['You want hard-wired alarms where there are none: that needs new wiring.','It keeps sounding with no smoke even after a new battery.']},
+
+{id:'vanity',name:'Replace a bathroom vanity',kw:'vanity vanities bathroom cabinet sink base countertop top replace install new swap upgrade',time:'Half a day to a day',lvl:'Medium',cost:'$200–1,200',
+sum:'Swap the cabinet and sink top under your bathroom sink for a new one. Most of the work is disconnecting and reconnecting the plumbing and getting the cabinet level.',
+tools:['Adjustable wrench and basin wrench','Drill/driver and a hole saw or jigsaw','Level, 24 in or longer','Stud finder, tape measure and pencil','Utility knife and pry bar','Bucket, towels and a rag','Caulk gun'],
+steps:[
+{t:'Measure, then buy',d:'Measure the old vanity’s width, depth and height. Then measure where the drain and the two water valves come out of the wall or floor: distance from the floor and from one side. Common widths are 24, 30, 36 and 48 in. Check the new cabinet’s back is open or can be cut around those pipes, and that doors and drawers will clear the toilet and the bathroom door.',tip:'Buying the same width or wider means you won’t have to patch flooring or paint where the old one stood.'},
+{t:'Shut off and disconnect',d:'Close both shutoff valves and open the faucet. Unscrew the supply lines from the valves. Put a bucket under the U-shaped trap and unscrew its two slip nuts. Stuff a rag into the drain pipe in the wall to block sewer smells.'},
+{t:'Lift off the old top',d:'Cut through the caulk where the top meets the wall with a utility knife. Pry gently under the top to break the adhesive, then lift it off.',w:'Stone tops can weigh 50–100 lb. Lift with a helper and bend your knees.'},
+{t:'Remove the old cabinet',d:'Open the doors and find the screws through the back rail into the wall. Unscrew them and slide the cabinet out. Scrape off old caulk.'},
+{t:'Prep the wall and floor',d:'Patch and paint any wall that will now show, while the space is open. Find the studs and mark them on the wall just above where the new cabinet will sit.'},
+{t:'Fit the new cabinet',d:'Mark where the pipes land on the cabinet back and cut holes slightly larger with a hole saw or jigsaw. Slide it in, then shim under it until it is level side to side and front to back. Screw through the back rail into at least two studs.'},
+{t:'Fit the faucet and drain to the top',d:'Install the faucet and the pop-up drain on the new top before setting it. It’s much easier than working under the cabinet. The “Replace a kitchen or bathroom faucet” guide covers the faucet.'},
+{t:'Set the top',d:'Run a bead of silicone along the cabinet’s top edges (or the adhesive the top’s instructions call for), lower the top on and press it down. Caulk the joint between the top and the wall.'},
+{t:'Reconnect and test',d:'Pull the rag out of the drain. Connect the tailpiece to the trap (you may need an extension piece) and the supply lines to the valves. Open the valves slowly, then fill the sink and let it drain while holding a dry paper towel under every joint.'}],
+pro:['The shutoff valves are corroded or won’t close.','The pipes need to move to fit the new vanity.','The floor under the old vanity is soft or water-damaged.']},
+
+{id:'cabinet',name:'Replace a kitchen or bathroom wall cabinet',kw:'cabinet cabinets cupboard cupboards upper wall kitchen medicine hang mount install replace new swap',time:'2–4 hr',lvl:'Medium',cost:'$100–500 per cabinet',
+sum:'Take down an old upper cabinet and hang a new one, screwed securely into the studs. A board screwed to the wall holds the cabinet while you fasten it.',
+tools:['Drill/driver','Stud finder','4 ft level','Tape measure and pencil','Two clamps','A helper','Screwdriver and pry bar'],
+steps:[
+{t:'Measure, then buy',d:'Measure the space width, height and depth, plus the gap to the ceiling or range hood. Stock cabinets come in 3 in steps from 9 to 36 in wide; custom sizes can take weeks.'},
+{t:'Empty and take down the old cabinet',d:'Empty it and take off the doors and shelves to make it lighter. Have your helper hold it while you remove the screws through the back into the wall and any screws joining it to the next cabinet.',w:'Support the cabinet before removing the last screw. It drops straight down.'},
+{t:'Mark the studs and a level line',d:'Mark each stud. Draw a level line where the cabinet’s bottom will sit; the standard is 54 in from the floor, which is 18 in above a 36 in counter.'},
+{t:'Screw on a ledger board',d:'Screw a straight 1×3 or 1×4 board along the line into the studs. The cabinet rests on it while you fasten it.'},
+{t:'Lift and fasten',d:'Take the doors off the new cabinet, lift it onto the ledger and drive cabinet screws through the top and bottom back rails into at least two studs. Shim behind the back where the wall dips, and check level and plumb before the screws are fully tight.',w:'Use cabinet screws, not drywall screws. Drywall screws are brittle and can snap under the weight.'},
+{t:'Join it to its neighbours',d:'If it sits next to another cabinet, clamp the front frames flush, drill a pilot hole and screw them together.'},
+{t:'Finish up',d:'Remove the ledger and fill its screw holes. Rehang the doors; the small screws on modern hinges move a door up, down and sideways until the gaps are even.'}],
+pro:['You’re replacing all the kitchen cabinets (base cabinets involve counters and plumbing).','The wall is plaster, tile or brick.','A gas line, vent or wiring runs where the cabinet goes.']}
 ];
+const BUY={
+vanity:{items:['New vanity cabinet','Vanity top with sink (often sold with the cabinet)','Faucet, if the top doesn’t include one','Pop-up drain and two braided supply lines','Shims, 2½ in wood screws and silicone caulk'],note:'Measure the old vanity and where the pipes come out before you shop (step 1). Vanities often take 1–2 weeks to arrive, so order before you start removing anything.'},
+cabinet:{items:['New wall cabinet in the right size','2½–3 in cabinet screws','Shims and a straight 1×3 or 1×4 board'],note:'Measure the space first (step 1). Special-order cabinets can take several weeks.'},
+sinkfaucet:{items:['New faucet that fits your sink','Two braided supply lines, if not in the box'],note:'Count the holes in your sink and measure their spacing before you shop (step 1).'},
+shower:{items:['New showerhead','Thread seal tape']},
+toiletseat:{items:['New toilet seat, round or elongated'],note:'Measure the bowl first so you buy the right shape (step 1).'},
+switch:{items:['New light switch','Same type (single-pole or 3-way) and amp rating as the old one'],note:'Check the switch type first (step 1).'},
+paint:{items:['Paint and primer','Roller, brush, tray, tape and drop cloths'],note:'Measure the room first to work out how many gallons to buy (step 1).'},
+curtain:{items:['Curtain rod with brackets','Curtains']},
+filter:{items:['New filter, same size as the old one'],note:'Read the size printed on the old filter’s frame before you buy.'},
+smoke:{items:['New battery, or a new alarm if yours is 10+ years old'],note:'Check the label on the alarm for the battery type and the date it was made.'}};
 
 const ART={
 drywall:'<rect class="w" x="40" y="20" width="240" height="190" rx="2"/><path class="kt" d="M40 60H280M40 150H280" stroke-dasharray="4 6"/><path class="m" d="M128 92l14-10 18 6 16-4 8 16-6 18 6 14-14 12-18-4-16 8-12-14 4-16-10-12z" opacity=".55"/><g transform="rotate(-4 175 115)"><rect class="y" x="138" y="70" width="88" height="88" rx="3" opacity=".9"/><path class="kt" d="M138 81h88M138 92h88M138 103h88M138 114h88M138 125h88M138 136h88M138 147h88M149 70v88M160 70v88M171 70v88M182 70v88M193 70v88M204 70v88M215 70v88" opacity=".5"/><rect class="k" x="138" y="70" width="88" height="88" rx="3"/></g><path class="k" d="M128 92l14-10 18 6"/><g transform="translate(206 150) rotate(-30)"><rect class="s" x="0" y="-22" width="58" height="44" rx="3"/><path class="k" d="M0 -22h58v44H0z"/><rect class="m" x="58" y="-6" width="16" height="12"/><rect class="y" x="74" y="-9" width="50" height="18" rx="9"/><path class="k" d="M74 -9h41a9 9 0 0 1 0 18H74z"/></g><text x="52" y="44">Mesh over the hole</text><text x="52" y="198">3 thin coats, each wider</text>',
@@ -375,7 +424,9 @@ toiletseat:'<rect class="w" x="100" y="14" width="120" height="40" rx="6"/><rect
 paint:'<rect class="w" x="10" y="10" width="300" height="186"/><rect class="y" x="10" y="10" width="150" height="186" opacity=".55"/><rect class="y" x="160" y="10" width="150" height="10" opacity=".9"/><rect class="y" x="160" y="186" width="150" height="10" opacity=".9"/><rect class="bg" x="10" y="196" width="300" height="22"/><path class="k" d="M10 196h300M10 10h300v208H10z"/><path class="k" d="M164 64l16 84 16-84 16 84 16-84" stroke-dasharray="6 5"/><rect class="y" x="262" y="60" width="20" height="64" rx="8"/><rect class="k" x="262" y="60" width="20" height="64" rx="8"/><path class="k" d="M282 92h14v50h-22v20"/><rect class="r" x="268" y="160" width="12" height="32" rx="4"/><text x="22" y="104">1. Cut in edges</text><text x="22" y="124">2. Roll a W,</text><text x="22" y="144">then fill in</text><text x="22" y="40">Coat 2</text>',
 curtain:'<rect class="w" x="100" y="70" width="120" height="120"/><rect class="bg" x="110" y="80" width="100" height="100"/><path class="k" d="M100 70h120v120H100zM160 80v100M110 130h100"/><path d="M58 46h204" stroke="var(--steel)" stroke-width="5" stroke-linecap="round"/><circle class="s" cx="56" cy="46" r="6"/><circle class="s" cx="264" cy="46" r="6"/><rect class="m" x="76" y="42" width="6" height="14"/><rect class="m" x="238" y="42" width="6" height="14"/><path class="y" d="M64 50h40v164H64zM216 50h42v164h-42z" opacity=".85"/><path class="kt" d="M74 52v160M84 52v160M94 52v160M226 52v160M236 52v160M246 52v160"/><path class="kt" d="M62 26h38M62 22v8M100 22v8M266 46v24M262 46h8M262 70h8"/><text x="20" y="18">3–6 in past</text><text x="272" y="64">4–6 in</text>',
 filter:'<rect class="w" x="150" y="20" width="120" height="196"/><path class="k" d="M150 20h120v196H150z"/><path class="kt" d="M160 90h100"/><circle class="s" cx="210" cy="150" r="26"/><path class="kt" d="M210 124v52M184 150h52M192 132l36 36M228 132l-36 36"/><rect class="bg" x="20" y="120" width="126" height="60"/><path class="k" d="M20 120h126M20 180h126"/><rect class="y" x="142" y="110" width="12" height="80"/><path class="k" d="M142 110h12v80h-12z"/><path class="kt" d="M144 118h8M144 126h8M144 134h8M144 142h8M144 150h8M144 158h8M144 166h8M144 174h8M144 182h8"/><path class="k" d="M40 150h70M100 142l10 8-10 8"/><text x="176" y="60">Furnace</text><text x="30" y="110">Return air</text><text x="22" y="204">Arrow points</text><text x="22" y="220">toward furnace</text>',
-smoke:'<rect class="bg" x="0" y="0" width="320" height="30"/><path class="k" d="M0 30h320"/><rect class="w" x="100" y="30" width="120" height="28" rx="14"/><rect class="k" x="100" y="30" width="120" height="28" rx="14"/><path class="kt" d="M116 38h20M116 44h20M116 50h20M184 38h20M184 44h20M184 50h20"/><circle class="r" cx="160" cy="44" r="7"/><circle class="k" cx="160" cy="44" r="7"/><path class="k" d="M234 38q8 6 0 14M246 32q14 12 0 26"/><text x="240" y="86">Chirp?</text><rect class="s" x="136" y="110" width="12" height="10"/><rect class="s" x="172" y="110" width="12" height="10"/><rect class="y" x="120" y="120" width="80" height="44" rx="4"/><rect class="k" x="120" y="120" width="80" height="44" rx="4"/><text x="148" y="148">9 V</text><text x="14" y="96">Twist off, swap battery</text><text x="14" y="196">Replace the whole alarm</text><text x="14" y="214">after 10 years</text>'};
+smoke:'<rect class="bg" x="0" y="0" width="320" height="30"/><path class="k" d="M0 30h320"/><rect class="w" x="100" y="30" width="120" height="28" rx="14"/><rect class="k" x="100" y="30" width="120" height="28" rx="14"/><path class="kt" d="M116 38h20M116 44h20M116 50h20M184 38h20M184 44h20M184 50h20"/><circle class="r" cx="160" cy="44" r="7"/><circle class="k" cx="160" cy="44" r="7"/><path class="k" d="M234 38q8 6 0 14M246 32q14 12 0 26"/><text x="240" y="86">Chirp?</text><rect class="s" x="136" y="110" width="12" height="10"/><rect class="s" x="172" y="110" width="12" height="10"/><rect class="y" x="120" y="120" width="80" height="44" rx="4"/><rect class="k" x="120" y="120" width="80" height="44" rx="4"/><text x="148" y="148">9 V</text><text x="14" y="96">Twist off, swap battery</text><text x="14" y="196">Replace the whole alarm</text><text x="14" y="214">after 10 years</text>',
+vanity:'<path class="k" d="M20 210h280"/><rect class="w" x="70" y="100" width="180" height="110"/><path class="k" d="M70 100h180v110H70z"/><path class="kt" d="M80 120h76v80H80zM164 120h76v80h-76z"/><circle class="s" cx="148" cy="160" r="4"/><circle class="s" cx="172" cy="160" r="4"/><rect class="s" x="62" y="88" width="196" height="12" rx="2"/><ellipse class="bg" cx="160" cy="93" rx="40" ry="4"/><path d="M182 88V72h-14" fill="none" stroke="var(--steel)" stroke-width="6" stroke-linecap="round"/><path class="kt" d="M70 30h180M70 24v12M250 24v12M58 88v122M52 88h12M52 210h12"/><text x="136" y="20">Width</text><text x="4" y="152">Ht.</text><path class="y" d="M226 40h60l10 12-10 12h-60z"/><path class="k" d="M226 40h60l10 12-10 12h-60z"/><text x="230" y="57">Buy first</text><path class="kt" d="M110 150a8 8 0 1 0 16 0a8 8 0 1 0-16 0M194 150a8 8 0 1 0 16 0a8 8 0 1 0-16 0" stroke-dasharray="3 3"/><text x="84" y="226">Pipes: measure</text>',
+cabinet:'<rect class="w" x="10" y="10" width="300" height="208"/><path class="m" d="M70 10h12v186H70zM166 10h12v186h-12zM262 10h12v186h-12z" opacity=".3"/><rect class="w" x="60" y="40" width="200" height="110"/><path class="k" d="M60 40h200v110H60z"/><path class="kt" d="M68 48h88v94H68zM164 48h88v94h-88z"/><circle class="s" cx="148" cy="96" r="4"/><circle class="s" cx="172" cy="96" r="4"/><circle class="r" cx="76" cy="54" r="4"/><circle class="r" cx="76" cy="136" r="4"/><circle class="r" cx="172" cy="54" r="4"/><circle class="r" cx="172" cy="136" r="4"/><rect class="y" x="30" y="150" width="260" height="12"/><path class="k" d="M30 150h260v12H30z"/><rect class="s" x="10" y="196" width="300" height="12"/><path class="kt" d="M240 162v34M234 162h12M234 196h12"/><text x="70" y="30">Screws into studs</text><text x="30" y="184">Ledger board</text><text x="250" y="186">18 in</text>'};
 
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -388,16 +439,16 @@ let room=Object.assign({u:'ft',L:12,W:11,H:8,D:1,N:2},store.room||{});
 
 const ico=p=>`<svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
 const CATS=[
-{id:'plumbing',name:'Plumbing',svg:ico('<path d="M12 3c-4 5-6 8-6 11a6 6 0 0 0 12 0c0-3-2-6-6-11z"/>'),ids:['faucet','sinkfaucet','shower','drain','toilet','toiletseat','caulk']},
+{id:'plumbing',name:'Plumbing',svg:ico('<path d="M12 3c-4 5-6 8-6 11a6 6 0 0 0 12 0c0-3-2-6-6-11z"/>'),ids:['faucet','sinkfaucet','shower','vanity','drain','toilet','toiletseat','caulk']},
 {id:'electrical',name:'Electrical',svg:ico('<path d="M13 2L5 13h6l-1 9 8-11h-6z"/>'),ids:['breaker','switch']},
-{id:'construction',name:'Walls and carpentry',svg:ico('<path d="M4 20l9-9M10 6l3-3 8 8-3 3-2-2-2 2-4-4 2-2z"/>'),ids:['drywall','door']},
+{id:'construction',name:'Walls, cabinets and carpentry',svg:ico('<path d="M4 20l9-9M10 6l3-3 8 8-3 3-2-2-2 2-4-4 2-2z"/>'),ids:['drywall','door','vanity','cabinet']},
 {id:'decorating',name:'Painting and decorating',svg:ico('<rect x="4" y="3" width="14" height="6" rx="1"/><path d="M18 6h2v5h-8v3"/><rect x="10" y="14" width="4" height="7" rx="1"/>'),ids:['paint','picture','curtain']},
 {id:'upkeep',name:'Home upkeep',svg:ico('<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/>'),ids:['filter','smoke']},
 {id:'measuring',name:'Measuring and planning',svg:ico('<rect x="2" y="8" width="20" height="8" rx="1"/><path d="M6 8v3M10 8v4M14 8v3M18 8v4"/>'),ids:['measure']}];
 const ALL={id:'all',name:'All jobs',svg:ico('<circle cx="10" cy="10" r="6.5"/><path d="M15 15l6 6"/>'),ids:G.map(g=>g.id)};
 let view='ask';
-const EX={all:['The kitchen tap keeps dripping','There’s a hole in my wall','Half my outlets have no power','How much paint for my bedroom?'],plumbing:['The kitchen tap keeps dripping','Replace my bathroom faucet','Put in a new showerhead','The toilet won’t stop running'],electrical:['Half my outlets have no power','The light switch is broken'],construction:['There’s a hole in my wall','The bedroom door squeaks'],decorating:['Repaint my walls','Put up curtains','I want to hang a big mirror'],upkeep:['The smoke alarm keeps chirping','Change the furnace filter'],measuring:['How much paint for my bedroom?','I need to measure for new carpet']};
-const EXTRA={faucet:'drips drip leaking leak tap spout handle kitchen bathroom water constantly',drain:'slow draining drains standing water backed up blocked clogged smell gurgle basin hair',toilet:'running refilling hissing trickling bowl tank flush stop',caulk:'shower tub bathtub grout seal edge black mold mildew peeling gap',breaker:'power went out lights off dead outlets plugs stopped working no electricity tripped panel half',switch:'light switch broken turn flickering loose replace',drywall:'hole wall dent crack punched doorknob ding repair patch',door:'squeaks squeaky creaks creaky sticks rubs close latch hinge',picture:'hang mirror shelf tv frame art mount nail screw heavy',measure:'size dimensions square footage how big room carpet rug paint much measure',sinkfaucet:'old ugly outdated whole entire',shower:'bathroom better',toiletseat:'potty',paint:'decorate redo freshen colours',curtain:'hanging rail',filter:'furnace dirty',smoke:'alarm going off low'};
+const EX={all:['The kitchen tap keeps dripping','There’s a hole in my wall','Half my outlets have no power','How much paint for my bedroom?'],plumbing:['The kitchen tap keeps dripping','Replace my bathroom faucet','I want to replace my bathroom vanity','Put in a new showerhead','The toilet won’t stop running'],electrical:['Half my outlets have no power','The light switch is broken'],construction:['I want to replace my bathroom vanity','Hang a new kitchen cabinet','There’s a hole in my wall','The bedroom door squeaks'],decorating:['Repaint my walls','Put up curtains','I want to hang a big mirror'],upkeep:['The smoke alarm keeps chirping','Change the furnace filter'],measuring:['How much paint for my bedroom?','I need to measure for new carpet']};
+const EXTRA={faucet:'drips drip leaking leak tap spout handle kitchen bathroom water constantly',drain:'slow draining drains standing water backed up blocked clogged smell gurgle basin hair',toilet:'running refilling hissing trickling bowl tank flush stop',caulk:'shower tub bathtub grout seal edge black mold mildew peeling gap',breaker:'power went out lights off dead outlets plugs stopped working no electricity tripped panel half',switch:'light switch broken turn flickering loose replace',drywall:'hole wall dent crack punched doorknob ding repair patch',door:'squeaks squeaky creaks creaky sticks rubs close latch hinge',picture:'hang mirror shelf tv frame art mount nail screw heavy',measure:'size dimensions square footage how big room carpet rug paint much measure',sinkfaucet:'old ugly outdated whole entire',shower:'bathroom better',toiletseat:'potty',paint:'decorate redo freshen colours',curtain:'hanging rail',filter:'furnace dirty',smoke:'alarm going off low',vanity:'sink cabinet under bathroom whole old',cabinet:'upper cupboard kitchen bathroom'};
 const STOP=new Set("i my the a an to of in on and or is it its im me we our can do how want need fix help with for from at this that there what are be was has have get got keeps keep wont dont not there's bedroom kitchen bathroom living house home".split(' '));
 const stem=w=>w.length>4?w.replace(/(ing|ed|es|s|y)$/,''):w;
 const words=s=>s.toLowerCase().replace(/[’']/g,'').replace(/[^a-z0-9]+/g,' ').split(' ').filter(w=>w.length>1&&!STOP.has(w)).map(stem);
@@ -416,7 +467,7 @@ function renderAsk(cid){
   <div class="hits" id="hits"></div></div>`;
   showHits();
 }
-function hitHTML(g,best){return `<button class="hit${best?' best':''}" data-go="${g.id}"><span>${best?'<span class="tag">Best match</span><br>':''}<b>${esc(g.name)}</b><small>${esc(g.sum)}</small></span><span class="go">Show me how ›</span></button>`}
+function hitHTML(g,best){return `<button class="hit${best?' best':''}" data-go="${g.id}"><span>${best?'<span class="tag">Best match</span><br>':''}<b>${esc(g.name)}</b><small>${esc(g.sum)}</small>${BUY[g.id]?'<span class="needbuy">Buy first: '+esc(BUY[g.id].items[0])+'</span>':''}</span><span class="go">Show me how ›</span></button>`}
 function showHits(){
   const q=$('#ask').value.trim();
   if(!q){$('#hits').innerHTML='';return}
@@ -437,6 +488,7 @@ function renderGuide(){
   $('#main').innerHTML=`
   <div class="top"><div><h2>${esc(g.name)}</h2><p>${esc(g.sum)}</p></div>
   <div class="facts"><div class="fact"><small>Time</small><b>${esc(g.time)}</b></div><div class="fact"><small>Skill</small><b>${esc(g.lvl)}</b></div><div class="fact"><small>Cost</small><b>${esc(g.cost)}</b></div></div></div>
+  ${BUY[g.id]?buyHTML(BUY[g.id]):''}
   <div class="hero">${pic}${side}</div>
   ${g.id==='measure'?toolsHTML(g,s):''}
   <div class="tape"><div class="blade" aria-hidden="true"><i style="width:${pct}%"></i></div><output>${done.size} of ${g.steps.length} steps</output>${done.size?'<button class="reset" id="rs">Start over</button>':''}</div>
@@ -446,6 +498,7 @@ function renderGuide(){
   if(g.id==='measure'){calc();planObs.disconnect();planObs.observe($('#plan'));requestAnimationFrame(drawPlan)}
 }
 
+function buyHTML(b){return `<section class="buy" aria-label="Buy before you start"><div class="bh"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h3l2.5 11h10l2-8H7.2"/><circle cx="10" cy="19.5" r="1.5"/><circle cx="17" cy="19.5" r="1.5"/></svg><h3>Buy before you start</h3></div><p>This job needs parts you’ll have to buy first.</p><ul>${b.items.map(i=>`<li>${esc(i)}</li>`).join('')}</ul>${b.note?`<p class="bn"><b>Before you shop:</b> ${esc(b.note)}</p>`:''}</section>`}
 function toolsHTML(g,s){return `<div class="panel"><h3>Tools and materials</h3><ul class="tools">${g.tools.map((t,i)=>`<li><label><input type="checkbox" data-t="${i}"${s.t.includes(i)?' checked':''}><span>${esc(t)}</span></label></li>`).join('')}</ul></div>`}
 
 function calcHTML(){

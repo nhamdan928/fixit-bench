@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: fixit-bench
+    runtime: static
+    buildCommand: ""
+    staticPublishPath: .

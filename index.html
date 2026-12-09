@@ -323,11 +323,10 @@ function renderAsk(cid){
 }
 function hitHTML(g,best){return `<button class="hit${best?' best':''}" data-go="${g.id}"><span>${best?'<span class="tag">Best match</span><br>':''}<b>${esc(g.name)}</b><small>${esc(g.sum)}</small></span><span class="go">Show me how ›</span></button>`}
 function showHits(){
-  const q=$('#ask').value.trim(),c=[ALL,...CATS].find(x=>x.id===askCat),all=c.ids.map(id=>G.find(g=>g.id===id));
-  if(!q&&askCat==='all'){$('#hits').innerHTML='';return}
-  if(!q){$('#hits').innerHTML=`<h3>${askCat==='all'?'Everything I can help with':esc(c.name)+' jobs'}</h3>`+all.map(g=>hitHTML(g,false)).join('');return}
+  const q=$('#ask').value.trim();
+  if(!q){$('#hits').innerHTML='';return}
   const r=rank(q,askCat);
-  $('#hits').innerHTML=r.length?`<h3>${r.length===1?'Here’s the job for that':'Here’s what fits best'}</h3>`+r.map((x,i)=>hitHTML(x.g,i===0)).join(''):(askCat==='all'?'<h3>I don’t have a guide for that yet. Try describing it another way.</h3>':`<h3>I don’t have a guide for that yet. Here’s what I can help with in ${esc(c.name.toLowerCase())}:</h3>`+all.map(g=>hitHTML(g,false)).join(''));
+  $('#hits').innerHTML=r.length?`<h3>${r.length===1?'Here’s the job for that':'Here’s what fits best'}</h3>`+r.map((x,i)=>hitHTML(x.g,i===0)).join(''):'<h3>I don’t have a guide for that yet. Try describing it another way.</h3>';
 }
 function openGuide(id){go(id);try{history.replaceState(null,'','#'+id)}catch(err){}scrollTo({top:0,behavior:'smooth'})}
 function renderList(){

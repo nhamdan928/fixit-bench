@@ -3,7 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Fix-It Bench</title>
+<title>Fix-It Bench: step-by-step home repair guides</title>
+<meta name="description" content="Plain-English, step-by-step guides for small jobs around the house: fix a leaky faucet, patch drywall, replace a vanity, hang shelves and more. Describe the problem and get the right guide.">
+<link rel="canonical" href="https://fixit-bench.onrender.com/">
+<meta name="fixit-root" content="https://fixit-bench.onrender.com">
 <meta name="claude:search" content="A home repair guide app with step-by-step instructions for everyday handy work, grouped into plumbing, electrical, walls and carpentry, and measuring. It opens on a search page where you describe your problem in plain words and it matches you to the right guide; categories narrow the search. Guides coverpatching drywall, fixing a leaky faucet, resetting a breaker, replacing a light switch, measuring a room, unclogging a sink, fixing a running toilet and more. Each guide has a drawing, a tools checklist, steps you tick off on a tape-measure progress bar, and a room measuring calculator. Like a DIY handbook or home maintenance manual in tape-measure yellow.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -25,7 +28,7 @@ h1,h2,h3{font-stretch:115%;letter-spacing:-.02em;line-height:1.05;margin:0}
 button,input,select{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--red);outline-offset:2px}
 header{background:var(--y);color:#16181b;padding:22px max(5vw,16px) 18px;display:flex;flex-wrap:wrap;gap:14px 28px;align-items:end;justify-content:space-between;background-image:repeating-linear-gradient(90deg,#16181b 0 2px,transparent 2px 24px),repeating-linear-gradient(90deg,#16181b 0 1px,transparent 1px 6px);background-size:100% 14px,100% 7px;background-repeat:no-repeat;background-position:0 100%,0 100%}
-header h1{font-size:clamp(34px,5vw,50px);font-weight:900;font-stretch:125%}
+header .logo{margin:0;line-height:1.05;letter-spacing:-.02em;font-size:clamp(34px,5vw,50px);font-weight:900;font-stretch:125%}
 header p{margin:4px 0 0;font-size:16px;max-width:46ch}
 .search{position:relative;flex:0 1 340px;margin-bottom:14px}
 .search input{width:100%;height:46px;border:2px solid #16181b;border-radius:8px;background:#fff;color:#16181b;padding:0 14px 0 40px;font-size:16px}
@@ -36,12 +39,22 @@ header p{margin:4px 0 0;font-size:16px;max-width:46ch}
 .list{display:flex;flex-wrap:wrap;gap:8px}
 .cat{display:flex;align-items:center;gap:10px;border:1.5px solid var(--line);background:var(--bg);padding:6px 14px 6px 6px;border-radius:12px;min-height:48px;cursor:pointer;text-align:left;font-weight:700;font-size:16px}
 .cat:hover{border-color:var(--ink)}
+footer{max-width:1180px;margin:0 auto;padding:10px max(4vw,16px) 40px;font-size:14px;color:var(--mut)}
+footer a{color:var(--mut)}
+.related{margin-top:28px}
+.related h3{font-size:20px;font-weight:850;margin-bottom:10px}
+.related ul{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.related a{display:inline-block;border:1.5px solid var(--line);border-radius:10px;padding:8px 12px;color:var(--ink);text-decoration:none;font-weight:700}
+.related a:hover{border-color:var(--ink)}
+.allg h1{font-size:clamp(32px,4.4vw,48px);font-weight:850;margin-bottom:8px}
+.allg h2{font-size:22px;font-weight:850;margin:26px 0 10px}
+.allg .lead a{color:var(--ink);font-weight:700}
 .back{border:0;background:none;padding:0;margin:0 0 14px;font-weight:700;font-size:16px;cursor:pointer;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 .cat .ic svg{width:20px;height:20px;fill:none;stroke:#16181b;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
 .cat[aria-current=true]{background:var(--ink);color:var(--bg)}
-header h1 a{color:inherit;text-decoration:none}
+header .logo a{color:inherit;text-decoration:none}
 .ask{max-width:780px;padding-top:clamp(8px,3vw,40px)}
-.ask h2{font-size:clamp(36px,5vw,52px);font-weight:850}
+.ask h1{font-size:clamp(36px,5vw,52px);font-weight:850}
 .ask .lead{color:var(--mut);font-size:17px;margin:10px 0 18px;max-width:60ch}
 .askbox{position:relative;display:block}
 .askbox input{width:100%;height:60px;border:2.5px solid var(--ink);border-radius:12px;padding:0 16px 0 52px;font-size:18px;background:var(--bg)}
@@ -88,7 +101,7 @@ header h1 a{color:inherit;text-decoration:none}
 .empty{color:var(--mut);padding:10px;font-size:15px}
 main{padding:26px max(4vw,16px) 60px}
 .top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between;margin-bottom:18px}
-.top h2{font-size:clamp(32px,4.4vw,48px);font-weight:850;text-wrap:balance;max-width:18ch}
+.top h1{font-size:clamp(32px,4.4vw,48px);font-weight:850;text-wrap:balance;max-width:18ch}
 .top p{margin:8px 0 0;color:var(--mut);max-width:60ch;font-size:17px}
 .facts{display:flex;gap:8px;flex-wrap:wrap}
 .fact{border:1.5px solid var(--ink);border-radius:8px;padding:6px 12px;line-height:1.2}
@@ -147,20 +160,21 @@ svg .bg{fill:var(--panel)}
 svg text{fill:var(--ink);font:600 14px Archivo,system-ui,sans-serif;paint-order:stroke;stroke:var(--panel);stroke-width:4px}
 @media(max-width:600px){.list{gap:6px}.cat{font-size:14px;min-height:40px;padding:4px 10px 4px 4px;gap:7px;border-radius:10px}.cat .ic{width:28px;height:28px;border-radius:7px}.cat .ic svg{width:17px;height:17px}}
 @media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}.fig{min-height:260px}}
-@media(max-width:600px){.hit{grid-template-columns:minmax(0,1fr)}header{padding-top:16px}.search{flex-basis:100%}.step{grid-template-columns:46px minmax(0,1fr);gap:4px 10px}.top h2{max-width:none}}
+@media(max-width:600px){.hit{grid-template-columns:minmax(0,1fr)}header{padding-top:16px}.search{flex-basis:100%}.step{grid-template-columns:46px minmax(0,1fr);gap:4px 10px}.top h1{max-width:none}}
 @media(prefers-reduced-motion:reduce){.blade i{transition:none}}
 </style>
 </head>
 <body>
 <header>
   <div>
-    <h1><a href="#" id="home">Fix-It Bench</a></h1>
+    <div class="logo"><a href="#" id="home">Fix-It Bench</a></div>
     <p>Step-by-step instructions for small jobs around the house. Tell it what’s wrong, gather the tools, tick off each step.</p>
   </div>
 </header>
 <div class="wrap">
   <main id="main" aria-live="polite"></main>
 </div>
+<footer><a href="/guides/" id="allg">Browse all guides</a></footer>
 <script>
 {
 const G=[
@@ -534,9 +548,12 @@ function rank(q,cid){
   return res;
 }
 let askCat=null;
+const ROOT=(document.querySelector('meta[name="fixit-root"]')||{}).content;
+const PATHS=!!ROOT&&location.origin===ROOT;
+const gurl=id=>PATHS?'/guides/'+id+'/':'#'+id;
 function renderAsk(cid){
-  askCat=cid;view='ask';const c=[ALL,...CATS].find(x=>x.id===cid);
-  $('#main').innerHTML=`<div class="ask"><h2>What can I do for you?</h2><p class="lead">Tell me what’s wrong in your own words and I’ll find the right ${cid==='all'?'':esc(c.name.toLowerCase())+' '}guide.</p>
+  askCat=cid;view='ask';try{sessionStorage.setItem('fixit-cat',cid)}catch(e){}const c=[ALL,...CATS].find(x=>x.id===cid);
+  $('#main').innerHTML=`<div class="ask"><h1>What can I do for you?</h1><p class="lead">Tell me what’s wrong in your own words and I’ll find the right ${cid==='all'?'':esc(c.name.toLowerCase())+' '}guide.</p>
   <label class="askbox" for="ask"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l6 6"/></svg><input id="ask" type="search" autocomplete="off" placeholder="${cid==='all'?'Describe what needs fixing':'e.g. '+esc(EX[cid][0].toLowerCase())}" aria-label="Describe what you want to do"></label>
   ${cid==='all'?'':`<div class="ex">${EX[cid].map(e=>`<button data-ex="${esc(e)}">${esc(e)}</button>`).join('')}</div>`}
   <div class="hits" id="hits"></div>
@@ -556,17 +573,23 @@ function showHits(){
   const r=rank(q,askCat);
   $('#hits').innerHTML=r.length?`<h3>${r.length===1?'Here’s the job for that':'Here’s what fits best'}</h3>`+r.map((x,i)=>hitHTML(x.g,i===0)).join('')+(unknown.length?missHTML(q,true):''):missHTML(q);
 }
-function openGuide(id){go(id);try{history.replaceState(null,'','#'+id)}catch(err){}scrollTo({top:0,behavior:'smooth'})}
+function openGuide(id){if(PATHS){location.href=gurl(id);return}go(id);try{history.replaceState(null,'','#'+id)}catch(err){}scrollTo({top:0,behavior:'smooth'})}
 function catsHTML(act){return [ALL,...CATS].map(c=>`<button class="cat" data-c="${c.id}" aria-current="${c.id===act}"><span class="ic">${c.svg}</span><span>${c.name}</span></button>`).join('')}
 
 function renderGuide(){
-  const g=cur,s=st(g.id),done=new Set(s.s),next=g.steps.findIndex((_,i)=>!done.has(i));
+  const g=cur,s=st(g.id);
+  $('#main').innerHTML=guideHTML(g,s);
+  if(g.id==='measure'){calc();planObs.disconnect();planObs.observe($('#plan'));requestAnimationFrame(drawPlan)}
+}
+function guideHTML(g,s){
+  const done=new Set(s.s),next=g.steps.findIndex((_,i)=>!done.has(i));
   const pct=Math.round(done.size/g.steps.length*100);
   const pic=g.id==='measure'?`<div class="fig" id="plan"><svg aria-label="Floor plan of your room"></svg></div>`:`<div class="fig"><svg viewBox="0 0 320 228" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Drawing: ${esc(g.name)}">${ART[g.id]}</svg></div>`;
   const side=g.id==='measure'?calcHTML():toolsHTML(g,s);
-  $('#main').innerHTML=`
+  const cat=CATS.find(c=>c.ids.includes(g.id)),rel=cat?cat.ids.filter(i=>i!==g.id):[];
+  return `
   <button class="back" data-back>‹ Back to search</button>
-  <div class="top"><div><h2>${esc(g.name)}</h2><p>${esc(g.sum)}</p></div>
+  <div class="top"><div><h1>${esc(g.name)}</h1><p>${esc(g.sum)}</p></div>
   <div class="facts"><div class="fact"><small>Time</small><b>${esc(g.time)}</b></div><div class="fact"><small>Skill</small><b>${esc(g.lvl)}</b></div><div class="fact"><small>Cost</small><b>${esc(g.cost)}</b></div></div></div>
   ${BUY[g.id]?buyHTML(BUY[g.id]):''}
   <div class="hero">${pic}${side}</div>
@@ -574,8 +597,8 @@ function renderGuide(){
   <div class="tape"><div class="blade" aria-hidden="true"><i style="width:${pct}%"></i></div><output>${done.size} of ${g.steps.length} steps</output>${done.size?'<button class="reset" id="rs">Start over</button>':''}</div>
   <ol class="steps">${g.steps.map((x,i)=>`<li class="step${done.has(i)?' done':''}${i===next?' now':''}"><button data-i="${i}" aria-pressed="${done.has(i)}" aria-label="Mark step ${i+1} ${done.has(i)?'not done':'done'}">${done.has(i)?'✓':i+1}</button><div><h4>${esc(x.t)}</h4><p>${esc(x.d)}</p>${x.tip?`<div class="note"><b>Tip:</b> ${esc(x.tip)}</div>`:''}${x.w?`<div class="note w"><b>Safety:</b> ${esc(x.w)}</div>`:''}</div></li>`).join('')}</ol>
   ${next===-1?'<p class="note"><b>All done.</b> Clean up, put the tools away, and enjoy the fix.</p>':''}
-  <div class="pro"><h3>Call a pro if</h3><ul>${g.pro.map(p=>`<li>${esc(p)}</li>`).join('')}</ul></div>`;
-  if(g.id==='measure'){calc();planObs.disconnect();planObs.observe($('#plan'));requestAnimationFrame(drawPlan)}
+  <div class="pro"><h3>Call a pro if</h3><ul>${g.pro.map(p=>`<li>${esc(p)}</li>`).join('')}</ul></div>
+  ${rel.length?`<nav class="related" aria-label="Related guides"><h3>More ${esc(cat.name.toLowerCase())} jobs</h3><ul>${rel.map(i=>{const r=G.find(x=>x.id===i);return `<li><a href="${gurl(i)}" data-go="${i}">${esc(r.name)}</a></li>`}).join('')}</ul></nav>`:''}`;
 }
 
 function buyHTML(b){return `<section class="buy" aria-label="Buy before you start"><div class="bh"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h3l2.5 11h10l2-8H7.2"/><circle cx="10" cy="19.5" r="1.5"/><circle cx="17" cy="19.5" r="1.5"/></svg><h3>Buy before you start</h3></div><p>This job needs parts you’ll have to buy first.</p><ul>${b.items.map(i=>`<li>${esc(i)}</li>`).join('')}</ul>${b.note?`<p class="bn"><b>Before you shop:</b> ${esc(b.note)}</p>`:''}</section>`}
@@ -619,15 +642,24 @@ const planObs=new ResizeObserver(drawPlan);
 
 function go(id){cur=G.find(g=>g.id===id)||G[0];view='guide';renderGuide()}
 function home(cid){renderAsk(cid)}
-function route(){const h=location.hash.slice(1);G.some(g=>g.id===h)?go(h):home('all')}
+function route(){
+  const h=location.hash.slice(1),m=$('#main');
+  if(h.startsWith('cat-')&&[ALL,...CATS].some(c=>'cat-'+c.id===h)){home(h.slice(4));return}
+  if(G.some(g=>g.id===h)){if(PATHS&&m.dataset.guide!==h){location.replace(gurl(h));return}go(h);return}
+  if(m.dataset.static)return;
+  if(m.dataset.guide){go(m.dataset.guide);return}
+  home('all');
+}
 
-$('#home').addEventListener('click',e=>{e.preventDefault();home('all');try{history.replaceState(null,'',location.pathname+location.search)}catch(err){}scrollTo({top:0})});
+if(!PATHS){const a=$('#allg');a&&(a.parentNode.hidden=true)}
+$('#home').addEventListener('click',e=>{if(PATHS&&($('#main').dataset.guide||$('#main').dataset.static))return;e.preventDefault();home('all');try{history.replaceState(null,'',location.pathname+location.search)}catch(err){}scrollTo({top:0})});
 window.addEventListener('hashchange',route);
 $('#main').addEventListener('click',e=>{
   const c=e.target.closest('.cat');if(c){home(c.dataset.c);const nb=document.querySelector(`.cat[data-c="${c.dataset.c}"]`);nb&&nb.focus({preventScroll:true});return}
+  if(e.target.closest('[data-back]')&&PATHS){let c='all';try{c=sessionStorage.getItem('fixit-cat')||'all'}catch(err){}location.href='/'+(c!=='all'?'#cat-'+c:'');return}
   if(e.target.closest('[data-back]')){home(askCat||'all');try{history.replaceState(null,'',location.pathname+location.search)}catch(err){}scrollTo({top:0});return}
   const ex=e.target.closest('[data-ex]');if(ex){$('#ask').value=ex.dataset.ex;showHits();return}
-  const h=e.target.closest('[data-go]');if(h){openGuide(h.dataset.go);return}
+  const h=e.target.closest('[data-go]');if(h){if(PATHS&&h.tagName==='A')return;e.preventDefault();openGuide(h.dataset.go);return}
   const b=e.target.closest('.step button');
   if(b){const s=st(cur.id),i=+b.dataset.i,k=s.s.indexOf(i);k<0?s.s.push(i):s.s.splice(k,1);save();renderGuide();const nb=document.querySelector(`.step button[data-i="${i}"]`);nb&&nb.focus();return}
   if(e.target.id==='rs'){st(cur.id).s=[];save();renderGuide();return}

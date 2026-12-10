@@ -5,15 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How to replace a kitchen or bathroom wall cabinet: step-by-step guide | Fix-It Bench</title>
 <meta name="description" content="Take down an old upper cabinet and hang a new one, screwed securely into the studs. A board screwed to the wall holds the cabinet while you fasten it.">
-<link rel="canonical" href="https://fixit-bench.onrender.com/guides/cabinet/">
+<link rel="canonical" href="https://fixitbench.org/guides/cabinet/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Fix-It Bench">
 <meta property="og:title" content="How to replace a kitchen or bathroom wall cabinet: step-by-step guide | Fix-It Bench">
 <meta property="og:description" content="Take down an old upper cabinet and hang a new one, screwed securely into the studs. A board screwed to the wall holds the cabinet while you fasten it.">
-<meta property="og:url" content="https://fixit-bench.onrender.com/guides/cabinet/">
+<meta property="og:url" content="https://fixitbench.org/guides/cabinet/">
 <meta name="twitter:card" content="summary">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "Replace a kitchen or bathroom wall cabinet", "description": "Take down an old upper cabinet and hang a new one, screwed securely into the studs. A board screwed to the wall holds the cabinet while you fasten it.", "tool": [{"@type": "HowToTool", "name": "Drill/driver"}, {"@type": "HowToTool", "name": "Stud finder"}, {"@type": "HowToTool", "name": "4 ft level"}, {"@type": "HowToTool", "name": "Tape measure and pencil"}, {"@type": "HowToTool", "name": "Two clamps"}, {"@type": "HowToTool", "name": "A helper"}, {"@type": "HowToTool", "name": "Screwdriver and pry bar"}], "supply": [{"@type": "HowToSupply", "name": "New wall cabinet in the right size"}, {"@type": "HowToSupply", "name": "2½–3 in cabinet screws"}, {"@type": "HowToSupply", "name": "Shims and a straight 1×3 or 1×4 board"}], "step": [{"@type": "HowToStep", "position": 1, "name": "Measure, then buy", "text": "Measure the space width, height and depth, plus the gap to the ceiling or range hood. Stock cabinets come in 3 in steps from 9 to 36 in wide; custom sizes can take weeks."}, {"@type": "HowToStep", "position": 2, "name": "Empty and take down the old cabinet", "text": "Empty it and take off the doors and shelves to make it lighter. Have your helper hold it while you remove the screws through the back into the wall and any screws joining it to the next cabinet."}, {"@type": "HowToStep", "position": 3, "name": "Mark the studs and a level line", "text": "Mark each stud. Draw a level line where the cabinet’s bottom will sit; the standard is 54 in from the floor, which is 18 in above a 36 in counter."}, {"@type": "HowToStep", "position": 4, "name": "Screw on a ledger board", "text": "Screw a straight 1×3 or 1×4 board along the line into the studs. The cabinet rests on it while you fasten it."}, {"@type": "HowToStep", "position": 5, "name": "Lift and fasten", "text": "Take the doors off the new cabinet, lift it onto the ledger and drive cabinet screws through the top and bottom back rails into at least two studs. Shim behind the back where the wall dips, and check level and plumb before the screws are fully tight."}, {"@type": "HowToStep", "position": 6, "name": "Join it to its neighbours", "text": "If it sits next to another cabinet, clamp the front frames flush, drill a pilot hole and screw them together."}, {"@type": "HowToStep", "position": 7, "name": "Finish up", "text": "Remove the ledger and fill its screw holes. Rehang the doors; the small screws on modern hinges move a door up, down and sideways until the gaps are even."}]}</script>
-<meta name="fixit-root" content="https://fixit-bench.onrender.com">
+<meta name="fixit-root" content="https://fixitbench.org">
 <meta name="claude:search" content="A home repair guide app with step-by-step instructions for everyday handy work, grouped into plumbing, electrical, walls and carpentry, and measuring. It opens on a search page where you describe your problem in plain words and it matches you to the right guide; categories narrow the search. Guides coverpatching drywall, fixing a leaky faucet, resetting a breaker, replacing a light switch, measuring a room, unclogging a sink, fixing a running toilet and more. Each guide has a drawing, a tools checklist, steps you tick off on a tape-measure progress bar, and a room measuring calculator. Like a DIY handbook or home maintenance manual in tape-measure yellow.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1005,6 +1005,7 @@ function rank(q,cid){
 let askCat=null;
 const ROOT=(document.querySelector('meta[name="fixit-root"]')||{}).content;
 const PATHS=!!ROOT&&location.origin===ROOT;
+if(ROOT&&location.hostname==='fixit-bench.onrender.com')location.replace(ROOT+location.pathname+location.search+location.hash);
 const gurl=id=>PATHS?'/guides/'+id+'/':'#'+id;
 const prourl=id=>PATHS?'/find-a-pro/?job='+id:'#pros-'+id;
 const partnerurl=PATHS?'/become-a-pro/':'#become-pro';

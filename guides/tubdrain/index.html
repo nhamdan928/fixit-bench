@@ -5,15 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How to unclog a bathtub or shower drain: step-by-step guide | Fix-It Bench</title>
 <meta name="description" content="Clear the hair that slows most tub and shower drains by cleaning the stopper and fishing the drain with a plastic drain tool.">
-<link rel="canonical" href="https://fixit-bench.onrender.com/guides/tubdrain/">
+<link rel="canonical" href="https://fixitbench.org/guides/tubdrain/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Fix-It Bench">
 <meta property="og:title" content="How to unclog a bathtub or shower drain: step-by-step guide | Fix-It Bench">
 <meta property="og:description" content="Clear the hair that slows most tub and shower drains by cleaning the stopper and fishing the drain with a plastic drain tool.">
-<meta property="og:url" content="https://fixit-bench.onrender.com/guides/tubdrain/">
+<meta property="og:url" content="https://fixitbench.org/guides/tubdrain/">
 <meta name="twitter:card" content="summary">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "Unclog a bathtub or shower drain", "description": "Clear the hair that slows most tub and shower drains by cleaning the stopper and fishing the drain with a plastic drain tool.", "tool": [{"@type": "HowToTool", "name": "Screwdriver"}, {"@type": "HowToTool", "name": "Plastic drain-cleaning tool (zip strip)"}, {"@type": "HowToTool", "name": "Needle-nose pliers"}, {"@type": "HowToTool", "name": "Rubber gloves"}, {"@type": "HowToTool", "name": "Flashlight"}], "supply": [], "step": [{"@type": "HowToStep", "position": 1, "name": "Take out the stopper or cover", "text": "Most stoppers unscrew counter-clockwise or lift out. A push-to-close stopper unscrews from its cap. A shower usually has a strainer held by one screw."}, {"@type": "HowToStep", "position": 2, "name": "Pull out the hair", "text": "Pull the hair off the stopper or strainer with pliers. Shine a light down the drain and pull out what you can reach."}, {"@type": "HowToStep", "position": 3, "name": "Fish the drain", "text": "Push the plastic drain tool down as far as it goes, then pull it out slowly. Its barbs catch hair. Repeat until it comes out clean."}, {"@type": "HowToStep", "position": 4, "name": "Clean the lever stopper (tubs with a lever)", "text": "If the tub has a lever on the overflow plate, unscrew the plate and pull the linkage out. Clean the hair off it and refit it."}, {"@type": "HowToStep", "position": 5, "name": "Flush with hot water", "text": "Run hot water for a minute. A kettle of hot (not boiling) water helps clear soap scum."}, {"@type": "HowToStep", "position": 6, "name": "Refit and prevent", "text": "Put the stopper back and set a hair catcher over the drain to keep it clear."}]}</script>
-<meta name="fixit-root" content="https://fixit-bench.onrender.com">
+<meta name="fixit-root" content="https://fixitbench.org">
 <meta name="claude:search" content="A home repair guide app with step-by-step instructions for everyday handy work, grouped into plumbing, electrical, walls and carpentry, and measuring. It opens on a search page where you describe your problem in plain words and it matches you to the right guide; categories narrow the search. Guides coverpatching drywall, fixing a leaky faucet, resetting a breaker, replacing a light switch, measuring a room, unclogging a sink, fixing a running toilet and more. Each guide has a drawing, a tools checklist, steps you tick off on a tape-measure progress bar, and a room measuring calculator. Like a DIY handbook or home maintenance manual in tape-measure yellow.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1005,6 +1005,7 @@ function rank(q,cid){
 let askCat=null;
 const ROOT=(document.querySelector('meta[name="fixit-root"]')||{}).content;
 const PATHS=!!ROOT&&location.origin===ROOT;
+if(ROOT&&location.hostname==='fixit-bench.onrender.com')location.replace(ROOT+location.pathname+location.search+location.hash);
 const gurl=id=>PATHS?'/guides/'+id+'/':'#'+id;
 const prourl=id=>PATHS?'/find-a-pro/?job='+id:'#pros-'+id;
 const partnerurl=PATHS?'/become-a-pro/':'#become-pro';

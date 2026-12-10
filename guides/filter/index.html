@@ -5,15 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How to change the furnace or AC filter: step-by-step guide | Fix-It Bench</title>
 <meta name="description" content="A clean filter keeps the air cleaner and helps your heating and cooling run efficiently. It takes five minutes.">
-<link rel="canonical" href="https://fixit-bench.onrender.com/guides/filter/">
+<link rel="canonical" href="https://fixitbench.org/guides/filter/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Fix-It Bench">
 <meta property="og:title" content="How to change the furnace or AC filter: step-by-step guide | Fix-It Bench">
 <meta property="og:description" content="A clean filter keeps the air cleaner and helps your heating and cooling run efficiently. It takes five minutes.">
-<meta property="og:url" content="https://fixit-bench.onrender.com/guides/filter/">
+<meta property="og:url" content="https://fixitbench.org/guides/filter/">
 <meta name="twitter:card" content="summary">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "Change the furnace or AC filter", "description": "A clean filter keeps the air cleaner and helps your heating and cooling run efficiently. It takes five minutes.", "tool": [{"@type": "HowToTool", "name": "New filter, same size as the old one"}, {"@type": "HowToTool", "name": "Flashlight"}, {"@type": "HowToTool", "name": "Vacuum (optional)"}, {"@type": "HowToTool", "name": "Marker"}], "supply": [{"@type": "HowToSupply", "name": "New filter, same size as the old one"}], "step": [{"@type": "HowToStep", "position": 1, "name": "Find the filter", "text": "It slides into a slot where the big return duct meets the furnace or air handler, or sits behind a large grille on a wall or ceiling held by latches or two screws."}, {"@type": "HowToStep", "position": 2, "name": "Turn the system off", "text": "Switch the thermostat off so it doesn’t pull dust through while the filter is out."}, {"@type": "HowToStep", "position": 3, "name": "Read the size and arrow", "text": "The size is printed on the frame, such as 16×25×1. Note which way the airflow arrow points. A MERV 8–11 filter suits most homes; very high ratings can choke airflow on some systems."}, {"@type": "HowToStep", "position": 4, "name": "Swap it", "text": "Slide the old filter out and vacuum the dust around the slot. Slide the new one in with the arrow pointing toward the furnace, the way the air flows."}, {"@type": "HowToStep", "position": 5, "name": "Turn it back on and set a reminder", "text": "Switch the thermostat back on. Change the filter every 1–3 months, more often with pets or allergies."}]}</script>
-<meta name="fixit-root" content="https://fixit-bench.onrender.com">
+<meta name="fixit-root" content="https://fixitbench.org">
 <meta name="claude:search" content="A home repair guide app with step-by-step instructions for everyday handy work, grouped into plumbing, electrical, walls and carpentry, and measuring. It opens on a search page where you describe your problem in plain words and it matches you to the right guide; categories narrow the search. Guides coverpatching drywall, fixing a leaky faucet, resetting a breaker, replacing a light switch, measuring a room, unclogging a sink, fixing a running toilet and more. Each guide has a drawing, a tools checklist, steps you tick off on a tape-measure progress bar, and a room measuring calculator. Like a DIY handbook or home maintenance manual in tape-measure yellow.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1005,6 +1005,7 @@ function rank(q,cid){
 let askCat=null;
 const ROOT=(document.querySelector('meta[name="fixit-root"]')||{}).content;
 const PATHS=!!ROOT&&location.origin===ROOT;
+if(ROOT&&location.hostname==='fixit-bench.onrender.com')location.replace(ROOT+location.pathname+location.search+location.hash);
 const gurl=id=>PATHS?'/guides/'+id+'/':'#'+id;
 const prourl=id=>PATHS?'/find-a-pro/?job='+id:'#pros-'+id;
 const partnerurl=PATHS?'/become-a-pro/':'#become-pro';

@@ -5,15 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How to clean gutters: step-by-step guide | Fix-It Bench</title>
 <meta name="description" content="Scoop leaves and debris out of the gutters and flush the downspouts so rain runs away from the house.">
-<link rel="canonical" href="https://fixit-bench.onrender.com/guides/gutter/">
+<link rel="canonical" href="https://fixitbench.org/guides/gutter/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Fix-It Bench">
 <meta property="og:title" content="How to clean gutters: step-by-step guide | Fix-It Bench">
 <meta property="og:description" content="Scoop leaves and debris out of the gutters and flush the downspouts so rain runs away from the house.">
-<meta property="og:url" content="https://fixit-bench.onrender.com/guides/gutter/">
+<meta property="og:url" content="https://fixitbench.org/guides/gutter/">
 <meta name="twitter:card" content="summary">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "Clean gutters", "description": "Scoop leaves and debris out of the gutters and flush the downspouts so rain runs away from the house.", "tool": [{"@type": "HowToTool", "name": "Extension ladder with a stabilizer"}, {"@type": "HowToTool", "name": "Gutter scoop or small trowel"}, {"@type": "HowToTool", "name": "Work gloves"}, {"@type": "HowToTool", "name": "Bucket with a hook"}, {"@type": "HowToTool", "name": "Garden hose with a spray nozzle"}, {"@type": "HowToTool", "name": "A helper to hold the ladder"}], "supply": [], "step": [{"@type": "HowToStep", "position": 1, "name": "Set up the ladder safely", "text": "Stand the ladder on firm, level ground, 1 ft out from the wall for every 4 ft of height. Use a stabilizer so it rests on the roof, not the gutter."}, {"@type": "HowToStep", "position": 2, "name": "Scoop out the debris", "text": "Start near a downspout and scoop toward you into the bucket. Move the ladder often instead of reaching."}, {"@type": "HowToStep", "position": 3, "name": "Flush the gutters", "text": "Run the hose from the far end toward the downspout and watch the water drain away."}, {"@type": "HowToStep", "position": 4, "name": "Clear the downspouts", "text": "If water backs up, spray the hose up from the bottom or down from the top, and tap the side to loosen the clog."}, {"@type": "HowToStep", "position": 5, "name": "Check for problems", "text": "While you’re up there, look for sagging sections, leaking seams and loose brackets."}]}</script>
-<meta name="fixit-root" content="https://fixit-bench.onrender.com">
+<meta name="fixit-root" content="https://fixitbench.org">
 <meta name="claude:search" content="A home repair guide app with step-by-step instructions for everyday handy work, grouped into plumbing, electrical, walls and carpentry, and measuring. It opens on a search page where you describe your problem in plain words and it matches you to the right guide; categories narrow the search. Guides coverpatching drywall, fixing a leaky faucet, resetting a breaker, replacing a light switch, measuring a room, unclogging a sink, fixing a running toilet and more. Each guide has a drawing, a tools checklist, steps you tick off on a tape-measure progress bar, and a room measuring calculator. Like a DIY handbook or home maintenance manual in tape-measure yellow.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1005,6 +1005,7 @@ function rank(q,cid){
 let askCat=null;
 const ROOT=(document.querySelector('meta[name="fixit-root"]')||{}).content;
 const PATHS=!!ROOT&&location.origin===ROOT;
+if(ROOT&&location.hostname==='fixit-bench.onrender.com')location.replace(ROOT+location.pathname+location.search+location.hash);
 const gurl=id=>PATHS?'/guides/'+id+'/':'#'+id;
 const prourl=id=>PATHS?'/find-a-pro/?job='+id:'#pros-'+id;
 const partnerurl=PATHS?'/become-a-pro/':'#become-pro';

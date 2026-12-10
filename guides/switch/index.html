@@ -5,15 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How to replace a light switch: step-by-step guide | Fix-It Bench</title>
 <meta name="description" content="Swaps a worn or broken single-pole switch (one switch controlling a light from one place) for a new one.">
-<link rel="canonical" href="https://fixit-bench.onrender.com/guides/switch/">
+<link rel="canonical" href="https://fixitbench.org/guides/switch/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Fix-It Bench">
 <meta property="og:title" content="How to replace a light switch: step-by-step guide | Fix-It Bench">
 <meta property="og:description" content="Swaps a worn or broken single-pole switch (one switch controlling a light from one place) for a new one.">
-<meta property="og:url" content="https://fixit-bench.onrender.com/guides/switch/">
+<meta property="og:url" content="https://fixitbench.org/guides/switch/">
 <meta name="twitter:card" content="summary">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "Replace a light switch", "description": "Swaps a worn or broken single-pole switch (one switch controlling a light from one place) for a new one.", "tool": [{"@type": "HowToTool", "name": "New single-pole switch, same amp rating (15 A or 20 A)"}, {"@type": "HowToTool", "name": "Non-contact voltage tester"}, {"@type": "HowToTool", "name": "Flat and Phillips screwdrivers"}, {"@type": "HowToTool", "name": "Needle-nose pliers"}, {"@type": "HowToTool", "name": "Phone for photos"}, {"@type": "HowToTool", "name": "Electrical tape"}], "supply": [{"@type": "HowToSupply", "name": "New light switch"}, {"@type": "HowToSupply", "name": "Same type (single-pole or 3-way) and amp rating as the old one"}], "step": [{"@type": "HowToStep", "position": 1, "name": "Check the switch type", "text": "A single-pole switch has ON and OFF printed on the toggle and two brass screws plus a green ground screw. If two switches control one light, you have 3-way switches: no ON/OFF marks and a dark “common” screw. Buy a matching 3-way instead."}, {"@type": "HowToStep", "position": 2, "name": "Turn off the breaker", "text": "Flip the breaker for that circuit off; the light should go out. Tape a note on the panel so nobody turns it back on."}, {"@type": "HowToStep", "position": 3, "name": "Test for power", "text": "Remove the cover plate. Check your tester beeps on a live outlet first, then hold it to every wire and screw in the box. No beep anywhere before you touch anything; some boxes carry two circuits."}, {"@type": "HowToStep", "position": 4, "name": "Pull the old switch out", "text": "Remove the two mounting screws and gently pull the switch out of the box. Take a photo of which wire goes where."}, {"@type": "HowToStep", "position": 5, "name": "Move the wires one at a time", "text": "Loosen one screw, move its wire to the same spot on the new switch, tighten, then do the next. On a single-pole switch the two hot wires go on the brass screws in either order; the bare or green wire goes on the green screw. Hook each wire clockwise around its screw so tightening pulls it in."}, {"@type": "HowToStep", "position": 6, "name": "Tuck it in and mount it", "text": "Fold the wires neatly into the box, screw the switch in straight with ON at the top, and fit the cover plate."}, {"@type": "HowToStep", "position": 7, "name": "Power on and test", "text": "Turn the breaker back on and try the switch a few times. Remove your note from the panel."}]}</script>
-<meta name="fixit-root" content="https://fixit-bench.onrender.com">
+<meta name="fixit-root" content="https://fixitbench.org">
 <meta name="claude:search" content="A home repair guide app with step-by-step instructions for everyday handy work, grouped into plumbing, electrical, walls and carpentry, and measuring. It opens on a search page where you describe your problem in plain words and it matches you to the right guide; categories narrow the search. Guides coverpatching drywall, fixing a leaky faucet, resetting a breaker, replacing a light switch, measuring a room, unclogging a sink, fixing a running toilet and more. Each guide has a drawing, a tools checklist, steps you tick off on a tape-measure progress bar, and a room measuring calculator. Like a DIY handbook or home maintenance manual in tape-measure yellow.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1005,6 +1005,7 @@ function rank(q,cid){
 let askCat=null;
 const ROOT=(document.querySelector('meta[name="fixit-root"]')||{}).content;
 const PATHS=!!ROOT&&location.origin===ROOT;
+if(ROOT&&location.hostname==='fixit-bench.onrender.com')location.replace(ROOT+location.pathname+location.search+location.hash);
 const gurl=id=>PATHS?'/guides/'+id+'/':'#'+id;
 const prourl=id=>PATHS?'/find-a-pro/?job='+id:'#pros-'+id;
 const partnerurl=PATHS?'/become-a-pro/':'#become-pro';

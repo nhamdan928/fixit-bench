@@ -5,15 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How to install a towel bar or bathroom hooks: step-by-step guide | Fix-It Bench</title>
 <meta name="description" content="Mount a towel bar, hooks or a toilet paper holder so it stays put when people pull on it.">
-<link rel="canonical" href="https://fixit-bench.onrender.com/guides/towelbar/">
+<link rel="canonical" href="https://fixitbench.org/guides/towelbar/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Fix-It Bench">
 <meta property="og:title" content="How to install a towel bar or bathroom hooks: step-by-step guide | Fix-It Bench">
 <meta property="og:description" content="Mount a towel bar, hooks or a toilet paper holder so it stays put when people pull on it.">
-<meta property="og:url" content="https://fixit-bench.onrender.com/guides/towelbar/">
+<meta property="og:url" content="https://fixitbench.org/guides/towelbar/">
 <meta name="twitter:card" content="summary">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "Install a towel bar or bathroom hooks", "description": "Mount a towel bar, hooks or a toilet paper holder so it stays put when people pull on it.", "tool": [{"@type": "HowToTool", "name": "Stud finder"}, {"@type": "HowToTool", "name": "Level"}, {"@type": "HowToTool", "name": "Tape measure and pencil"}, {"@type": "HowToTool", "name": "Drill with bits (a tile bit for tile walls)"}, {"@type": "HowToTool", "name": "Screwdriver and the small hex key that comes with the bar"}, {"@type": "HowToTool", "name": "Painter’s tape"}], "supply": [{"@type": "HowToSupply", "name": "Towel bar, hooks or toilet paper holder"}, {"@type": "HowToSupply", "name": "Toggle-style wall anchors (the ones in the box are often weak)"}], "step": [{"@type": "HowToStep", "position": 1, "name": "Pick the spot", "text": "A towel bar usually sits about 48 in from the floor. A toilet paper holder goes about 26 in up and 8–12 in in front of the toilet."}, {"@type": "HowToStep", "position": 2, "name": "Mark the brackets", "text": "Measure the bar’s post spacing, or hold it up as a template. Mark both posts and level the marks."}, {"@type": "HowToStep", "position": 3, "name": "Use a stud or strong anchors", "text": "Towel bars get yanked, so put one post on a stud if you can. Elsewhere, use toggle-style anchors; the ones in the box are often too weak. On tile, put tape over the spot and drill slowly with a tile bit."}, {"@type": "HowToStep", "position": 4, "name": "Screw on the mounting plates", "text": "Drive the screws into the stud or anchors to fix the small mounting plates or clips."}, {"@type": "HowToStep", "position": 5, "name": "Attach the bar", "text": "Slide the posts over the plates and tighten the tiny set screws underneath with the hex key. Tug it to check."}]}</script>
-<meta name="fixit-root" content="https://fixit-bench.onrender.com">
+<meta name="fixit-root" content="https://fixitbench.org">
 <meta name="claude:search" content="A home repair guide app with step-by-step instructions for everyday handy work, grouped into plumbing, electrical, walls and carpentry, and measuring. It opens on a search page where you describe your problem in plain words and it matches you to the right guide; categories narrow the search. Guides coverpatching drywall, fixing a leaky faucet, resetting a breaker, replacing a light switch, measuring a room, unclogging a sink, fixing a running toilet and more. Each guide has a drawing, a tools checklist, steps you tick off on a tape-measure progress bar, and a room measuring calculator. Like a DIY handbook or home maintenance manual in tape-measure yellow.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1005,6 +1005,7 @@ function rank(q,cid){
 let askCat=null;
 const ROOT=(document.querySelector('meta[name="fixit-root"]')||{}).content;
 const PATHS=!!ROOT&&location.origin===ROOT;
+if(ROOT&&location.hostname==='fixit-bench.onrender.com')location.replace(ROOT+location.pathname+location.search+location.hash);
 const gurl=id=>PATHS?'/guides/'+id+'/':'#'+id;
 const prourl=id=>PATHS?'/find-a-pro/?job='+id:'#pros-'+id;
 const partnerurl=PATHS?'/become-a-pro/':'#become-pro';

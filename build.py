@@ -20,7 +20,7 @@ import subprocess
 import tempfile
 from datetime import date
 
-SITE = 'https://fixit-bench.onrender.com'  # change this if you move to your own domain
+SITE = 'https://fixitbench.org'
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 src = open(os.path.join(HERE, 'index.html'), encoding='utf-8').read()

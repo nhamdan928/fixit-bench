@@ -5,15 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How to install a carbon monoxide alarm: step-by-step guide | Fix-It Bench</title>
 <meta name="description" content="Put carbon monoxide alarms where they’ll wake you: outside each sleeping area and on every floor.">
-<link rel="canonical" href="https://fixit-bench.onrender.com/guides/codetector/">
+<link rel="canonical" href="https://fixitbench.org/guides/codetector/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Fix-It Bench">
 <meta property="og:title" content="How to install a carbon monoxide alarm: step-by-step guide | Fix-It Bench">
 <meta property="og:description" content="Put carbon monoxide alarms where they’ll wake you: outside each sleeping area and on every floor.">
-<meta property="og:url" content="https://fixit-bench.onrender.com/guides/codetector/">
+<meta property="og:url" content="https://fixitbench.org/guides/codetector/">
 <meta name="twitter:card" content="summary">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "Install a carbon monoxide alarm", "description": "Put carbon monoxide alarms where they’ll wake you: outside each sleeping area and on every floor.", "tool": [{"@type": "HowToTool", "name": "Drill and screwdriver"}, {"@type": "HowToTool", "name": "Pencil"}, {"@type": "HowToTool", "name": "Step ladder"}, {"@type": "HowToTool", "name": "Batteries, if not included"}], "supply": [{"@type": "HowToSupply", "name": "Carbon monoxide alarm, or a combined smoke and CO alarm"}], "step": [{"@type": "HowToStep", "position": 1, "name": "Check if you need them", "text": "You need CO alarms if the home has a gas, oil or wood-burning appliance, a fireplace or an attached garage. Many areas require them by law."}, {"@type": "HowToStep", "position": 2, "name": "Choose the spots", "text": "Put one outside each sleeping area and one on every level, including the basement. Follow the alarm’s instructions for height."}, {"@type": "HowToStep", "position": 3, "name": "Mount it", "text": "Screw the mounting plate to the wall or ceiling, put in the batteries and twist the alarm on. Plug-in models go in a free outlet."}, {"@type": "HowToStep", "position": 4, "name": "Test it", "text": "Press and hold the test button until it sounds. Test it every month."}, {"@type": "HowToStep", "position": 5, "name": "Know what to do", "text": "If it sounds, get everyone outside into fresh air and call 911 or the fire department. Don’t go back in until they say it’s safe."}, {"@type": "HowToStep", "position": 6, "name": "Replace it on time", "text": "Most CO alarms last 5–10 years. Write the install date on the back."}]}</script>
-<meta name="fixit-root" content="https://fixit-bench.onrender.com">
+<meta name="fixit-root" content="https://fixitbench.org">
 <meta name="claude:search" content="A home repair guide app with step-by-step instructions for everyday handy work, grouped into plumbing, electrical, walls and carpentry, and measuring. It opens on a search page where you describe your problem in plain words and it matches you to the right guide; categories narrow the search. Guides coverpatching drywall, fixing a leaky faucet, resetting a breaker, replacing a light switch, measuring a room, unclogging a sink, fixing a running toilet and more. Each guide has a drawing, a tools checklist, steps you tick off on a tape-measure progress bar, and a room measuring calculator. Like a DIY handbook or home maintenance manual in tape-measure yellow.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1005,6 +1005,7 @@ function rank(q,cid){
 let askCat=null;
 const ROOT=(document.querySelector('meta[name="fixit-root"]')||{}).content;
 const PATHS=!!ROOT&&location.origin===ROOT;
+if(ROOT&&location.hostname==='fixit-bench.onrender.com')location.replace(ROOT+location.pathname+location.search+location.hash);
 const gurl=id=>PATHS?'/guides/'+id+'/':'#'+id;
 const prourl=id=>PATHS?'/find-a-pro/?job='+id:'#pros-'+id;
 const partnerurl=PATHS?'/become-a-pro/':'#become-pro';

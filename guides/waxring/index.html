@@ -5,15 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How to fix a toilet leaking at the base: step-by-step guide | Fix-It Bench</title>
 <meta name="description" content="Stop water seeping out under a toilet by lifting it and replacing the wax ring that seals it to the drain.">
-<link rel="canonical" href="https://fixit-bench.onrender.com/guides/waxring/">
+<link rel="canonical" href="https://fixitbench.org/guides/waxring/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Fix-It Bench">
 <meta property="og:title" content="How to fix a toilet leaking at the base: step-by-step guide | Fix-It Bench">
 <meta property="og:description" content="Stop water seeping out under a toilet by lifting it and replacing the wax ring that seals it to the drain.">
-<meta property="og:url" content="https://fixit-bench.onrender.com/guides/waxring/">
+<meta property="og:url" content="https://fixitbench.org/guides/waxring/">
 <meta name="twitter:card" content="summary">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "Fix a toilet leaking at the base", "description": "Stop water seeping out under a toilet by lifting it and replacing the wax ring that seals it to the drain.", "tool": [{"@type": "HowToTool", "name": "Adjustable wrench"}, {"@type": "HowToTool", "name": "Putty knife"}, {"@type": "HowToTool", "name": "Sponge, bucket and towels"}, {"@type": "HowToTool", "name": "Rubber gloves"}, {"@type": "HowToTool", "name": "Rag to plug the drain"}, {"@type": "HowToTool", "name": "Hacksaw (only if a bolt is seized)"}], "supply": [{"@type": "HowToSupply", "name": "Wax ring (or a wax-free foam seal)"}, {"@type": "HowToSupply", "name": "New floor bolts"}], "step": [{"@type": "HowToStep", "position": 1, "name": "Make sure it’s the seal", "text": "Dry the floor and check for drips from the supply line, tank bolts and the joint between tank and bowl first. Water at the floor only after flushing, or a toilet that rocks, means the wax ring."}, {"@type": "HowToStep", "position": 2, "name": "Shut off and drain", "text": "Turn the shutoff valve clockwise, flush and hold the handle down to empty the tank. Sponge out the rest of the water in the bowl and tank, then unscrew the supply line."}, {"@type": "HowToStep", "position": 3, "name": "Lift the toilet", "text": "Pry the caps off the two floor bolts and unscrew the nuts. Rock the toilet gently to break the seal, lift it straight up and lay it on its side on towels."}, {"@type": "HowToStep", "position": 4, "name": "Scrape and check the flange", "text": "Stuff a rag into the drain to block sewer gas. Scrape all the old wax off the flange in the floor and off the toilet’s outlet. Fit new floor bolts if the old ones are rusty."}, {"@type": "HowToStep", "position": 5, "name": "Fit the new ring", "text": "Take out the rag. Press the new wax ring onto the toilet’s outlet, then lower the toilet straight down over the bolts."}, {"@type": "HowToStep", "position": 6, "name": "Bolt it down", "text": "Press down with your weight and rock gently. Tighten the nuts a little at a time, side to side, until the toilet doesn’t move."}, {"@type": "HowToStep", "position": 7, "name": "Reconnect and test", "text": "Reattach the supply line, open the valve and flush a few times. Check the floor stays dry, then caulk around the base, leaving a gap at the back so any future leak shows."}]}</script>
-<meta name="fixit-root" content="https://fixit-bench.onrender.com">
+<meta name="fixit-root" content="https://fixitbench.org">
 <meta name="claude:search" content="A home repair guide app with step-by-step instructions for everyday handy work, grouped into plumbing, electrical, walls and carpentry, and measuring. It opens on a search page where you describe your problem in plain words and it matches you to the right guide; categories narrow the search. Guides coverpatching drywall, fixing a leaky faucet, resetting a breaker, replacing a light switch, measuring a room, unclogging a sink, fixing a running toilet and more. Each guide has a drawing, a tools checklist, steps you tick off on a tape-measure progress bar, and a room measuring calculator. Like a DIY handbook or home maintenance manual in tape-measure yellow.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1005,6 +1005,7 @@ function rank(q,cid){
 let askCat=null;
 const ROOT=(document.querySelector('meta[name="fixit-root"]')||{}).content;
 const PATHS=!!ROOT&&location.origin===ROOT;
+if(ROOT&&location.hostname==='fixit-bench.onrender.com')location.replace(ROOT+location.pathname+location.search+location.hash);
 const gurl=id=>PATHS?'/guides/'+id+'/':'#'+id;
 const prourl=id=>PATHS?'/find-a-pro/?job='+id:'#pros-'+id;
 const partnerurl=PATHS?'/become-a-pro/':'#become-pro';

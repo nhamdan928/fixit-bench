@@ -5,15 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How to repair a window screen: step-by-step guide | Fix-It Bench</title>
 <meta name="description" content="Replace torn screen mesh in its frame using new mesh and a rubber cord called a spline.">
-<link rel="canonical" href="https://fixit-bench.onrender.com/guides/screen/">
+<link rel="canonical" href="https://fixitbench.org/guides/screen/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Fix-It Bench">
 <meta property="og:title" content="How to repair a window screen: step-by-step guide | Fix-It Bench">
 <meta property="og:description" content="Replace torn screen mesh in its frame using new mesh and a rubber cord called a spline.">
-<meta property="og:url" content="https://fixit-bench.onrender.com/guides/screen/">
+<meta property="og:url" content="https://fixitbench.org/guides/screen/">
 <meta name="twitter:card" content="summary">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "Repair a window screen", "description": "Replace torn screen mesh in its frame using new mesh and a rubber cord called a spline.", "tool": [{"@type": "HowToTool", "name": "Spline roller"}, {"@type": "HowToTool", "name": "Utility knife"}, {"@type": "HowToTool", "name": "Flat screwdriver or pick"}, {"@type": "HowToTool", "name": "Clamps or tape"}, {"@type": "HowToTool", "name": "Scissors"}], "supply": [{"@type": "HowToSupply", "name": "Screen mesh (fiberglass is easiest)"}, {"@type": "HowToSupply", "name": "Spline the same thickness as the old one"}], "step": [{"@type": "HowToStep", "position": 1, "name": "Take out the screen", "text": "Pop the screen out of the window and lay it flat on a table."}, {"@type": "HowToStep", "position": 2, "name": "Pull out the spline", "text": "Pry up the end of the rubber cord in the frame’s groove and pull it all out. Remove the old mesh. Keep the spline if it’s still soft."}, {"@type": "HowToStep", "position": 3, "name": "Lay the new mesh", "text": "Lay the new mesh over the frame with 1–2 in extra on every side. Clamp or tape one edge."}, {"@type": "HowToStep", "position": 4, "name": "Roll in the spline", "text": "Press the mesh into the groove with the roller’s rounded wheel, then roll the spline in on top with the grooved wheel. Do one long side, then the opposite side, keeping the mesh just taut."}, {"@type": "HowToStep", "position": 5, "name": "Trim", "text": "Cut off the extra mesh just outside the spline with the utility knife."}]}</script>
-<meta name="fixit-root" content="https://fixit-bench.onrender.com">
+<meta name="fixit-root" content="https://fixitbench.org">
 <meta name="claude:search" content="A home repair guide app with step-by-step instructions for everyday handy work, grouped into plumbing, electrical, walls and carpentry, and measuring. It opens on a search page where you describe your problem in plain words and it matches you to the right guide; categories narrow the search. Guides coverpatching drywall, fixing a leaky faucet, resetting a breaker, replacing a light switch, measuring a room, unclogging a sink, fixing a running toilet and more. Each guide has a drawing, a tools checklist, steps you tick off on a tape-measure progress bar, and a room measuring calculator. Like a DIY handbook or home maintenance manual in tape-measure yellow.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1005,6 +1005,7 @@ function rank(q,cid){
 let askCat=null;
 const ROOT=(document.querySelector('meta[name="fixit-root"]')||{}).content;
 const PATHS=!!ROOT&&location.origin===ROOT;
+if(ROOT&&location.hostname==='fixit-bench.onrender.com')location.replace(ROOT+location.pathname+location.search+location.hash);
 const gurl=id=>PATHS?'/guides/'+id+'/':'#'+id;
 const prourl=id=>PATHS?'/find-a-pro/?job='+id:'#pros-'+id;
 const partnerurl=PATHS?'/become-a-pro/':'#become-pro';

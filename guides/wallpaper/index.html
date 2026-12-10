@@ -5,15 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How to remove wallpaper: step-by-step guide | Fix-It Bench</title>
 <meta name="description" content="Strip old wallpaper and its glue so the walls are ready to paint.">
-<link rel="canonical" href="https://fixit-bench.onrender.com/guides/wallpaper/">
+<link rel="canonical" href="https://fixitbench.org/guides/wallpaper/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Fix-It Bench">
 <meta property="og:title" content="How to remove wallpaper: step-by-step guide | Fix-It Bench">
 <meta property="og:description" content="Strip old wallpaper and its glue so the walls are ready to paint.">
-<meta property="og:url" content="https://fixit-bench.onrender.com/guides/wallpaper/">
+<meta property="og:url" content="https://fixitbench.org/guides/wallpaper/">
 <meta name="twitter:card" content="summary">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "Remove wallpaper", "description": "Strip old wallpaper and its glue so the walls are ready to paint.", "tool": [{"@type": "HowToTool", "name": "Scoring tool"}, {"@type": "HowToTool", "name": "Spray bottle or garden sprayer"}, {"@type": "HowToTool", "name": "Wallpaper remover, or hot water with a little fabric softener"}, {"@type": "HowToTool", "name": "Wide putty knife"}, {"@type": "HowToTool", "name": "Drop cloths and towels"}, {"@type": "HowToTool", "name": "Sponge and bucket"}, {"@type": "HowToTool", "name": "Wallpaper steamer (optional)"}], "supply": [], "step": [{"@type": "HowToStep", "position": 1, "name": "Protect the room", "text": "Turn off the room’s power at the breaker and tape over outlets and switches. Lay drop cloths and towels along the baseboards."}, {"@type": "HowToStep", "position": 2, "name": "Try peeling it dry", "text": "Lift a corner with the putty knife and pull slowly at a low angle. Many newer papers peel off dry, leaving only a backing layer."}, {"@type": "HowToStep", "position": 3, "name": "Score and soak", "text": "Roll the scoring tool over what’s left, spray with remover and wait 10–15 minutes."}, {"@type": "HowToStep", "position": 4, "name": "Scrape it off", "text": "Scrape with the knife held low, wetting stubborn patches again. A steamer helps with painted or many-layered paper."}, {"@type": "HowToStep", "position": 5, "name": "Wash off the glue", "text": "Scrub the walls with hot water and remover until they no longer feel slippery."}, {"@type": "HowToStep", "position": 6, "name": "Prep for paint", "text": "Let the walls dry, patch any gouges and prime with an oil-based or shellac primer before painting."}]}</script>
-<meta name="fixit-root" content="https://fixit-bench.onrender.com">
+<meta name="fixit-root" content="https://fixitbench.org">
 <meta name="claude:search" content="A home repair guide app with step-by-step instructions for everyday handy work, grouped into plumbing, electrical, walls and carpentry, and measuring. It opens on a search page where you describe your problem in plain words and it matches you to the right guide; categories narrow the search. Guides coverpatching drywall, fixing a leaky faucet, resetting a breaker, replacing a light switch, measuring a room, unclogging a sink, fixing a running toilet and more. Each guide has a drawing, a tools checklist, steps you tick off on a tape-measure progress bar, and a room measuring calculator. Like a DIY handbook or home maintenance manual in tape-measure yellow.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1005,6 +1005,7 @@ function rank(q,cid){
 let askCat=null;
 const ROOT=(document.querySelector('meta[name="fixit-root"]')||{}).content;
 const PATHS=!!ROOT&&location.origin===ROOT;
+if(ROOT&&location.hostname==='fixit-bench.onrender.com')location.replace(ROOT+location.pathname+location.search+location.hash);
 const gurl=id=>PATHS?'/guides/'+id+'/':'#'+id;
 const prourl=id=>PATHS?'/find-a-pro/?job='+id:'#pros-'+id;
 const partnerurl=PATHS?'/become-a-pro/':'#become-pro';

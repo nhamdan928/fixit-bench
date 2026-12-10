@@ -5,15 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How to unclog a toilet: step-by-step guide | Fix-It Bench</title>
 <meta name="description" content="Clear a blocked toilet with the right kind of plunger, or with a toilet auger if plunging doesn’t work.">
-<link rel="canonical" href="https://fixit-bench.onrender.com/guides/toiletclog/">
+<link rel="canonical" href="https://fixitbench.org/guides/toiletclog/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Fix-It Bench">
 <meta property="og:title" content="How to unclog a toilet: step-by-step guide | Fix-It Bench">
 <meta property="og:description" content="Clear a blocked toilet with the right kind of plunger, or with a toilet auger if plunging doesn’t work.">
-<meta property="og:url" content="https://fixit-bench.onrender.com/guides/toiletclog/">
+<meta property="og:url" content="https://fixitbench.org/guides/toiletclog/">
 <meta name="twitter:card" content="summary">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "Unclog a toilet", "description": "Clear a blocked toilet with the right kind of plunger, or with a toilet auger if plunging doesn’t work.", "tool": [{"@type": "HowToTool", "name": "Flange plunger (with a rubber sleeve under the cup)"}, {"@type": "HowToTool", "name": "Toilet auger, if plunging fails"}, {"@type": "HowToTool", "name": "Rubber gloves"}, {"@type": "HowToTool", "name": "Old towels"}, {"@type": "HowToTool", "name": "Bucket"}], "supply": [], "step": [{"@type": "HowToStep", "position": 1, "name": "Stop it overflowing", "text": "If the bowl is close to the rim, don’t flush again. Lift the tank lid and push the flapper down, or turn the shutoff valve behind the toilet clockwise."}, {"@type": "HowToStep", "position": 2, "name": "Get the water level right", "text": "You want enough water to cover the plunger cup. Scoop some into a bucket if the bowl is too full, or add some from the sink if it’s nearly empty."}, {"@type": "HowToStep", "position": 3, "name": "Plunge properly", "text": "Fit the plunger’s sleeve into the hole at the bottom of the bowl so the cup seals. Push down gently first to push the air out, then pump hard 15–20 times without breaking the seal."}, {"@type": "HowToStep", "position": 4, "name": "Check and repeat", "text": "Pull the plunger off sharply. If the water drains, pour in a bucket of water to check it runs freely. Repeat a few rounds if needed."}, {"@type": "HowToStep", "position": 5, "name": "Use a toilet auger", "text": "If plunging fails, put the auger’s curved end into the bowl outlet with the handle pulled up. Crank while pushing the cable down until it stops, then crank back and forth to break up or hook the clog. Pull it out slowly."}, {"@type": "HowToStep", "position": 6, "name": "Flush to test", "text": "Turn the water back on and flush twice. Clean the plunger and auger with disinfectant."}]}</script>
-<meta name="fixit-root" content="https://fixit-bench.onrender.com">
+<meta name="fixit-root" content="https://fixitbench.org">
 <meta name="claude:search" content="A home repair guide app with step-by-step instructions for everyday handy work, grouped into plumbing, electrical, walls and carpentry, and measuring. It opens on a search page where you describe your problem in plain words and it matches you to the right guide; categories narrow the search. Guides coverpatching drywall, fixing a leaky faucet, resetting a breaker, replacing a light switch, measuring a room, unclogging a sink, fixing a running toilet and more. Each guide has a drawing, a tools checklist, steps you tick off on a tape-measure progress bar, and a room measuring calculator. Like a DIY handbook or home maintenance manual in tape-measure yellow.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1005,6 +1005,7 @@ function rank(q,cid){
 let askCat=null;
 const ROOT=(document.querySelector('meta[name="fixit-root"]')||{}).content;
 const PATHS=!!ROOT&&location.origin===ROOT;
+if(ROOT&&location.hostname==='fixit-bench.onrender.com')location.replace(ROOT+location.pathname+location.search+location.hash);
 const gurl=id=>PATHS?'/guides/'+id+'/':'#'+id;
 const prourl=id=>PATHS?'/find-a-pro/?job='+id:'#pros-'+id;
 const partnerurl=PATHS?'/become-a-pro/':'#become-pro';

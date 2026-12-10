@@ -5,15 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How to regrout tile: step-by-step guide | Fix-It Bench</title>
 <meta name="description" content="Scrape out cracked or crumbling grout and press in fresh grout so the tile is sealed again.">
-<link rel="canonical" href="https://fixit-bench.onrender.com/guides/grout/">
+<link rel="canonical" href="https://fixitbench.org/guides/grout/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Fix-It Bench">
 <meta property="og:title" content="How to regrout tile: step-by-step guide | Fix-It Bench">
 <meta property="og:description" content="Scrape out cracked or crumbling grout and press in fresh grout so the tile is sealed again.">
-<meta property="og:url" content="https://fixit-bench.onrender.com/guides/grout/">
+<meta property="og:url" content="https://fixitbench.org/guides/grout/">
 <meta name="twitter:card" content="summary">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "Regrout tile", "description": "Scrape out cracked or crumbling grout and press in fresh grout so the tile is sealed again.", "tool": [{"@type": "HowToTool", "name": "Grout saw, or an oscillating tool with a grout blade"}, {"@type": "HowToTool", "name": "Rubber grout float"}, {"@type": "HowToTool", "name": "Sponge and two buckets"}, {"@type": "HowToTool", "name": "Margin trowel"}, {"@type": "HowToTool", "name": "Vacuum"}, {"@type": "HowToTool", "name": "Microfiber cloth"}, {"@type": "HowToTool", "name": "Small brush for sealer"}, {"@type": "HowToTool", "name": "Safety glasses"}], "supply": [{"@type": "HowToSupply", "name": "Grout in a matching color (sanded for joints wider than ⅛ in)"}, {"@type": "HowToSupply", "name": "Grout sealer"}], "step": [{"@type": "HowToStep", "position": 1, "name": "Remove the old grout", "text": "Scrape the grout out at least ⅛ in deep along each joint, going gently near the tile edges."}, {"@type": "HowToStep", "position": 2, "name": "Clean the joints", "text": "Vacuum up the dust and wipe the joints with a damp sponge."}, {"@type": "HowToStep", "position": 3, "name": "Mix the grout", "text": "Mix a small batch to the texture of thick peanut butter. Let it rest 5–10 minutes, then mix again."}, {"@type": "HowToStep", "position": 4, "name": "Press it in", "text": "Hold the float at a 45° angle and push grout diagonally across the joints until they are packed full."}, {"@type": "HowToStep", "position": 5, "name": "Clean the tile face", "text": "After 15–30 minutes, wipe diagonally with a barely damp sponge, rinsing often. Buff off the haze with a dry cloth once it dries."}, {"@type": "HowToStep", "position": 6, "name": "Seal it", "text": "Once it has cured for the time on the bag, brush sealer onto the grout lines."}]}</script>
-<meta name="fixit-root" content="https://fixit-bench.onrender.com">
+<meta name="fixit-root" content="https://fixitbench.org">
 <meta name="claude:search" content="A home repair guide app with step-by-step instructions for everyday handy work, grouped into plumbing, electrical, walls and carpentry, and measuring. It opens on a search page where you describe your problem in plain words and it matches you to the right guide; categories narrow the search. Guides coverpatching drywall, fixing a leaky faucet, resetting a breaker, replacing a light switch, measuring a room, unclogging a sink, fixing a running toilet and more. Each guide has a drawing, a tools checklist, steps you tick off on a tape-measure progress bar, and a room measuring calculator. Like a DIY handbook or home maintenance manual in tape-measure yellow.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1005,6 +1005,7 @@ function rank(q,cid){
 let askCat=null;
 const ROOT=(document.querySelector('meta[name="fixit-root"]')||{}).content;
 const PATHS=!!ROOT&&location.origin===ROOT;
+if(ROOT&&location.hostname==='fixit-bench.onrender.com')location.replace(ROOT+location.pathname+location.search+location.hash);
 const gurl=id=>PATHS?'/guides/'+id+'/':'#'+id;
 const prourl=id=>PATHS?'/find-a-pro/?job='+id:'#pros-'+id;
 const partnerurl=PATHS?'/become-a-pro/':'#become-pro';

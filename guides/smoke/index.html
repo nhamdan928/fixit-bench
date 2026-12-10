@@ -5,15 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How to test or replace a smoke alarm: step-by-step guide | Fix-It Bench</title>
 <meta name="description" content="Stop the low-battery chirp, test that alarms work, and replace any that are past 10 years old.">
-<link rel="canonical" href="https://fixit-bench.onrender.com/guides/smoke/">
+<link rel="canonical" href="https://fixitbench.org/guides/smoke/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Fix-It Bench">
 <meta property="og:title" content="How to test or replace a smoke alarm: step-by-step guide | Fix-It Bench">
 <meta property="og:description" content="Stop the low-battery chirp, test that alarms work, and replace any that are past 10 years old.">
-<meta property="og:url" content="https://fixit-bench.onrender.com/guides/smoke/">
+<meta property="og:url" content="https://fixitbench.org/guides/smoke/">
 <meta name="twitter:card" content="summary">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "Test or replace a smoke alarm", "description": "Stop the low-battery chirp, test that alarms work, and replace any that are past 10 years old.", "tool": [{"@type": "HowToTool", "name": "Step ladder"}, {"@type": "HowToTool", "name": "New battery (9 V or AA, check the label)"}, {"@type": "HowToTool", "name": "Replacement alarm, if 10+ years old"}, {"@type": "HowToTool", "name": "Vacuum with a brush attachment"}], "supply": [{"@type": "HowToSupply", "name": "New battery, or a new alarm if yours is 10+ years old"}], "step": [{"@type": "HowToStep", "position": 1, "name": "Find the one that’s chirping", "text": "A single chirp every 30–60 seconds means a low battery. Stand under each alarm and listen."}, {"@type": "HowToStep", "position": 2, "name": "Twist it off", "text": "Turn the alarm counterclockwise to take it off its ceiling plate. A hard-wired alarm also has a plug on the back: squeeze the clip and unplug it. Hard-wired alarms still have a backup battery."}, {"@type": "HowToStep", "position": 3, "name": "Check the date", "text": "The label on the back shows the date it was made. Replace the whole alarm if it’s 10 years old or more; the sensor wears out. For hard-wired ones, buy the same brand so the plug fits."}, {"@type": "HowToStep", "position": 4, "name": "Swap the battery", "text": "Put in the new battery, matching + and −, and vacuum the vents to clear dust."}, {"@type": "HowToStep", "position": 5, "name": "Put it back and test", "text": "Twist it back on and hold the TEST button until it sounds loudly. A chirp can carry on for a minute after a battery change."}, {"@type": "HowToStep", "position": 6, "name": "Test monthly", "text": "Press TEST on every alarm once a month and change batteries yearly unless they’re sealed 10-year types."}]}</script>
-<meta name="fixit-root" content="https://fixit-bench.onrender.com">
+<meta name="fixit-root" content="https://fixitbench.org">
 <meta name="claude:search" content="A home repair guide app with step-by-step instructions for everyday handy work, grouped into plumbing, electrical, walls and carpentry, and measuring. It opens on a search page where you describe your problem in plain words and it matches you to the right guide; categories narrow the search. Guides coverpatching drywall, fixing a leaky faucet, resetting a breaker, replacing a light switch, measuring a room, unclogging a sink, fixing a running toilet and more. Each guide has a drawing, a tools checklist, steps you tick off on a tape-measure progress bar, and a room measuring calculator. Like a DIY handbook or home maintenance manual in tape-measure yellow.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1005,6 +1005,7 @@ function rank(q,cid){
 let askCat=null;
 const ROOT=(document.querySelector('meta[name="fixit-root"]')||{}).content;
 const PATHS=!!ROOT&&location.origin===ROOT;
+if(ROOT&&location.hostname==='fixit-bench.onrender.com')location.replace(ROOT+location.pathname+location.search+location.hash);
 const gurl=id=>PATHS?'/guides/'+id+'/':'#'+id;
 const prourl=id=>PATHS?'/find-a-pro/?job='+id:'#pros-'+id;
 const partnerurl=PATHS?'/become-a-pro/':'#become-pro';

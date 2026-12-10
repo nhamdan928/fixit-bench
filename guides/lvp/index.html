@@ -5,15 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How to install vinyl plank flooring: step-by-step guide | Fix-It Bench</title>
 <meta name="description" content="Lay click-together vinyl planks as a floating floor over a clean, flat subfloor.">
-<link rel="canonical" href="https://fixit-bench.onrender.com/guides/lvp/">
+<link rel="canonical" href="https://fixitbench.org/guides/lvp/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Fix-It Bench">
 <meta property="og:title" content="How to install vinyl plank flooring: step-by-step guide | Fix-It Bench">
 <meta property="og:description" content="Lay click-together vinyl planks as a floating floor over a clean, flat subfloor.">
-<meta property="og:url" content="https://fixit-bench.onrender.com/guides/lvp/">
+<meta property="og:url" content="https://fixitbench.org/guides/lvp/">
 <meta name="twitter:card" content="summary">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "Install vinyl plank flooring", "description": "Lay click-together vinyl planks as a floating floor over a clean, flat subfloor.", "tool": [{"@type": "HowToTool", "name": "Utility knife and a square"}, {"@type": "HowToTool", "name": "Tape measure and pencil"}, {"@type": "HowToTool", "name": "Rubber mallet and tapping block"}, {"@type": "HowToTool", "name": "Pull bar"}, {"@type": "HowToTool", "name": "¼ in spacers"}, {"@type": "HowToTool", "name": "Jamb saw or oscillating tool"}, {"@type": "HowToTool", "name": "Knee pads"}, {"@type": "HowToTool", "name": "Long straight edge"}], "supply": [{"@type": "HowToSupply", "name": "Vinyl planks (the area plus 10%)"}, {"@type": "HowToSupply", "name": "Underlayment, if the planks don’t have it attached"}, {"@type": "HowToSupply", "name": "Transition strips for doorways"}], "step": [{"@type": "HowToStep", "position": 1, "name": "Measure and buy", "text": "Work out the room’s square footage (the “Measure a bedroom” guide helps) and add 10% for cuts. Leave the boxes in the room for 48 hours before you start."}, {"@type": "HowToStep", "position": 2, "name": "Prepare the subfloor", "text": "Remove the baseboards and old carpet. The floor must be clean, dry and flat to about 3/16 in over 10 ft. Sand down high spots and fill low ones."}, {"@type": "HowToStep", "position": 3, "name": "Trim the door casings", "text": "Lay a plank next to each door casing and saw the casing off at that height so planks slide underneath."}, {"@type": "HowToStep", "position": 4, "name": "Plan the rows", "text": "Work out how many plank widths fit across the room. If the last row would be under 2 in wide, cut the first row narrower so both sides are even."}, {"@type": "HowToStep", "position": 5, "name": "Lay the first row", "text": "Start along the longest straight wall with ¼ in spacers against it. Click each plank’s end into the one before."}, {"@type": "HowToStep", "position": 6, "name": "Click in the rows", "text": "Angle each new plank into the previous row and press it down. Stagger the end joints at least 6 in apart. Tap planks tight with the block, never hitting the plank itself."}, {"@type": "HowToStep", "position": 7, "name": "Finish", "text": "Cut the last row to width and pull it in with the pull bar. Remove the spacers and refit the baseboards, nailing them to the wall, not the floor."}]}</script>
-<meta name="fixit-root" content="https://fixit-bench.onrender.com">
+<meta name="fixit-root" content="https://fixitbench.org">
 <meta name="claude:search" content="A home repair guide app with step-by-step instructions for everyday handy work, grouped into plumbing, electrical, walls and carpentry, and measuring. It opens on a search page where you describe your problem in plain words and it matches you to the right guide; categories narrow the search. Guides coverpatching drywall, fixing a leaky faucet, resetting a breaker, replacing a light switch, measuring a room, unclogging a sink, fixing a running toilet and more. Each guide has a drawing, a tools checklist, steps you tick off on a tape-measure progress bar, and a room measuring calculator. Like a DIY handbook or home maintenance manual in tape-measure yellow.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1005,6 +1005,7 @@ function rank(q,cid){
 let askCat=null;
 const ROOT=(document.querySelector('meta[name="fixit-root"]')||{}).content;
 const PATHS=!!ROOT&&location.origin===ROOT;
+if(ROOT&&location.hostname==='fixit-bench.onrender.com')location.replace(ROOT+location.pathname+location.search+location.hash);
 const gurl=id=>PATHS?'/guides/'+id+'/':'#'+id;
 const prourl=id=>PATHS?'/find-a-pro/?job='+id:'#pros-'+id;
 const partnerurl=PATHS?'/become-a-pro/':'#become-pro';

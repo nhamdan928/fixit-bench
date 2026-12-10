@@ -5,15 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How to stop a running toilet: step-by-step guide | Fix-It Bench</title>
 <meta name="description" content="A toilet that keeps refilling can waste hundreds of gallons a day. Usually it’s the flapper, the chain or the water level.">
-<link rel="canonical" href="https://fixit-bench.onrender.com/guides/toilet/">
+<link rel="canonical" href="https://fixitbench.org/guides/toilet/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Fix-It Bench">
 <meta property="og:title" content="How to stop a running toilet: step-by-step guide | Fix-It Bench">
 <meta property="og:description" content="A toilet that keeps refilling can waste hundreds of gallons a day. Usually it’s the flapper, the chain or the water level.">
-<meta property="og:url" content="https://fixit-bench.onrender.com/guides/toilet/">
+<meta property="og:url" content="https://fixitbench.org/guides/toilet/">
 <meta name="twitter:card" content="summary">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "Stop a running toilet", "description": "A toilet that keeps refilling can waste hundreds of gallons a day. Usually it’s the flapper, the chain or the water level.", "tool": [{"@type": "HowToTool", "name": "New flapper (check 2 in or 3 in size)"}, {"@type": "HowToTool", "name": "Food colouring"}, {"@type": "HowToTool", "name": "Sponge and towel"}, {"@type": "HowToTool", "name": "Scrub pad"}], "supply": [], "step": [{"@type": "HowToStep", "position": 1, "name": "Look inside the tank", "text": "Lift the lid. If water is spilling into the open overflow tube, the fill level is set too high (step 4). If not, the flapper is probably leaking."}, {"@type": "HowToStep", "position": 2, "name": "Do the dye test", "text": "Put a few drops of food colouring in the tank and don’t flush for 15 minutes. Colour in the bowl means the flapper is leaking."}, {"@type": "HowToStep", "position": 3, "name": "Check the chain", "text": "With the flapper closed, the chain should have about ½ in of slack. Too tight holds the flapper open; too loose can get trapped under it."}, {"@type": "HowToStep", "position": 4, "name": "Set the water level", "text": "Water should stop about 1 in below the top of the overflow tube, or at the line marked inside the tank. Turn the adjustment screw on the fill valve, or pinch the clip on the float, to lower it."}, {"@type": "HowToStep", "position": 5, "name": "Replace the flapper", "text": "Close the supply valve behind the toilet, flush to drain the tank, sponge out the rest. Unhook the flapper’s ears from the pegs, take it to the store to match, and fit the new one. Scrub the rim it seals against, then clip the chain on."}, {"@type": "HowToStep", "position": 6, "name": "Refill and test", "text": "Open the valve, let the tank fill, and repeat the dye test. Check the supply connection for drips."}]}</script>
-<meta name="fixit-root" content="https://fixit-bench.onrender.com">
+<meta name="fixit-root" content="https://fixitbench.org">
 <meta name="claude:search" content="A home repair guide app with step-by-step instructions for everyday handy work, grouped into plumbing, electrical, walls and carpentry, and measuring. It opens on a search page where you describe your problem in plain words and it matches you to the right guide; categories narrow the search. Guides coverpatching drywall, fixing a leaky faucet, resetting a breaker, replacing a light switch, measuring a room, unclogging a sink, fixing a running toilet and more. Each guide has a drawing, a tools checklist, steps you tick off on a tape-measure progress bar, and a room measuring calculator. Like a DIY handbook or home maintenance manual in tape-measure yellow.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1005,6 +1005,7 @@ function rank(q,cid){
 let askCat=null;
 const ROOT=(document.querySelector('meta[name="fixit-root"]')||{}).content;
 const PATHS=!!ROOT&&location.origin===ROOT;
+if(ROOT&&location.hostname==='fixit-bench.onrender.com')location.replace(ROOT+location.pathname+location.search+location.hash);
 const gurl=id=>PATHS?'/guides/'+id+'/':'#'+id;
 const prourl=id=>PATHS?'/find-a-pro/?job='+id:'#pros-'+id;
 const partnerurl=PATHS?'/become-a-pro/':'#become-pro';

@@ -5,15 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How to install a dimmer switch: step-by-step guide | Fix-It Bench</title>
 <meta name="description" content="Swap an ordinary light switch for a dimmer so you can turn the brightness up and down.">
-<link rel="canonical" href="https://fixit-bench.onrender.com/guides/dimmer/">
+<link rel="canonical" href="https://fixitbench.org/guides/dimmer/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Fix-It Bench">
 <meta property="og:title" content="How to install a dimmer switch: step-by-step guide | Fix-It Bench">
 <meta property="og:description" content="Swap an ordinary light switch for a dimmer so you can turn the brightness up and down.">
-<meta property="og:url" content="https://fixit-bench.onrender.com/guides/dimmer/">
+<meta property="og:url" content="https://fixitbench.org/guides/dimmer/">
 <meta name="twitter:card" content="summary">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "Install a dimmer switch", "description": "Swap an ordinary light switch for a dimmer so you can turn the brightness up and down.", "tool": [{"@type": "HowToTool", "name": "Non-contact voltage tester"}, {"@type": "HowToTool", "name": "Screwdrivers"}, {"@type": "HowToTool", "name": "Wire stripper"}, {"@type": "HowToTool", "name": "Wire connectors"}, {"@type": "HowToTool", "name": "Phone camera"}], "supply": [{"@type": "HowToSupply", "name": "Dimmer switch rated for LED bulbs"}, {"@type": "HowToSupply", "name": "Dimmable bulbs, if yours aren’t"}], "step": [{"@type": "HowToStep", "position": 1, "name": "Check the bulbs and the switch", "text": "The bulbs must say “dimmable”. A light controlled from two switches needs a 3-way dimmer. Add up the bulb wattage and keep it under the dimmer’s rating."}, {"@type": "HowToStep", "position": 2, "name": "Turn off the breaker", "text": "Switch off the breaker, remove the cover plate and check the wires with the voltage tester."}, {"@type": "HowToStep", "position": 3, "name": "Pull out the old switch", "text": "Unscrew it from the box, pull it out and photograph the wires."}, {"@type": "HowToStep", "position": 4, "name": "Connect the dimmer", "text": "Most dimmers have wire leads. Join them to the house wires with wire connectors: the two wires from the old switch to the dimmer’s two black leads, ground to green. Smart dimmers often also need the white neutral wire."}, {"@type": "HowToStep", "position": 5, "name": "Mount and test", "text": "Fold the wires in, screw the dimmer in straight, fit the plate and turn the breaker on. Test from off to full."}]}</script>
-<meta name="fixit-root" content="https://fixit-bench.onrender.com">
+<meta name="fixit-root" content="https://fixitbench.org">
 <meta name="claude:search" content="A home repair guide app with step-by-step instructions for everyday handy work, grouped into plumbing, electrical, walls and carpentry, and measuring. It opens on a search page where you describe your problem in plain words and it matches you to the right guide; categories narrow the search. Guides coverpatching drywall, fixing a leaky faucet, resetting a breaker, replacing a light switch, measuring a room, unclogging a sink, fixing a running toilet and more. Each guide has a drawing, a tools checklist, steps you tick off on a tape-measure progress bar, and a room measuring calculator. Like a DIY handbook or home maintenance manual in tape-measure yellow.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1005,6 +1005,7 @@ function rank(q,cid){
 let askCat=null;
 const ROOT=(document.querySelector('meta[name="fixit-root"]')||{}).content;
 const PATHS=!!ROOT&&location.origin===ROOT;
+if(ROOT&&location.hostname==='fixit-bench.onrender.com')location.replace(ROOT+location.pathname+location.search+location.hash);
 const gurl=id=>PATHS?'/guides/'+id+'/':'#'+id;
 const prourl=id=>PATHS?'/find-a-pro/?job='+id:'#pros-'+id;
 const partnerurl=PATHS?'/become-a-pro/':'#become-pro';

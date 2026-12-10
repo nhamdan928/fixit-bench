@@ -5,15 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How to fix nail pops and drywall cracks: step-by-step guide | Fix-It Bench</title>
 <meta name="description" content="Fix the small round bumps where drywall nails push out, and the thin cracks that open along seams and corners.">
-<link rel="canonical" href="https://fixit-bench.onrender.com/guides/nailpop/">
+<link rel="canonical" href="https://fixitbench.org/guides/nailpop/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Fix-It Bench">
 <meta property="og:title" content="How to fix nail pops and drywall cracks: step-by-step guide | Fix-It Bench">
 <meta property="og:description" content="Fix the small round bumps where drywall nails push out, and the thin cracks that open along seams and corners.">
-<meta property="og:url" content="https://fixit-bench.onrender.com/guides/nailpop/">
+<meta property="og:url" content="https://fixitbench.org/guides/nailpop/">
 <meta name="twitter:card" content="summary">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "Fix nail pops and drywall cracks", "description": "Fix the small round bumps where drywall nails push out, and the thin cracks that open along seams and corners.", "tool": [{"@type": "HowToTool", "name": "Drill/driver and 1⅝ in drywall screws"}, {"@type": "HowToTool", "name": "4 and 6 in putty knives"}, {"@type": "HowToTool", "name": "Joint compound"}, {"@type": "HowToTool", "name": "Mesh or paper tape"}, {"@type": "HowToTool", "name": "Utility knife"}, {"@type": "HowToTool", "name": "Fine sanding sponge"}, {"@type": "HowToTool", "name": "Primer and paint"}], "supply": [], "step": [{"@type": "HowToStep", "position": 1, "name": "Reset nail pops", "text": "Drive a drywall screw about 1½ in above and below the popped nail, into the stud, so the heads sit just below the surface. Then pull the old nail or tap it in."}, {"@type": "HowToStep", "position": 2, "name": "Open up the cracks", "text": "Run a utility knife along each crack to cut away loose bits and make a shallow V."}, {"@type": "HowToStep", "position": 3, "name": "Tape longer cracks", "text": "Press mesh tape over cracks and seams. In inside corners, use folded paper tape pressed into a thin layer of compound."}, {"@type": "HowToStep", "position": 4, "name": "Apply compound", "text": "Spread a thin coat over the screw heads and tape. Let it dry, then add a second, wider coat."}, {"@type": "HowToStep", "position": 5, "name": "Sand and paint", "text": "Sand lightly once dry, wipe off the dust, prime the patches and paint."}]}</script>
-<meta name="fixit-root" content="https://fixit-bench.onrender.com">
+<meta name="fixit-root" content="https://fixitbench.org">
 <meta name="claude:search" content="A home repair guide app with step-by-step instructions for everyday handy work, grouped into plumbing, electrical, walls and carpentry, and measuring. It opens on a search page where you describe your problem in plain words and it matches you to the right guide; categories narrow the search. Guides coverpatching drywall, fixing a leaky faucet, resetting a breaker, replacing a light switch, measuring a room, unclogging a sink, fixing a running toilet and more. Each guide has a drawing, a tools checklist, steps you tick off on a tape-measure progress bar, and a room measuring calculator. Like a DIY handbook or home maintenance manual in tape-measure yellow.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1005,6 +1005,7 @@ function rank(q,cid){
 let askCat=null;
 const ROOT=(document.querySelector('meta[name="fixit-root"]')||{}).content;
 const PATHS=!!ROOT&&location.origin===ROOT;
+if(ROOT&&location.hostname==='fixit-bench.onrender.com')location.replace(ROOT+location.pathname+location.search+location.hash);
 const gurl=id=>PATHS?'/guides/'+id+'/':'#'+id;
 const prourl=id=>PATHS?'/find-a-pro/?job='+id:'#pros-'+id;
 const partnerurl=PATHS?'/become-a-pro/':'#become-pro';

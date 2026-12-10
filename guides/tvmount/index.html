@@ -5,15 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How to mount a TV on the wall: step-by-step guide | Fix-It Bench</title>
 <meta name="description" content="Hang a flat-screen TV on a wall mount bolted into the studs, at a comfortable viewing height.">
-<link rel="canonical" href="https://fixit-bench.onrender.com/guides/tvmount/">
+<link rel="canonical" href="https://fixitbench.org/guides/tvmount/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Fix-It Bench">
 <meta property="og:title" content="How to mount a TV on the wall: step-by-step guide | Fix-It Bench">
 <meta property="og:description" content="Hang a flat-screen TV on a wall mount bolted into the studs, at a comfortable viewing height.">
-<meta property="og:url" content="https://fixit-bench.onrender.com/guides/tvmount/">
+<meta property="og:url" content="https://fixitbench.org/guides/tvmount/">
 <meta name="twitter:card" content="summary">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "Mount a TV on the wall", "description": "Hang a flat-screen TV on a wall mount bolted into the studs, at a comfortable viewing height.", "tool": [{"@type": "HowToTool", "name": "Stud finder"}, {"@type": "HowToTool", "name": "Level"}, {"@type": "HowToTool", "name": "Drill with bits"}, {"@type": "HowToTool", "name": "Socket wrench"}, {"@type": "HowToTool", "name": "Tape measure and pencil"}, {"@type": "HowToTool", "name": "A helper"}], "supply": [{"@type": "HowToSupply", "name": "TV wall mount that matches your TV’s VESA size and weight"}, {"@type": "HowToSupply", "name": "Cable cover (optional)"}], "step": [{"@type": "HowToStep", "position": 1, "name": "Check the mount fits the TV", "text": "On the back of the TV is a square of four screw holes; its spacing (such as 200×200 or 400×400 mm) is the VESA size. The mount must match that size and be rated for the TV’s weight."}, {"@type": "HowToStep", "position": 2, "name": "Pick the height", "text": "The middle of the screen should be at eye level when seated, about 42 in from the floor. Above a fireplace is usually too high and too hot."}, {"@type": "HowToStep", "position": 3, "name": "Find two studs", "text": "Mark the centers of two studs. Confirm with a small nail where the plate will cover it."}, {"@type": "HowToStep", "position": 4, "name": "Mark and drill", "text": "Hold the wall plate level on the studs, mark the holes in the middle of each stud, and drill pilot holes the size the instructions give."}, {"@type": "HowToStep", "position": 5, "name": "Bolt the plate on", "text": "Drive the lag bolts with the socket wrench until snug. Too tight strips the wood. Check level again."}, {"@type": "HowToStep", "position": 6, "name": "Fit the arms to the TV", "text": "Screw the brackets to the back of the TV with the bolts from the kit."}, {"@type": "HowToStep", "position": 7, "name": "Hang it with a helper", "text": "Lift the TV together, hook it onto the wall plate, and engage the safety locks or screws at the bottom."}, {"@type": "HowToStep", "position": 8, "name": "Tidy the cables", "text": "Run cables in a paintable cable cover on the wall."}]}</script>
-<meta name="fixit-root" content="https://fixit-bench.onrender.com">
+<meta name="fixit-root" content="https://fixitbench.org">
 <meta name="claude:search" content="A home repair guide app with step-by-step instructions for everyday handy work, grouped into plumbing, electrical, walls and carpentry, and measuring. It opens on a search page where you describe your problem in plain words and it matches you to the right guide; categories narrow the search. Guides coverpatching drywall, fixing a leaky faucet, resetting a breaker, replacing a light switch, measuring a room, unclogging a sink, fixing a running toilet and more. Each guide has a drawing, a tools checklist, steps you tick off on a tape-measure progress bar, and a room measuring calculator. Like a DIY handbook or home maintenance manual in tape-measure yellow.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1005,6 +1005,7 @@ function rank(q,cid){
 let askCat=null;
 const ROOT=(document.querySelector('meta[name="fixit-root"]')||{}).content;
 const PATHS=!!ROOT&&location.origin===ROOT;
+if(ROOT&&location.hostname==='fixit-bench.onrender.com')location.replace(ROOT+location.pathname+location.search+location.hash);
 const gurl=id=>PATHS?'/guides/'+id+'/':'#'+id;
 const prourl=id=>PATHS?'/find-a-pro/?job='+id:'#pros-'+id;
 const partnerurl=PATHS?'/become-a-pro/':'#become-pro';

@@ -5,15 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How to reset a tripped breaker or GFCI: step-by-step guide | Fix-It Bench</title>
 <meta name="description" content="Brings power back to dead outlets or lights. Usually a breaker in the panel or a GFCI outlet has tripped to protect the circuit.">
-<link rel="canonical" href="https://fixit-bench.onrender.com/guides/breaker/">
+<link rel="canonical" href="https://fixitbench.org/guides/breaker/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Fix-It Bench">
 <meta property="og:title" content="How to reset a tripped breaker or GFCI: step-by-step guide | Fix-It Bench">
 <meta property="og:description" content="Brings power back to dead outlets or lights. Usually a breaker in the panel or a GFCI outlet has tripped to protect the circuit.">
-<meta property="og:url" content="https://fixit-bench.onrender.com/guides/breaker/">
+<meta property="og:url" content="https://fixitbench.org/guides/breaker/">
 <meta name="twitter:card" content="summary">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "Reset a tripped breaker or GFCI", "description": "Brings power back to dead outlets or lights. Usually a breaker in the panel or a GFCI outlet has tripped to protect the circuit.", "tool": [{"@type": "HowToTool", "name": "Flashlight"}, {"@type": "HowToTool", "name": "A lamp or phone charger to test outlets"}, {"@type": "HowToTool", "name": "Dry hands and dry footing"}], "supply": [], "step": [{"@type": "HowToStep", "position": 1, "name": "Check how much is out", "text": "If the whole house and the neighbours are dark, it’s the utility; call them. If only some rooms or outlets are dead, it’s a breaker or GFCI."}, {"@type": "HowToStep", "position": 2, "name": "Unplug what was running", "text": "Switch off or unplug heaters, hair dryers, microwaves and anything else on the dead circuit. The overload that tripped it will trip it again."}, {"@type": "HowToStep", "position": 3, "name": "Look for a tripped GFCI outlet", "text": "GFCI outlets have TEST and RESET buttons and sit in bathrooms, kitchens, garages, basements and outdoors. One GFCI can protect ordinary outlets in other rooms, so check them all. Press RESET firmly until it clicks."}, {"@type": "HowToStep", "position": 4, "name": "Find the tripped breaker", "text": "Open the panel door. A tripped breaker sits in the middle position, out of line with the others, or shows an orange or red flag. The labels on the door tell you which room is which."}, {"@type": "HowToStep", "position": 5, "name": "Reset it", "text": "Stand to the side of the panel with dry hands. Push the handle fully to OFF first, then firmly to ON. It won’t reset if you skip the OFF."}, {"@type": "HowToStep", "position": 6, "name": "Test, then add loads back one at a time", "text": "Check the outlets with a lamp. Plug things back in one by one; if one device trips it every time, that device is the problem. Spread heavy loads like heaters across different circuits."}]}</script>
-<meta name="fixit-root" content="https://fixit-bench.onrender.com">
+<meta name="fixit-root" content="https://fixitbench.org">
 <meta name="claude:search" content="A home repair guide app with step-by-step instructions for everyday handy work, grouped into plumbing, electrical, walls and carpentry, and measuring. It opens on a search page where you describe your problem in plain words and it matches you to the right guide; categories narrow the search. Guides coverpatching drywall, fixing a leaky faucet, resetting a breaker, replacing a light switch, measuring a room, unclogging a sink, fixing a running toilet and more. Each guide has a drawing, a tools checklist, steps you tick off on a tape-measure progress bar, and a room measuring calculator. Like a DIY handbook or home maintenance manual in tape-measure yellow.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1005,6 +1005,7 @@ function rank(q,cid){
 let askCat=null;
 const ROOT=(document.querySelector('meta[name="fixit-root"]')||{}).content;
 const PATHS=!!ROOT&&location.origin===ROOT;
+if(ROOT&&location.hostname==='fixit-bench.onrender.com')location.replace(ROOT+location.pathname+location.search+location.hash);
 const gurl=id=>PATHS?'/guides/'+id+'/':'#'+id;
 const prourl=id=>PATHS?'/find-a-pro/?job='+id:'#pros-'+id;
 const partnerurl=PATHS?'/become-a-pro/':'#become-pro';

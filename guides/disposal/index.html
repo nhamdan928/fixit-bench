@@ -5,15 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How to unjam a garbage disposal: step-by-step guide | Fix-It Bench</title>
 <meta name="description" content="Get a humming or silent garbage disposal spinning again by freeing the jammed grinding plate and pressing the reset button.">
-<link rel="canonical" href="https://fixit-bench.onrender.com/guides/disposal/">
+<link rel="canonical" href="https://fixitbench.org/guides/disposal/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Fix-It Bench">
 <meta property="og:title" content="How to unjam a garbage disposal: step-by-step guide | Fix-It Bench">
 <meta property="og:description" content="Get a humming or silent garbage disposal spinning again by freeing the jammed grinding plate and pressing the reset button.">
-<meta property="og:url" content="https://fixit-bench.onrender.com/guides/disposal/">
+<meta property="og:url" content="https://fixitbench.org/guides/disposal/">
 <meta name="twitter:card" content="summary">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "Unjam a garbage disposal", "description": "Get a humming or silent garbage disposal spinning again by freeing the jammed grinding plate and pressing the reset button.", "tool": [{"@type": "HowToTool", "name": "Disposal hex wrench or any ¼ in Allen key"}, {"@type": "HowToTool", "name": "Flashlight"}, {"@type": "HowToTool", "name": "Tongs or pliers"}, {"@type": "HowToTool", "name": "Bucket and towel"}], "supply": [], "step": [{"@type": "HowToStep", "position": 1, "name": "Switch it off and unplug it", "text": "Turn the disposal switch off. If it plugs in under the sink, unplug it; if it’s wired in, switch off its breaker."}, {"@type": "HowToStep", "position": 2, "name": "Look for the blockage", "text": "Shine a flashlight down the drain. Pull out anything you can see, such as a bottle cap or fruit pit, with tongs or pliers."}, {"@type": "HowToStep", "position": 3, "name": "Free the plate from below", "text": "Find the hex socket in the center of the bottom of the unit. Fit the ¼ in wrench and work it back and forth until it turns full circles freely."}, {"@type": "HowToStep", "position": 4, "name": "Press the reset button", "text": "Find the small red or black button on the bottom of the unit. If it has popped out, wait 10 minutes for the motor to cool, then press it in until it clicks."}, {"@type": "HowToStep", "position": 5, "name": "Test with water running", "text": "Plug it back in or turn the breaker on. Run cold water and switch the disposal on. It should spin smoothly."}, {"@type": "HowToStep", "position": 6, "name": "Keep it clear", "text": "Run cold water before, during and for 15 seconds after grinding. Keep out grease, bones, stringy peels, pasta, rice and coffee grounds."}]}</script>
-<meta name="fixit-root" content="https://fixit-bench.onrender.com">
+<meta name="fixit-root" content="https://fixitbench.org">
 <meta name="claude:search" content="A home repair guide app with step-by-step instructions for everyday handy work, grouped into plumbing, electrical, walls and carpentry, and measuring. It opens on a search page where you describe your problem in plain words and it matches you to the right guide; categories narrow the search. Guides coverpatching drywall, fixing a leaky faucet, resetting a breaker, replacing a light switch, measuring a room, unclogging a sink, fixing a running toilet and more. Each guide has a drawing, a tools checklist, steps you tick off on a tape-measure progress bar, and a room measuring calculator. Like a DIY handbook or home maintenance manual in tape-measure yellow.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1005,6 +1005,7 @@ function rank(q,cid){
 let askCat=null;
 const ROOT=(document.querySelector('meta[name="fixit-root"]')||{}).content;
 const PATHS=!!ROOT&&location.origin===ROOT;
+if(ROOT&&location.hostname==='fixit-bench.onrender.com')location.replace(ROOT+location.pathname+location.search+location.hash);
 const gurl=id=>PATHS?'/guides/'+id+'/':'#'+id;
 const prourl=id=>PATHS?'/find-a-pro/?job='+id:'#pros-'+id;
 const partnerurl=PATHS?'/become-a-pro/':'#become-pro';

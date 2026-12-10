@@ -146,6 +146,20 @@ main{padding:26px max(4vw,16px) 60px}
 .pro ul{margin:0;padding-left:20px}
 .findpro{display:inline-block;margin-top:14px;background:var(--y);color:#16181b;font-weight:800;text-decoration:none;border:2px solid #16181b;border-radius:10px;padding:10px 18px;font-size:17px}
 .findpro:hover{background:#ffd54d}
+.probtns{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+.probtns .findpro{margin-top:0}
+.becomepro{display:inline-block;color:var(--ink);font-weight:800;text-decoration:none;border:2px solid var(--ink);border-radius:10px;padding:10px 18px;font-size:17px}
+.becomepro:hover{background:var(--panel)}
+.joinpro{margin-top:26px;border:2px solid var(--ink);border-radius:12px;padding:16px 18px;background:var(--yd);display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between}
+.joinpro h2{margin:0 0 4px}
+.joinpro p{margin:0}
+.joinpro .findpro{margin-top:0}
+.pform{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px 16px;margin-top:12px}
+.pform label{display:grid;gap:4px;font-weight:700;font-size:15px}
+.pform input,.pform select{height:48px;border:2px solid var(--ink);border-radius:10px;padding:0 12px;font-size:17px;background:var(--bg)}
+.pform .full{grid-column:1/-1}
+.pform button{justify-self:start;height:52px;border:2px solid #16181b;background:var(--y);color:#16181b;border-radius:12px;padding:0 22px;font-weight:800;font-size:17px;cursor:pointer}
+.steps3{padding-left:22px}
 .disc{margin:14px 0 0;font-size:14px;color:var(--mut);max-width:75ch}
 .disc a{color:var(--mut)}
 .doc{max-width:760px}
@@ -210,7 +224,7 @@ svg text{fill:var(--ink);font:600 14px Archivo,system-ui,sans-serif;paint-order:
   <div class="tape"><div class="blade" aria-hidden="true"><i style="width:0%"></i></div><output>0 of 8 steps</output></div>
   <ol class="steps"><li class="step now"><button data-i="0" aria-pressed="false" aria-label="Mark step 1 done">1</button><div><h4>Sketch the room</h4><p>Draw a rough floor plan from above. Mark doors, which way they swing, windows, the closet and anything fixed like radiators or vents. Measurements go on this sketch.</p></div></li><li class="step"><button data-i="1" aria-pressed="false" aria-label="Mark step 2 done">2</button><div><h4>Measure the length</h4><p>Measure wall to wall along the floor, the longest direction first. Hook the tape on one wall or butt its case against it; if using the case, add the case length printed on its side (often 3 in). Read to the nearest ⅛ in or 5 mm.</p><div class="note"><b>Tip:</b> Measure each wall in two places. Rooms are rarely perfectly square; use the larger number for buying materials.</div></div></li><li class="step"><button data-i="2" aria-pressed="false" aria-label="Mark step 3 done">3</button><div><h4>Measure the width</h4><p>Do the same across the other direction, again in two spots, near each end of the wall.</p></div></li><li class="step"><button data-i="3" aria-pressed="false" aria-label="Mark step 4 done">4</button><div><h4>Check if it’s square</h4><p>Measure both diagonals corner to corner. If they match within about ½ in (1 cm), the room is square. If not, flooring and rugs will need trimming along one wall.</p></div></li><li class="step"><button data-i="4" aria-pressed="false" aria-label="Mark step 5 done">5</button><div><h4>Measure ceiling height</h4><p>Floor to ceiling in two or three spots. Most rooms are 8 ft (2.4 m), but older homes vary.</p></div></li><li class="step"><button data-i="5" aria-pressed="false" aria-label="Mark step 6 done">6</button><div><h4>Measure doors and windows</h4><p>Width and height of each opening, its distance from the nearest corner, and the window sill height. You need these for paint, furniture placement and curtains.</p></div></li><li class="step"><button data-i="6" aria-pressed="false" aria-label="Mark step 7 done">7</button><div><h4>Add closets and alcoves</h4><p>Treat each bump-out as its own rectangle, measure it, and add its area to the main room.</p></div></li><li class="step"><button data-i="7" aria-pressed="false" aria-label="Mark step 8 done">8</button><div><h4>Run the numbers</h4><p>Enter length, width, height, doors and windows in the calculator above. Buy about 10% extra flooring for cuts (15% if laid on a diagonal). One gallon of paint covers about 350–400 sq ft per coat.</p></div></li></ol>
   
-  <div class="pro"><h3>Call a pro if</h3><ul><li>You need exact drawings for a renovation permit or a contractor’s bid; a contractor will measure anyway.</li></ul><a class="findpro" href="/find-a-pro/?job=measure">Find a pro near you ›</a></div>
+  <div class="pro"><h3>Call a pro if</h3><ul><li>You need exact drawings for a renovation permit or a contractor’s bid; a contractor will measure anyway.</li></ul><div class="probtns"><a class="findpro" href="/find-a-pro/?job=measure">Find a pro near you ›</a><a class="becomepro" href="/become-a-pro/">Become a pro with us</a></div></div>
   <p class="disc">This guide is general information, not professional advice. You’re responsible for working safely and following local codes and permit rules. <a href="/disclaimer/">Read the safety and liability disclaimer</a>.</p>
   </main>
 </div>
@@ -592,6 +606,10 @@ const ROOT=(document.querySelector('meta[name="fixit-root"]')||{}).content;
 const PATHS=!!ROOT&&location.origin===ROOT;
 const gurl=id=>PATHS?'/guides/'+id+'/':'#'+id;
 const prourl=id=>PATHS?'/find-a-pro/?job='+id:'#pros-'+id;
+const partnerurl=PATHS?'/become-a-pro/':'#become-pro';
+// Where pro partner applications are emailed. Leave empty to show "Applications open soon" instead of the form.
+const PARTNER_EMAIL='';
+const plural=t=>t==='handyman'?'handymen':t+'s';
 const TRADES=['plumber','electrician','handyman','painter','HVAC technician','carpenter','drywall contractor','general contractor'];
 const TRADE={faucet:'plumber',sinkfaucet:'plumber',shower:'plumber',drain:'plumber',toilet:'plumber',toiletseat:'plumber',caulk:'plumber',vanity:'plumber',breaker:'electrician',switch:'electrician',smoke:'electrician',paint:'painter',filter:'HVAC technician',drywall:'drywall contractor',cabinet:'carpenter',measure:'general contractor'};
 function disclaimerHTML(){
@@ -613,14 +631,26 @@ function prosHTML(job){
   <form class="proform" id="proform" novalidate><label for="trade">Type of pro<select id="trade">${TRADES.map(x=>`<option${x===t?' selected':''}>${x}</option>`).join('')}</select></label><label for="zip">ZIP code<input id="zip" inputmode="numeric" autocomplete="postal-code" maxlength="5" value="${esc(zip)}" placeholder="12345"></label><button type="submit">Find pros</button></form>
   <p class="proerr" id="proerr" hidden>Enter a 5-digit ZIP code.</p>
   <div class="prolist" id="prolist"></div>
+  <section class="joinpro"><div><h2>Are you a local pro?</h2><p>Join our network and get matched with homeowners near you who need a hand.</p></div><a class="findpro" href="${partnerurl}">Become a pro with us ›</a></section>
   <section class="hire"><h2>Before you hire</h2><ul><li>Check they’re licensed for this work in your state and carry liability insurance.</li><li>Get at least three written quotes for bigger jobs.</li><li>Ask who pulls any permits the job needs.</li><li>Read recent reviews and ask for references.</li><li>Don’t pay the full price up front.</li></ul></section>
   <p class="disc">Your ZIP code is saved only in this browser. See the <a href="${PATHS?'/disclaimer/':'#disclaimer'}">safety and liability disclaimer</a>.</p></div>`;
 }
 function proResults(t,z){
-  const pl=t==='HVAC technician'?'HVAC technicians':t+'s';
+  const pl=plural(t);
   return `<div class="miss"><h3>Coming soon to ${esc(z)}</h3><p>We’re setting up partnerships with trusted local pro networks so we can show you ${esc(pl)} near you right here. Check back soon.</p><p class="small">In the meantime, use the checklist below when you hire.</p></div>`;
 }
-function renderDoc(kind,job){view=kind;$('#main').innerHTML=kind==='pros'?prosHTML(job):disclaimerHTML();scrollTo({top:0})}
+function partnerHTML(){
+  return `<a class="back" href="${PATHS?'/find-a-pro/':'#pros'}">‹ Back to Find a pro</a><article class="doc"><h1>Become a pro with us</h1>
+  <p class="lead">Fix-It Bench helps homeowners with small jobs around the house. When a job is bigger than they can handle, we point them to a trusted local pro. Join our network to get matched with customers in your area.</p>
+  <h2>Who we’re looking for</h2><p>${TRADES.map(plural).join(', ').replace(/^./,c=>c.toUpperCase())}.</p>
+  <h2>What we ask of partners</h2><ul><li>Licensed for your trade where your state requires it.</li><li>Carry general liability insurance.</li><li>Good reviews or references from recent customers.</li><li>Clear, written quotes before work starts.</li></ul>
+  <h2>How it works</h2><ol class="steps3"><li>Apply with a few details about your business.</li><li>We check your license, insurance and reviews.</li><li>Once approved, you’re matched with homeowners in the ZIP codes you serve.</li></ol><p>We’ll share how matching and pricing work when we review your application.</p>
+  <h2>Apply</h2>${PARTNER_EMAIL?`<p>Fill this in and we’ll open your email app with your answers ready to send. Nothing is sent until you press Send.</p>
+  <form class="pform" id="pform" novalidate><label for="pname">Your name<input id="pname" autocomplete="name" required></label><label for="pbiz">Business name<input id="pbiz" autocomplete="organization" required></label><label for="ptrade">Trade<select id="ptrade">${TRADES.map(t=>`<option>${t}</option>`).join('')}</select></label><label for="pphone">Phone<input id="pphone" type="tel" autocomplete="tel" required></label><label for="pzips">ZIP codes you serve<input id="pzips" placeholder="e.g. 60614, 60657" required></label><label for="plic">License number and state<input id="plic"></label><label for="pweb" class="full">Website or reviews link (optional)<input id="pweb" type="url" placeholder="https://"></label><p class="proerr full" id="perr" hidden>Please fill in your name, business, phone and ZIP codes.</p><button type="submit">Apply by email ›</button></form>`
+  :`<div class="miss"><h3>Applications open soon</h3><p>We’re getting the partner program ready. Check back shortly to apply.</p></div>`}
+  </article>`;
+}
+function renderDoc(kind,job){view=kind;$('#main').innerHTML=kind==='pros'?prosHTML(job):kind==='partner'?partnerHTML():disclaimerHTML();scrollTo({top:0})}
 function renderAsk(cid){
   askCat=cid;view='ask';try{sessionStorage.setItem('fixit-cat',cid)}catch(e){}const c=[ALL,...CATS].find(x=>x.id===cid);
   $('#main').innerHTML=`<div class="ask"><h1>What can I do for you?</h1><p class="lead">Tell me what’s wrong in your own words and I’ll find the right ${cid==='all'?'':esc(c.name.toLowerCase())+' '}guide.</p>
@@ -667,7 +697,7 @@ function guideHTML(g,s){
   <div class="tape"><div class="blade" aria-hidden="true"><i style="width:${pct}%"></i></div><output>${done.size} of ${g.steps.length} steps</output>${done.size?'<button class="reset" id="rs">Start over</button>':''}</div>
   <ol class="steps">${g.steps.map((x,i)=>`<li class="step${done.has(i)?' done':''}${i===next?' now':''}"><button data-i="${i}" aria-pressed="${done.has(i)}" aria-label="Mark step ${i+1} ${done.has(i)?'not done':'done'}">${done.has(i)?'✓':i+1}</button><div><h4>${esc(x.t)}</h4><p>${esc(x.d)}</p>${x.tip?`<div class="note"><b>Tip:</b> ${esc(x.tip)}</div>`:''}${x.w?`<div class="note w"><b>Safety:</b> ${esc(x.w)}</div>`:''}</div></li>`).join('')}</ol>
   ${next===-1?'<p class="note"><b>All done.</b> Clean up, put the tools away, and enjoy the fix.</p>':''}
-  <div class="pro"><h3>Call a pro if</h3><ul>${g.pro.map(p=>`<li>${esc(p)}</li>`).join('')}</ul><a class="findpro" href="${prourl(g.id)}">Find a pro near you ›</a></div>
+  <div class="pro"><h3>Call a pro if</h3><ul>${g.pro.map(p=>`<li>${esc(p)}</li>`).join('')}</ul><div class="probtns"><a class="findpro" href="${prourl(g.id)}">Find a pro near you ›</a><a class="becomepro" href="${partnerurl}">Become a pro with us</a></div></div>
   <p class="disc">This guide is general information, not professional advice. You’re responsible for working safely and following local codes and permit rules. <a href="${PATHS?'/disclaimer/':'#disclaimer'}">Read the safety and liability disclaimer</a>.</p>
   ${rel.length?`<nav class="related" aria-label="Related guides"><h3>More ${esc(cat.name.toLowerCase())} jobs</h3><ul>${rel.map(i=>{const r=G.find(x=>x.id===i);return `<li><a href="${gurl(i)}" data-go="${i}">${esc(r.name)}</a></li>`}).join('')}</ul></nav>`:''}`;
 }
@@ -718,6 +748,7 @@ function route(){
   if(h.startsWith('cat-')&&[ALL,...CATS].some(c=>'cat-'+c.id===h)){home(h.slice(4));return}
   if(h==='disclaimer'||m.dataset.view==='disclaimer'){renderDoc('disclaimer');return}
   if(h==='pros'||h.startsWith('pros-')){renderDoc('pros',h.slice(5));return}
+  if(h==='become-pro'||m.dataset.view==='partner'){renderDoc('partner');return}
   if(m.dataset.view==='pros'){renderDoc('pros',new URLSearchParams(location.search).get('job'));return}
   if(G.some(g=>g.id===h)){if(PATHS&&m.dataset.guide!==h){location.replace(gurl(h));return}go(h);return}
   if(m.dataset.static)return;
@@ -742,6 +773,10 @@ $('#main').addEventListener('click',e=>{
 });
 $('#main').addEventListener('change',e=>{const t=e.target.dataset.t;if(t===undefined)return;const s=st(cur.id),i=+t,k=s.t.indexOf(i);e.target.checked?k<0&&s.t.push(i):k>=0&&s.t.splice(k,1);save()});
 $('#main').addEventListener('submit',e=>{
+  if(e.target.id==='pform'){e.preventDefault();
+    const v=id=>$('#'+id).value.trim(),ok=v('pname')&&v('pbiz')&&v('pphone')&&v('pzips');$('#perr').hidden=!!ok;if(!ok)return;
+    const body=`Name: ${v('pname')}\nBusiness: ${v('pbiz')}\nTrade: ${v('ptrade')}\nPhone: ${v('pphone')}\nZIP codes served: ${v('pzips')}\nLicense number and state: ${v('plic')}\nWebsite or reviews: ${v('pweb')}\n`;
+    location.href='mailto:'+PARTNER_EMAIL+'?subject='+encodeURIComponent('Pro partner application: '+v('pbiz')+' ('+v('ptrade')+')')+'&body='+encodeURIComponent(body);return}
   if(e.target.id!=='proform')return;e.preventDefault();
   const z=$('#zip').value.trim(),t=$('#trade').value,ok=/^\d{5}$/.test(z);
   $('#proerr').hidden=ok;if(!ok){$('#zip').focus();return}

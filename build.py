@@ -6,7 +6,7 @@ index.html is the only file to edit. After changing it, run:
     python3 build.py
 
 This writes guides/<id>/index.html for every guide, guides/index.html (a list
-of all guides), disclaimer/, find-a-pro/, sitemap.xml and robots.txt. Commit them along with index.html.
+of all guides), disclaimer/, find-a-pro/, become-a-pro/, sitemap.xml and robots.txt. Commit them along with index.html.
 
 The guide text is rendered by the app's own JavaScript (run through macOS's
 built-in JavaScript engine via osascript), so the pages always match the app.
@@ -37,7 +37,8 @@ __OUT = JSON.stringify({
     steps: g.steps, buy: BUY[g.id] ? BUY[g.id].items : [], html: guideHTML(g, {s: [], t: []})})),
   cats: CATS.map(c => ({id: c.id, name: c.name, ids: c.ids})),
   disclaimer: disclaimerHTML(),
-  pros: prosHTML(null)
+  pros: prosHTML(null),
+  partner: partnerHTML()
 });
 }
 __OUT;'''
@@ -127,7 +128,9 @@ for slug, view, title, desc, body in [
     ('disclaimer', 'disclaimer', 'Safety and liability disclaimer | Fix-It Bench',
      'Read before starting any job: Fix-It Bench guides are general information, not professional advice.', data['disclaimer']),
     ('find-a-pro', 'pros', 'Find a pro near you | Fix-It Bench',
-     'Enter your ZIP code to find plumbers, electricians, handymen and other local pros.', data['pros'])]:
+     'Enter your ZIP code to find plumbers, electricians, handymen and other local pros.', data['pros']),
+    ('become-a-pro', 'partner', 'Become a pro with us | Fix-It Bench',
+     'Plumbers, electricians, handymen and other pros: join the Fix-It Bench network and get matched with homeowners near you.', data['partner'])]:
     d = os.path.join(HERE, slug)
     if os.path.isdir(d):
         shutil.rmtree(d)

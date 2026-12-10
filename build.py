@@ -11,6 +11,7 @@ of all guides), disclaimer/, find-a-pro/, become-a-pro/, sitemap.xml and robots.
 The guide text is rendered by the app's own JavaScript (run through macOS's
 built-in JavaScript engine via osascript), so the pages always match the app.
 """
+import hashlib
 import html
 import json
 import os
@@ -26,6 +27,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 src = open(os.path.join(HERE, 'index.html'), encoding='utf-8').read()
 src = src.replace(re.search(r'<meta name="fixit-root" content="[^"]*">', src).group(0),
                   f'<meta name="fixit-root" content="{SITE}">')
+page_src = re.sub(r'\n?<!--og-->.*?<!--/og-->', '', src, flags=re.S)
 
 # 1. Run the app's script with a tiny fake browser and collect each guide's HTML.
 script = src[src.index('<script>') + len('<script>'):src.rindex('</script>')]
@@ -34,7 +36,8 @@ assert script.rstrip().endswith(tail), 'expected the script to end with route();
 script = script.rstrip()[:-len(tail)] + '''
 __OUT = JSON.stringify({
   guides: G.map(g => ({id: g.id, name: g.name, sum: g.sum, time: g.time, tools: g.tools,
-    steps: g.steps, buy: BUY[g.id] ? BUY[g.id].items : [], html: guideHTML(g, {s: [], t: []})})),
+    steps: g.steps, buy: BUY[g.id] ? BUY[g.id].items : [], faq: FAQ[g.id] || [], art: ART[g.id] || '',
+    lvl: g.lvl, html: guideHTML(g, {s: [], t: []})})),
   cats: CATS.map(c => ({id: c.id, name: c.name, ids: c.ids})),
   disclaimer: disclaimerHTML(),
   pros: prosHTML(null),
@@ -71,15 +74,21 @@ finally:
 data = json.loads(out)
 
 # 2. Write the pages.
-def page(title, desc, url, main_attrs, main_html, extra_head=''):
-    p = src
+def how(name):
+    return 'How to ' + name[0].lower() + name[1:]
+
+def page(title, desc, url, main_attrs, main_html, extra_head='', image='site'):
+    p = page_src
     p = re.sub(r'<title>.*?</title>', f'<title>{html.escape(title)}</title>', p, count=1)
     p = re.sub(r'<meta name="description" content="[^"]*">',
                f'<meta name="description" content="{html.escape(desc)}">', p, count=1)
     p = re.sub(r'<link rel="canonical" href="[^"]*">', f'<link rel="canonical" href="{url}">', p, count=1)
     og = (f'\n<meta property="og:type" content="article">\n<meta property="og:site_name" content="Fix-It Bench">'
           f'\n<meta property="og:title" content="{html.escape(title)}">\n<meta property="og:description" content="{html.escape(desc)}">'
-          f'\n<meta property="og:url" content="{url}">\n<meta name="twitter:card" content="summary">')
+          f'\n<meta property="og:url" content="{url}">\n<meta property="og:image" content="{SITE}/previews/{image}.png">'
+          f'\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">'
+          f'\n<meta property="og:image:alt" content="{html.escape(title.split(" | ")[0])}">'
+          f'\n<meta name="twitter:card" content="summary_large_image">')
     p = p.replace(f'<link rel="canonical" href="{url}">', f'<link rel="canonical" href="{url}">' + og + extra_head, 1)
     p = p.replace('<a href="#" id="home">', '<a href="/" id="home">', 1)
     p = p.replace('<main id="main" aria-live="polite"></main>',
@@ -94,18 +103,24 @@ os.makedirs(out_dir)
 urls = [SITE + '/', SITE + '/guides/']
 for g in data['guides']:
     url = f"{SITE}/guides/{g['id']}/"
+    g['how'] = how(g['name'])
     howto = {
-        '@context': 'https://schema.org', '@type': 'HowTo', 'name': g['name'], 'description': g['sum'],
+        '@context': 'https://schema.org', '@type': 'HowTo', 'name': g['how'], 'description': g['sum'],
+        'image': f"{SITE}/previews/{g['id']}.png",
         'tool': [{'@type': 'HowToTool', 'name': t} for t in g['tools']],
         'supply': [{'@type': 'HowToSupply', 'name': b} for b in g['buy']],
         'step': [{'@type': 'HowToStep', 'position': i + 1, 'name': s['t'], 'text': s['d']} for i, s in enumerate(g['steps'])],
     }
     ld = '\n<script type="application/ld+json">' + json.dumps(howto, ensure_ascii=False).replace('</', '<\\/') + '</script>'
-    title = f"How to {g['name'][0].lower() + g['name'][1:]}: step-by-step guide | Fix-It Bench"
+    if g['faq']:
+        faq = {'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [
+            {'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in g['faq']]}
+        ld += '\n<script type="application/ld+json">' + json.dumps(faq, ensure_ascii=False).replace('</', '<\\/') + '</script>'
+    title = f"{g['how']}: step-by-step guide | Fix-It Bench"
     d = os.path.join(out_dir, g['id'])
     os.makedirs(d)
     with open(os.path.join(d, 'index.html'), 'w', encoding='utf-8') as f:
-        f.write(page(title, g['sum'], url, f'data-guide="{g["id"]}"', g['html'], ld))
+        f.write(page(title, g['sum'], url, f'data-guide="{g["id"]}"', g['html'], ld, g['id']))
     urls.append(url)
 
 byid = {g['id']: g for g in data['guides']}
@@ -115,7 +130,7 @@ for c in data['cats']:
     lst.append(f'<h2>{html.escape(c["name"])}</h2><div class="hits">')
     for i in c['ids']:
         g = byid[i]
-        lst.append(f'<a class="hit" href="/guides/{i}/" style="text-decoration:none;color:inherit"><span><b>{html.escape(g["name"])}</b>'
+        lst.append(f'<a class="hit" href="/guides/{i}/" style="text-decoration:none;color:inherit"><span><b>{html.escape(how(g["name"]))}</b>'
                    f'<small>{html.escape(g["sum"])}</small></span><span class="go">Show me how ›</span></a>')
     lst.append('</div>')
 lst.append('</div>')
@@ -138,6 +153,72 @@ for slug, view, title, desc, body in [
     with open(os.path.join(d, 'index.html'), 'w', encoding='utf-8') as f:
         f.write(page(title, desc, f'{SITE}/{slug}/', f'data-view="{view}"', body))
     urls.append(f'{SITE}/{slug}/')
+
+# 3. Preview images (1200x630) for link previews, drawn with headless Chrome.
+#    An image is only redrawn when its text or drawing changes.
+CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
+css_root = re.search(r':root\{color-scheme[^}]*\}', src).group(0)
+css_root = re.sub(r'light-dark\(([^,]+),[^)]+\)', r'\1', css_root).replace('color-scheme:light dark;', '')
+css_svg = '\n'.join(re.findall(r'^svg [^\n]*$', src, re.M))
+PLAN = ('<rect class="w" x="40" y="24" width="240" height="180"/><path class="k" d="M40 24h240v180H40z"/>'
+        '<path class="k" d="M40 204h60M140 204h140" /><path class="kt" d="M100 204a40 40 0 0 1 40-40"/>'
+        '<rect class="y" x="120" y="20" width="80" height="8"/><text x="130" y="60">12 ft</text><text x="230" y="120">11 ft</text>')
+
+def card_html(title, sub, art):
+    return f'''<!DOCTYPE html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<style>{css_root}
+html,body{{margin:0;width:1200px;height:630px;overflow:hidden;background:var(--bg);color:var(--ink);font-family:Archivo,system-ui,sans-serif}}
+.band{{height:110px;background:var(--y);display:flex;align-items:center;padding:0 56px;position:relative;
+ background-image:repeating-linear-gradient(90deg,#16181b 0 3px,transparent 3px 40px),repeating-linear-gradient(90deg,#16181b 0 2px,transparent 2px 10px);
+ background-size:100% 22px,100% 11px;background-repeat:no-repeat;background-position:0 0,0 0}}
+.logo{{font-size:46px;font-weight:900;font-stretch:125%;letter-spacing:-.02em;color:#16181b;margin-top:22px}}
+.body{{display:flex;gap:44px;padding:40px 56px;height:520px;box-sizing:border-box;align-items:center}}
+.fig{{flex:0 0 520px;height:370px;background:var(--panel);border-radius:22px;overflow:hidden}}
+.fig svg{{width:100%;height:100%}}
+.txt{{flex:1}}
+h1{{margin:0;font-size:58px;line-height:1.02;font-weight:850;font-stretch:112%;letter-spacing:-.02em}}
+p{{margin:22px 0 0;font-size:26px;color:var(--mut);font-weight:600}}
+{css_svg}
+</style></head><body><div class="band"><div class="logo">Fix-It Bench</div></div>
+<div class="body"><div class="fig"><svg viewBox="0 0 320 228" preserveAspectRatio="xMidYMid meet">{art}</svg></div>
+<div class="txt"><h1>{html.escape(title)}</h1><p>{html.escape(sub)}</p></div></div></body></html>'''
+
+cards = {'site': card_html('Step-by-step home repair guides', 'Describe what’s wrong and get the right guide.',
+                           byid['faucet']['art'])}
+for g in data['guides']:
+    cards[g['id']] = card_html(how(g['name']), f"Step-by-step guide · {g['time']} · {g['lvl']}", g['art'] or PLAN)
+
+prev_dir = os.path.join(HERE, 'previews')
+os.makedirs(prev_dir, exist_ok=True)
+man_path = os.path.join(prev_dir, 'manifest.json')
+manifest = json.load(open(man_path)) if os.path.exists(man_path) else {}
+drawn = 0
+if not os.path.exists(CHROME):
+    print('Google Chrome not found: preview images were not updated')
+else:
+    tmp = tempfile.mkdtemp()
+    try:
+        for key, doc in cards.items():
+            h = hashlib.sha256(doc.encode()).hexdigest()
+            png = os.path.join(prev_dir, key + '.png')
+            if manifest.get(key) == h and os.path.exists(png):
+                continue
+            hp = os.path.join(tmp, key + '.html')
+            open(hp, 'w', encoding='utf-8').write(doc)
+            subprocess.run([CHROME, '--headless=new', '--disable-gpu', '--hide-scrollbars', '--force-device-scale-factor=1',
+                            '--window-size=1200,630', '--virtual-time-budget=4000', f'--screenshot={png}', 'file://' + hp],
+                           capture_output=True, check=True, timeout=60)
+            manifest[key] = h
+            drawn += 1
+    finally:
+        shutil.rmtree(tmp)
+    for f in os.listdir(prev_dir):
+        if f.endswith('.png') and f[:-4] not in cards:
+            os.remove(os.path.join(prev_dir, f))
+    manifest = {k: v for k, v in manifest.items() if k in cards}
+    json.dump(manifest, open(man_path, 'w'), indent=0, sort_keys=True)
+print(f'Preview images: {drawn} drawn, {len(cards) - drawn} unchanged')
 
 today = date.today().isoformat()
 with open(os.path.join(HERE, 'sitemap.xml'), 'w', encoding='utf-8') as f:

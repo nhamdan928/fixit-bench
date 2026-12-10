@@ -89,6 +89,14 @@ header .logo a{color:inherit;text-decoration:none}
 .ex{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .ex button{border:1.5px solid var(--line);background:var(--panel);border-radius:999px;padding:0 14px;min-height:40px;cursor:pointer;font-size:15px}
 .ex button:hover{border-color:var(--ink)}
+@media(min-width:761px){
+body:has(.ask) header{flex-direction:column;align-items:center;justify-content:center;text-align:center}
+body:has(.ask) header p{margin-inline:auto}
+.ask{margin-inline:auto;text-align:center}
+.ask .lead{margin-inline:auto}
+.ask .ex,.ask .list{justify-content:center}
+body:has(.ask) footer{text-align:center}
+}
 .hits{margin-top:26px;display:grid;gap:10px}
 .hits:empty{display:none}
 .hits:not(:empty)+.cats{margin-top:32px}

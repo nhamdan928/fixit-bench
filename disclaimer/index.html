@@ -204,7 +204,7 @@ svg text{fill:var(--ink);font:600 14px Archivo,system-ui,sans-serif;paint-order:
   <h2>When to call a pro</h2><p>If you’re unsure or uncomfortable, or the job involves gas, the main electrical panel, structural changes, or signs of leaks or mold, hire a licensed and insured professional.</p>
   <h2>No warranty</h2><p>Guides are provided “as is”, without warranties of any kind. Times, costs and skill levels are rough estimates. We work to keep guides accurate, but we can’t guarantee they are complete, current or error-free.</p>
   <h2>Limitation of liability</h2><p>To the fullest extent permitted by law, Fix-It Bench and its creators are not liable for any injury, loss or damage to people or property that arises from using these guides, or from work done by you or by anyone you hire.</p>
-  <h2>Other websites and businesses</h2><p>Links to directories, stores and businesses, including the “Find a pro near you” search, are provided for convenience. We don’t control, vet or endorse them, and we aren’t responsible for their services, products or prices.</p>
+  <h2>Other websites and businesses</h2><p>Links to directories, stores and businesses, including any pros shown through “Find a pro near you”, are provided for convenience. We don’t control, vet or endorse them, and we aren’t responsible for their services, products or prices.</p>
   <p>By using Fix-It Bench, you agree to these terms.</p></article></main>
 </div>
 <footer><p>Guides are general information, not professional advice. Work safely and follow your local codes. <a href="/disclaimer/" id="discl">Safety and liability disclaimer</a><span id="allgw"> · <a href="/guides/" id="allg">Browse all guides</a></span></p></footer>
@@ -596,23 +596,22 @@ function disclaimerHTML(){
   <h2>When to call a pro</h2><p>If you’re unsure or uncomfortable, or the job involves gas, the main electrical panel, structural changes, or signs of leaks or mold, hire a licensed and insured professional.</p>
   <h2>No warranty</h2><p>Guides are provided “as is”, without warranties of any kind. Times, costs and skill levels are rough estimates. We work to keep guides accurate, but we can’t guarantee they are complete, current or error-free.</p>
   <h2>Limitation of liability</h2><p>To the fullest extent permitted by law, Fix-It Bench and its creators are not liable for any injury, loss or damage to people or property that arises from using these guides, or from work done by you or by anyone you hire.</p>
-  <h2>Other websites and businesses</h2><p>Links to directories, stores and businesses, including the “Find a pro near you” search, are provided for convenience. We don’t control, vet or endorse them, and we aren’t responsible for their services, products or prices.</p>
+  <h2>Other websites and businesses</h2><p>Links to directories, stores and businesses, including any pros shown through “Find a pro near you”, are provided for convenience. We don’t control, vet or endorse them, and we aren’t responsible for their services, products or prices.</p>
   <p>By using Fix-It Bench, you agree to these terms.</p></article>`;
 }
 function prosHTML(job){
   const g=G.find(x=>x.id===job),t=(g&&TRADE[g.id])||'handyman',zip=store.zip||'';
   const back=g?`<a class="back" href="${gurl(g.id)}">‹ Back to the guide</a>`:`<a class="back" href="${PATHS?'/':'#'}">‹ Back to search</a>`;
-  return `${back}<div class="doc pros"><h1>Find a pro near you</h1><p class="lead">${g?`For help with “${esc(g.name)}”. `:''}Enter your ZIP code and we’ll look up local pros on trusted directories.</p>
+  return `${back}<div class="doc pros"><h1>Find a pro near you</h1><p class="lead">${g?`For help with “${esc(g.name)}”. `:''}Enter your ZIP code to find local pros for this job.</p>
   <form class="proform" id="proform" novalidate><label for="trade">Type of pro<select id="trade">${TRADES.map(x=>`<option${x===t?' selected':''}>${x}</option>`).join('')}</select></label><label for="zip">ZIP code<input id="zip" inputmode="numeric" autocomplete="postal-code" maxlength="5" value="${esc(zip)}" placeholder="12345"></label><button type="submit">Find pros</button></form>
   <p class="proerr" id="proerr" hidden>Enter a 5-digit ZIP code.</p>
   <div class="prolist" id="prolist"></div>
   <section class="hire"><h2>Before you hire</h2><ul><li>Check they’re licensed for this work in your state and carry liability insurance.</li><li>Get at least three written quotes for bigger jobs.</li><li>Ask who pulls any permits the job needs.</li><li>Read recent reviews and ask for references.</li><li>Don’t pay the full price up front.</li></ul></section>
-  <p class="disc">We don’t vet, endorse or get paid by any of these businesses. Your ZIP code is only sent to the site you choose. See the <a href="${PATHS?'/disclaimer/':'#disclaimer'}">safety and liability disclaimer</a>.</p></div>`;
+  <p class="disc">Your ZIP code is saved only in this browser. See the <a href="${PATHS?'/disclaimer/':'#disclaimer'}">safety and liability disclaimer</a>.</p></div>`;
 }
 function proResults(t,z){
-  const q=encodeURIComponent(t+' near '+z),tt=encodeURIComponent(t),zz=encodeURIComponent(z),pl=t==='HVAC technician'?'HVAC technicians':t+'s';
-  const L=[['Google Maps',`Ratings, hours and directions for ${pl} near ${z}`,`https://www.google.com/maps/search/${q}`],['Yelp',`Reviews and photos of ${pl} near ${z}`,`https://www.yelp.com/search?find_desc=${tt}&find_loc=${zz}`],['Better Business Bureau',`Accredited ${pl} near ${z}, with complaint history`,`https://www.bbb.org/search?find_country=USA&find_text=${tt}&find_loc=${zz}`]];
-  return `<h3 style="font-size:17px;color:var(--mut);font-weight:600">${esc(pl[0].toUpperCase()+pl.slice(1))} near ${esc(z)}</h3>`+L.map(([n,d,u])=>`<a class="hit" href="${u}" target="_blank" rel="noopener"><span><b>${n}</b><small>${esc(d)}</small></span><span class="go">Open ›</span></a>`).join('');
+  const pl=t==='HVAC technician'?'HVAC technicians':t+'s';
+  return `<div class="miss"><h3>Coming soon to ${esc(z)}</h3><p>We’re setting up partnerships with trusted local pro networks so we can show you ${esc(pl)} near you right here. Check back soon.</p><p class="small">In the meantime, use the checklist below when you hire.</p></div>`;
 }
 function renderDoc(kind,job){view=kind;$('#main').innerHTML=kind==='pros'?prosHTML(job):disclaimerHTML();scrollTo({top:0})}
 function renderAsk(cid){

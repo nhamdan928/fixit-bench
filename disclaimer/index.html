@@ -177,6 +177,16 @@ main{padding:26px max(4vw,16px) 60px}
 .pform label{display:grid;gap:4px;font-weight:700;font-size:15px}
 .pform input,.pform select{height:48px;border:2px solid var(--ink);border-radius:10px;padding:0 12px;font-size:17px;background:var(--bg)}
 .pform .full{grid-column:1/-1}
+.pform .plic{border:0;padding:0;margin:4px 0 0;display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center}
+.pform .plic legend{font-weight:700;font-size:15px;padding:0;margin-bottom:8px}
+.pform .plic label{display:flex;align-items:center;gap:8px;font-size:17px;font-weight:600;cursor:pointer}
+.pform .plic input{width:22px;height:22px;accent-color:var(--ink);margin:0}
+.pform .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.pform button:disabled{opacity:.6;cursor:wait}
+.pform .pfine{margin:0;font-size:14px;color:var(--mut)}
+.pdone{margin-top:12px;border:2px solid var(--ink);border-radius:12px;padding:16px 18px;background:var(--yd)}
+.pdone h3{margin:0;font-size:22px;font-weight:850}
+.pdone p{margin:6px 0 0}
 .pform button{justify-self:start;height:52px;border:2px solid #16181b;background:var(--y);color:#16181b;border-radius:12px;padding:0 22px;font-weight:800;font-size:17px;cursor:pointer}
 .steps3{padding-left:22px}
 .disc{margin:14px 0 0;font-size:14px;color:var(--mut);max-width:75ch}
@@ -1082,7 +1092,7 @@ const gurl=id=>PATHS?'/guides/'+id+'/':'#'+id;
 const prourl=id=>PATHS?'/find-a-pro/?job='+id:'#pros-'+id;
 const partnerurl=PATHS?'/become-a-pro/':'#become-pro';
 // Where pro partner applications are emailed. Leave empty to show "Applications open soon" instead of the form.
-const PARTNER_EMAIL='';
+const FORM_KEY=''; // Web3Forms access key: applications are emailed to the address it was created with
 const plural=t=>t==='handyman'?'handymen':t+'s';
 const TRADES=['plumber','electrician','handyman','painter','HVAC technician','carpenter','drywall contractor','flooring installer','appliance repair technician','general contractor'];
 const TRADE={faucet:'plumber',sinkfaucet:'plumber',shower:'plumber',drain:'plumber',toilet:'plumber',toiletseat:'plumber',caulk:'plumber',vanity:'plumber',breaker:'electrician',switch:'electrician',smoke:'electrician',paint:'painter',filter:'HVAC technician',drywall:'drywall contractor',cabinet:'carpenter',measure:'general contractor',disposal:'plumber',toiletclog:'plumber',tubdrain:'plumber',waxring:'plumber',supplyline:'plumber',kitchendrain:'plumber',waterheater:'plumber',outlet:'electrician',lightfixture:'electrician',dimmer:'electrician',fanwobble:'electrician',codetector:'electrician',nailpop:'drywall contractor',baseboard:'carpenter',squeakyfloor:'carpenter',lvp:'flooring installer',wallpaper:'painter',dishwasher:'appliance repair technician'};
@@ -1121,9 +1131,12 @@ function partnerHTML(){
   <h2>Who we’re looking for</h2><p>${TRADES.map(plural).join(', ').replace(/^./,c=>c.toUpperCase())}.</p>
   <h2>What we ask of partners</h2><ul><li>Licensed for your trade where your state requires it.</li><li>Carry general liability insurance.</li><li>Good reviews or references from recent customers.</li><li>Clear, written quotes before work starts.</li></ul>
   <h2>How it works</h2><ol class="steps3"><li>Apply with a few details about your business.</li><li>We check your license, insurance and reviews.</li><li>Once approved, you’re matched with homeowners in the ZIP codes you serve.</li></ol><p>We’ll share how matching and pricing work when we review your application.</p>
-  <h2>Apply</h2>${PARTNER_EMAIL?`<p>Fill this in and we’ll open your email app with your answers ready to send. Nothing is sent until you press Send.</p>
-  <form class="pform" id="pform" novalidate><label for="pname">Your name<input id="pname" autocomplete="name" required></label><label for="pbiz">Business name<input id="pbiz" autocomplete="organization" required></label><label for="ptrade">Trade<select id="ptrade">${TRADES.map(t=>`<option>${t}</option>`).join('')}</select></label><label for="pphone">Phone<input id="pphone" type="tel" autocomplete="tel" required></label><label for="pzips">ZIP codes you serve<input id="pzips" placeholder="e.g. 60614, 60657" required></label><label for="plic">License number and state<input id="plic"></label><label for="pweb" class="full">Website or reviews link (optional)<input id="pweb" type="url" placeholder="https://"></label><p class="proerr full" id="perr" hidden>Please fill in your name, business, phone and ZIP codes.</p><button type="submit">Apply by email ›</button></form>`
-  :`<div class="miss"><h3>Applications open soon</h3><p>We’re getting the partner program ready. Check back shortly to apply.</p></div>`}
+  <h2>Apply</h2><p>Tell us a little about your business and we’ll be in touch.</p>
+  <form class="pform" id="pform" novalidate><label for="pname">Name<input id="pname" name="name" autocomplete="name" required></label><label for="pphone">Phone number<input id="pphone" name="phone" type="tel" autocomplete="tel" required></label><label for="pemail">Email<input id="pemail" name="email" type="email" autocomplete="email" required></label><label for="pbiz">Type of business<input id="pbiz" name="business" placeholder="e.g. Plumbing, handyman services" maxlength="120" required></label>
+  <fieldset class="full plic"><legend>Do you have the necessary licenses to operate your business?</legend><label><input type="radio" name="licensed" value="Yes" required> Yes</label><label><input type="radio" name="licensed" value="No"> No</label></fieldset>
+  <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <p class="proerr full" id="perr" hidden></p><button type="submit" id="psend">Send application ›</button><p class="full pfine">We only use these details to review your application and contact you about the network.</p></form>
+  <div class="pdone" id="pdone" hidden role="status"><h3>Thanks, your application is in.</h3><p>We’ll review it and get back to you by phone or email.</p></div>
   </article>`;
 }
 function renderDoc(kind,job){view=kind;$('#main').innerHTML=kind==='pros'?prosHTML(job):kind==='partner'?partnerHTML():disclaimerHTML();scrollTo({top:0})}
@@ -1252,9 +1265,16 @@ $('#main').addEventListener('click',e=>{
 $('#main').addEventListener('change',e=>{const t=e.target.dataset.t;if(t===undefined)return;const s=st(cur.id),i=+t,k=s.t.indexOf(i);e.target.checked?k<0&&s.t.push(i):k>=0&&s.t.splice(k,1);save()});
 $('#main').addEventListener('submit',e=>{
   if(e.target.id==='pform'){e.preventDefault();
-    const v=id=>$('#'+id).value.trim(),ok=v('pname')&&v('pbiz')&&v('pphone')&&v('pzips');$('#perr').hidden=!!ok;if(!ok)return;
-    const body=`Name: ${v('pname')}\nBusiness: ${v('pbiz')}\nTrade: ${v('ptrade')}\nPhone: ${v('pphone')}\nZIP codes served: ${v('pzips')}\nLicense number and state: ${v('plic')}\nWebsite or reviews: ${v('pweb')}\n`;
-    location.href='mailto:'+PARTNER_EMAIL+'?subject='+encodeURIComponent('Pro partner application: '+v('pbiz')+' ('+v('ptrade')+')')+'&body='+encodeURIComponent(body);return}
+    const f=e.target,v=n=>(f.elements[n].value||'').trim(),err=$('#perr'),lic=(f.querySelector('input[name=licensed]:checked')||{}).value;
+    const miss=[!v('name')&&'your name',!/\d{3}.*\d{3}.*\d{4}/.test(v('phone'))&&'a phone number',!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('email'))&&'a valid email',!v('business')&&'your type of business',!lic&&'whether you’re licensed'].filter(Boolean);
+    if(miss.length){err.textContent='Please add '+miss.join(', ').replace(/, ([^,]*)$/,' and $1')+'.';err.hidden=false;return}
+    if(f.elements.botcheck.checked)return;
+    if(!FORM_KEY){err.textContent='Applications open soon. Please check back shortly.';err.hidden=false;return}
+    const btn=$('#psend');btn.disabled=true;btn.textContent='Sending…';err.hidden=true;
+    fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:FORM_KEY,subject:'Pro application: '+v('name')+' ('+v('business')+')',from_name:'Fix-It Bench',replyto:v('email'),'Name':v('name'),'Phone number':v('phone'),'Email':v('email'),'Type of business':v('business'),'Has the necessary licenses':lic})})
+      .then(r=>r.json()).then(d=>{if(!d.success)throw 0;f.hidden=true;$('#pdone').hidden=false;$('#pdone').scrollIntoView({block:'center'})})
+      .catch(()=>{err.textContent='Sorry, that didn’t go through. Please try again in a moment.';err.hidden=false;btn.disabled=false;btn.textContent='Send application ›'});
+    return}
   if(e.target.id!=='proform')return;e.preventDefault();
   const z=$('#zip').value.trim(),t=$('#trade').value,ok=/^\d{5}$/.test(z);
   $('#proerr').hidden=ok;if(!ok){$('#zip').focus();return}

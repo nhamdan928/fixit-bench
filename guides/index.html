@@ -143,6 +143,25 @@ main{padding:26px max(4vw,16px) 60px}
 .pro{margin-top:24px;border:2px solid var(--red);border-radius:14px;padding:16px 20px}
 .pro h3{font-size:19px;color:var(--red);margin-bottom:6px}
 .pro ul{margin:0;padding-left:20px}
+.findpro{display:inline-block;margin-top:14px;background:var(--y);color:#16181b;font-weight:800;text-decoration:none;border:2px solid #16181b;border-radius:10px;padding:10px 18px;font-size:17px}
+.findpro:hover{background:#ffd54d}
+.disc{margin:14px 0 0;font-size:14px;color:var(--mut);max-width:75ch}
+.disc a{color:var(--mut)}
+.doc{max-width:760px}
+.doc h1{font-size:clamp(32px,4.4vw,46px);font-weight:850;margin-bottom:6px}
+.doc h2{font-size:21px;font-weight:850;margin:24px 0 6px}
+.doc p,.doc li{font-size:16.5px;max-width:68ch}
+.doc .lead{color:var(--mut);font-size:17px;margin:8px 0 10px}
+.proform{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:18px 0 6px}
+.proform label{display:grid;gap:4px;font-weight:700;font-size:15px}
+.proform select,.proform input{height:52px;border:2.5px solid var(--ink);border-radius:12px;padding:0 14px;font-size:18px;background:var(--bg)}
+.proform input{width:9ch}
+.proform button{height:52px;border:2px solid #16181b;background:var(--y);color:#16181b;border-radius:12px;padding:0 22px;font-weight:800;font-size:17px;cursor:pointer}
+.proerr{color:var(--red);font-weight:700;margin:6px 0 0}
+.prolist{display:grid;gap:10px;margin-top:18px}
+.prolist .hit{text-decoration:none;color:inherit}
+.hire{margin-top:26px;border:1.5px solid var(--line);border-radius:12px;padding:14px 18px;background:var(--panel)}
+.hire h2{margin-top:0}
 .calc{display:grid;gap:12px}
 .unit{display:flex;border:1.5px solid var(--ink);border-radius:8px;overflow:hidden;width:max-content}
 .unit button{border:0;background:none;padding:0 16px;min-height:40px;cursor:pointer;font-weight:700}
@@ -180,7 +199,7 @@ svg text{fill:var(--ink);font:600 14px Archivo,system-ui,sans-serif;paint-order:
 <div class="wrap">
   <main id="main" aria-live="polite" data-static="1"><div class="allg"><h1>All home repair guides</h1><p class="lead">Every Fix-It Bench guide, by category. Or <a href="/">describe your problem</a> and we’ll find the right one.</p><h2>Plumbing</h2><div class="hits"><a class="hit" href="/guides/faucet/" style="text-decoration:none;color:inherit"><span><b>Fix a leaky faucet</b><small>Stops a dripping spout or a leak around the handle. Most leaks are a worn washer, O-ring or cartridge, and many handle leaks only need a nut snugged up.</small></span><span class="go">Show me how ›</span></a><a class="hit" href="/guides/sinkfaucet/" style="text-decoration:none;color:inherit"><span><b>Replace a kitchen or bathroom faucet</b><small>Swap an old or ugly sink faucet for a new one. Most of the job is unscrewing two nuts under the sink and connecting two supply lines.</small></span><span class="go">Show me how ›</span></a><a class="hit" href="/guides/shower/" style="text-decoration:none;color:inherit"><span><b>Replace a showerhead</b><small>Unscrew the old head, wrap the threads with tape, and screw on the new one. No tools beyond a wrench, and usually no need to shut off the water.</small></span><span class="go">Show me how ›</span></a><a class="hit" href="/guides/vanity/" style="text-decoration:none;color:inherit"><span><b>Replace a bathroom vanity</b><small>Swap the cabinet and sink top under your bathroom sink for a new one. Most of the work is disconnecting and reconnecting the plumbing and getting the cabinet level.</small></span><span class="go">Show me how ›</span></a><a class="hit" href="/guides/drain/" style="text-decoration:none;color:inherit"><span><b>Unclog a bathroom sink</b><small>Clears a slow or stopped sink drain without chemicals. Start with the stopper, which is where most bathroom clogs live.</small></span><span class="go">Show me how ›</span></a><a class="hit" href="/guides/toilet/" style="text-decoration:none;color:inherit"><span><b>Stop a running toilet</b><small>A toilet that keeps refilling can waste hundreds of gallons a day. Usually it’s the flapper, the chain or the water level.</small></span><span class="go">Show me how ›</span></a><a class="hit" href="/guides/toiletseat/" style="text-decoration:none;color:inherit"><span><b>Replace a toilet seat</b><small>Fix a wobbly or cracked toilet seat by swapping it. Two bolts hold it on.</small></span><span class="go">Show me how ›</span></a><a class="hit" href="/guides/caulk/" style="text-decoration:none;color:inherit"><span><b>Re-caulk a bathtub</b><small>Replaces cracked or moldy caulk where the tub meets the wall, so water can’t get behind the tile.</small></span><span class="go">Show me how ›</span></a></div><h2>Electrical</h2><div class="hits"><a class="hit" href="/guides/breaker/" style="text-decoration:none;color:inherit"><span><b>Reset a tripped breaker or GFCI</b><small>Brings power back to dead outlets or lights. Usually a breaker in the panel or a GFCI outlet has tripped to protect the circuit.</small></span><span class="go">Show me how ›</span></a><a class="hit" href="/guides/switch/" style="text-decoration:none;color:inherit"><span><b>Replace a light switch</b><small>Swaps a worn or broken single-pole switch (one switch controlling a light from one place) for a new one.</small></span><span class="go">Show me how ›</span></a></div><h2>Walls, cabinets and carpentry</h2><div class="hits"><a class="hit" href="/guides/drywall/" style="text-decoration:none;color:inherit"><span><b>Patch a hole in drywall</b><small>Fixes a hole up to about 6 in (15 cm) across, like a doorknob dent, with a mesh patch and three thin coats of compound.</small></span><span class="go">Show me how ›</span></a><a class="hit" href="/guides/door/" style="text-decoration:none;color:inherit"><span><b>Fix a squeaky or sticking door</b><small>Quiets a squeaky hinge and fixes a door that rubs the frame. Usually a hinge pin or a loose screw.</small></span><span class="go">Show me how ›</span></a><a class="hit" href="/guides/vanity/" style="text-decoration:none;color:inherit"><span><b>Replace a bathroom vanity</b><small>Swap the cabinet and sink top under your bathroom sink for a new one. Most of the work is disconnecting and reconnecting the plumbing and getting the cabinet level.</small></span><span class="go">Show me how ›</span></a><a class="hit" href="/guides/cabinet/" style="text-decoration:none;color:inherit"><span><b>Replace a kitchen or bathroom wall cabinet</b><small>Take down an old upper cabinet and hang a new one, screwed securely into the studs. A board screwed to the wall holds the cabinet while you fasten it.</small></span><span class="go">Show me how ›</span></a></div><h2>Painting and decorating</h2><div class="hits"><a class="hit" href="/guides/paint/" style="text-decoration:none;color:inherit"><span><b>Paint the walls of a room</b><small>Give a room a fresh coat or a new colour. Good prep and two thin coats are what make it look professional.</small></span><span class="go">Show me how ›</span></a><a class="hit" href="/guides/picture/" style="text-decoration:none;color:inherit"><span><b>Hang a heavy picture</b><small>Hang a heavy mirror or frame safely, into a stud where you can and with a rated anchor where you can’t.</small></span><span class="go">Show me how ›</span></a><a class="hit" href="/guides/curtain/" style="text-decoration:none;color:inherit"><span><b>Hang a curtain rod</b><small>Mount a curtain rod level and solid. Hanging it higher and wider than the window makes the window look bigger.</small></span><span class="go">Show me how ›</span></a></div><h2>Home upkeep</h2><div class="hits"><a class="hit" href="/guides/filter/" style="text-decoration:none;color:inherit"><span><b>Change the furnace or AC filter</b><small>A clean filter keeps the air cleaner and helps your heating and cooling run efficiently. It takes five minutes.</small></span><span class="go">Show me how ›</span></a><a class="hit" href="/guides/smoke/" style="text-decoration:none;color:inherit"><span><b>Test or replace a smoke alarm</b><small>Stop the low-battery chirp, test that alarms work, and replace any that are past 10 years old.</small></span><span class="go">Show me how ›</span></a></div><h2>Shelves and mounting</h2><div class="hits"><a class="hit" href="/guides/shelf/" style="text-decoration:none;color:inherit"><span><b>Install wall shelves</b><small>Put up bracket shelves or floating shelves that stay level and hold their load. The secret is screwing into studs wherever you can.</small></span><span class="go">Show me how ›</span></a><a class="hit" href="/guides/closet/" style="text-decoration:none;color:inherit"><span><b>Install a closet rod and shelf</b><small>Add or replace the hanging rod and the shelf above it in a closet. Boards screwed into the studs carry the weight.</small></span><span class="go">Show me how ›</span></a><a class="hit" href="/guides/towelbar/" style="text-decoration:none;color:inherit"><span><b>Install a towel bar or bathroom hooks</b><small>Mount a towel bar, hooks or a toilet paper holder so it stays put when people pull on it.</small></span><span class="go">Show me how ›</span></a><a class="hit" href="/guides/tvmount/" style="text-decoration:none;color:inherit"><span><b>Mount a TV on the wall</b><small>Hang a flat-screen TV on a wall mount bolted into the studs, at a comfortable viewing height.</small></span><span class="go">Show me how ›</span></a><a class="hit" href="/guides/picture/" style="text-decoration:none;color:inherit"><span><b>Hang a heavy picture</b><small>Hang a heavy mirror or frame safely, into a stud where you can and with a rated anchor where you can’t.</small></span><span class="go">Show me how ›</span></a><a class="hit" href="/guides/curtain/" style="text-decoration:none;color:inherit"><span><b>Hang a curtain rod</b><small>Mount a curtain rod level and solid. Hanging it higher and wider than the window makes the window look bigger.</small></span><span class="go">Show me how ›</span></a></div><h2>Measuring and planning</h2><div class="hits"><a class="hit" href="/guides/measure/" style="text-decoration:none;color:inherit"><span><b>Measure a bedroom</b><small>Get accurate dimensions for buying flooring, paint, a rug or furniture. Enter your numbers in the calculator to see areas and how much to buy.</small></span><span class="go">Show me how ›</span></a></div></div></main>
 </div>
-<footer><a href="/guides/" id="allg">Browse all guides</a></footer>
+<footer><p>Guides are general information, not professional advice. Work safely and follow your local codes. <a href="/disclaimer/" id="discl">Safety and liability disclaimer</a><span id="allgw"> · <a href="/guides/" id="allg">Browse all guides</a></span></p></footer>
 <script>
 {
 const G=[
@@ -557,6 +576,37 @@ let askCat=null;
 const ROOT=(document.querySelector('meta[name="fixit-root"]')||{}).content;
 const PATHS=!!ROOT&&location.origin===ROOT;
 const gurl=id=>PATHS?'/guides/'+id+'/':'#'+id;
+const prourl=id=>PATHS?'/find-a-pro/?job='+id:'#pros-'+id;
+const TRADES=['plumber','electrician','handyman','painter','HVAC technician','carpenter','drywall contractor','general contractor'];
+const TRADE={faucet:'plumber',sinkfaucet:'plumber',shower:'plumber',drain:'plumber',toilet:'plumber',toiletseat:'plumber',caulk:'plumber',vanity:'plumber',breaker:'electrician',switch:'electrician',smoke:'electrician',paint:'painter',filter:'HVAC technician',drywall:'drywall contractor',cabinet:'carpenter',measure:'general contractor'};
+function disclaimerHTML(){
+  const back=PATHS?'/':'#';
+  return `<a class="back" href="${back}">‹ Back to search</a><article class="doc"><h1>Safety and liability disclaimer</h1><p class="lead">Please read this before you start any job.</p>
+  <h2>General information only</h2><p>Fix-It Bench guides are general information about common household jobs. They are not professional advice and can’t account for every home, product, local code or situation. Always follow the instructions that come with the products you use. Where they differ from a guide, follow the manufacturer.</p>
+  <h2>Your safety is your responsibility</h2><p>Home repairs carry real risks, including electric shock, fire, flooding and water damage, falls, cuts and other injuries, and exposure to lead paint, asbestos or mold in older homes. Before you start:</p><ul><li>Turn off power at the breaker and confirm it’s off with a voltage tester before touching any wiring.</li><li>Shut off the water before opening any plumbing.</li><li>Wear eye protection and gloves, and use a stable ladder.</li><li>Stop if what you find doesn’t match the guide.</li></ul>
+  <h2>Codes, permits and landlords</h2><p>Some work, especially electrical, plumbing and anything involving gas, may require a permit or a licensed professional where you live. Check your local rules. If you rent, ask your landlord before making changes.</p>
+  <h2>When to call a pro</h2><p>If you’re unsure or uncomfortable, or the job involves gas, the main electrical panel, structural changes, or signs of leaks or mold, hire a licensed and insured professional.</p>
+  <h2>No warranty</h2><p>Guides are provided “as is”, without warranties of any kind. Times, costs and skill levels are rough estimates. We work to keep guides accurate, but we can’t guarantee they are complete, current or error-free.</p>
+  <h2>Limitation of liability</h2><p>To the fullest extent permitted by law, Fix-It Bench and its creators are not liable for any injury, loss or damage to people or property that arises from using these guides, or from work done by you or by anyone you hire.</p>
+  <h2>Other websites and businesses</h2><p>Links to directories, stores and businesses, including the “Find a pro near you” search, are provided for convenience. We don’t control, vet or endorse them, and we aren’t responsible for their services, products or prices.</p>
+  <p>By using Fix-It Bench, you agree to these terms.</p></article>`;
+}
+function prosHTML(job){
+  const g=G.find(x=>x.id===job),t=(g&&TRADE[g.id])||'handyman',zip=store.zip||'';
+  const back=g?`<a class="back" href="${gurl(g.id)}">‹ Back to the guide</a>`:`<a class="back" href="${PATHS?'/':'#'}">‹ Back to search</a>`;
+  return `${back}<div class="doc pros"><h1>Find a pro near you</h1><p class="lead">${g?`For help with “${esc(g.name)}”. `:''}Enter your ZIP code and we’ll look up local pros on trusted directories.</p>
+  <form class="proform" id="proform" novalidate><label for="trade">Type of pro<select id="trade">${TRADES.map(x=>`<option${x===t?' selected':''}>${x}</option>`).join('')}</select></label><label for="zip">ZIP code<input id="zip" inputmode="numeric" autocomplete="postal-code" maxlength="5" value="${esc(zip)}" placeholder="12345"></label><button type="submit">Find pros</button></form>
+  <p class="proerr" id="proerr" hidden>Enter a 5-digit ZIP code.</p>
+  <div class="prolist" id="prolist"></div>
+  <section class="hire"><h2>Before you hire</h2><ul><li>Check they’re licensed for this work in your state and carry liability insurance.</li><li>Get at least three written quotes for bigger jobs.</li><li>Ask who pulls any permits the job needs.</li><li>Read recent reviews and ask for references.</li><li>Don’t pay the full price up front.</li></ul></section>
+  <p class="disc">We don’t vet, endorse or get paid by any of these businesses. Your ZIP code is only sent to the site you choose. See the <a href="${PATHS?'/disclaimer/':'#disclaimer'}">safety and liability disclaimer</a>.</p></div>`;
+}
+function proResults(t,z){
+  const q=encodeURIComponent(t+' near '+z),tt=encodeURIComponent(t),zz=encodeURIComponent(z),pl=t==='HVAC technician'?'HVAC technicians':t+'s';
+  const L=[['Google Maps',`Ratings, hours and directions for ${pl} near ${z}`,`https://www.google.com/maps/search/${q}`],['Yelp',`Reviews and photos of ${pl} near ${z}`,`https://www.yelp.com/search?find_desc=${tt}&find_loc=${zz}`],['Better Business Bureau',`Accredited ${pl} near ${z}, with complaint history`,`https://www.bbb.org/search?find_country=USA&find_text=${tt}&find_loc=${zz}`]];
+  return `<h3 style="font-size:17px;color:var(--mut);font-weight:600">${esc(pl[0].toUpperCase()+pl.slice(1))} near ${esc(z)}</h3>`+L.map(([n,d,u])=>`<a class="hit" href="${u}" target="_blank" rel="noopener"><span><b>${n}</b><small>${esc(d)}</small></span><span class="go">Open ›</span></a>`).join('');
+}
+function renderDoc(kind,job){view=kind;$('#main').innerHTML=kind==='pros'?prosHTML(job):disclaimerHTML();scrollTo({top:0})}
 function renderAsk(cid){
   askCat=cid;view='ask';try{sessionStorage.setItem('fixit-cat',cid)}catch(e){}const c=[ALL,...CATS].find(x=>x.id===cid);
   $('#main').innerHTML=`<div class="ask"><h1>What can I do for you?</h1><p class="lead">Tell me what’s wrong in your own words and I’ll find the right ${cid==='all'?'':esc(c.name.toLowerCase())+' '}guide.</p>
@@ -603,7 +653,8 @@ function guideHTML(g,s){
   <div class="tape"><div class="blade" aria-hidden="true"><i style="width:${pct}%"></i></div><output>${done.size} of ${g.steps.length} steps</output>${done.size?'<button class="reset" id="rs">Start over</button>':''}</div>
   <ol class="steps">${g.steps.map((x,i)=>`<li class="step${done.has(i)?' done':''}${i===next?' now':''}"><button data-i="${i}" aria-pressed="${done.has(i)}" aria-label="Mark step ${i+1} ${done.has(i)?'not done':'done'}">${done.has(i)?'✓':i+1}</button><div><h4>${esc(x.t)}</h4><p>${esc(x.d)}</p>${x.tip?`<div class="note"><b>Tip:</b> ${esc(x.tip)}</div>`:''}${x.w?`<div class="note w"><b>Safety:</b> ${esc(x.w)}</div>`:''}</div></li>`).join('')}</ol>
   ${next===-1?'<p class="note"><b>All done.</b> Clean up, put the tools away, and enjoy the fix.</p>':''}
-  <div class="pro"><h3>Call a pro if</h3><ul>${g.pro.map(p=>`<li>${esc(p)}</li>`).join('')}</ul></div>
+  <div class="pro"><h3>Call a pro if</h3><ul>${g.pro.map(p=>`<li>${esc(p)}</li>`).join('')}</ul><a class="findpro" href="${prourl(g.id)}">Find a pro near you ›</a></div>
+  <p class="disc">This guide is general information, not professional advice. You’re responsible for working safely and following local codes and permit rules. <a href="${PATHS?'/disclaimer/':'#disclaimer'}">Read the safety and liability disclaimer</a>.</p>
   ${rel.length?`<nav class="related" aria-label="Related guides"><h3>More ${esc(cat.name.toLowerCase())} jobs</h3><ul>${rel.map(i=>{const r=G.find(x=>x.id===i);return `<li><a href="${gurl(i)}" data-go="${i}">${esc(r.name)}</a></li>`}).join('')}</ul></nav>`:''}`;
 }
 
@@ -651,14 +702,17 @@ function home(cid){renderAsk(cid)}
 function route(){
   const h=location.hash.slice(1),m=$('#main');
   if(h.startsWith('cat-')&&[ALL,...CATS].some(c=>'cat-'+c.id===h)){home(h.slice(4));return}
+  if(h==='disclaimer'||m.dataset.view==='disclaimer'){renderDoc('disclaimer');return}
+  if(h==='pros'||h.startsWith('pros-')){renderDoc('pros',h.slice(5));return}
+  if(m.dataset.view==='pros'){renderDoc('pros',new URLSearchParams(location.search).get('job'));return}
   if(G.some(g=>g.id===h)){if(PATHS&&m.dataset.guide!==h){location.replace(gurl(h));return}go(h);return}
   if(m.dataset.static)return;
   if(m.dataset.guide){go(m.dataset.guide);return}
   home('all');
 }
 
-if(!PATHS){const a=$('#allg');a&&(a.parentNode.hidden=true)}
-$('#home').addEventListener('click',e=>{if(PATHS&&($('#main').dataset.guide||$('#main').dataset.static))return;e.preventDefault();home('all');try{history.replaceState(null,'',location.pathname+location.search)}catch(err){}scrollTo({top:0})});
+if(!PATHS){const a=$('#allgw');a&&(a.hidden=true);const d=$('#discl');d&&(d.href='#disclaimer')}
+$('#home').addEventListener('click',e=>{if(PATHS&&($('#main').dataset.guide||$('#main').dataset.static||$('#main').dataset.view))return;e.preventDefault();home('all');try{history.replaceState(null,'',location.pathname+location.search)}catch(err){}scrollTo({top:0})});
 window.addEventListener('hashchange',route);
 $('#main').addEventListener('click',e=>{
   const c=e.target.closest('.cat');if(c){home(c.dataset.c);const nb=document.querySelector(`.cat[data-c="${c.dataset.c}"]`);nb&&nb.focus({preventScroll:true});return}
@@ -673,6 +727,12 @@ $('#main').addEventListener('click',e=>{
   if(ub&&ub.dataset.u!==room.u){const f=ub.dataset.u==='m'?0.3048:1/0.3048;['L','W','H'].forEach(k=>room[k]=Math.round(room[k]*f*100)/100);room.u=ub.dataset.u;store.room=room;save();renderGuide()}
 });
 $('#main').addEventListener('change',e=>{const t=e.target.dataset.t;if(t===undefined)return;const s=st(cur.id),i=+t,k=s.t.indexOf(i);e.target.checked?k<0&&s.t.push(i):k>=0&&s.t.splice(k,1);save()});
+$('#main').addEventListener('submit',e=>{
+  if(e.target.id!=='proform')return;e.preventDefault();
+  const z=$('#zip').value.trim(),t=$('#trade').value,ok=/^\d{5}$/.test(z);
+  $('#proerr').hidden=ok;if(!ok){$('#zip').focus();return}
+  store.zip=z;save();$('#prolist').innerHTML=proResults(t,z);
+});
 $('#main').addEventListener('keydown',e=>{if(e.target.id==='ask'&&e.key==='Enter'){const f=document.querySelector('#hits .hit.best');f&&openGuide(f.dataset.go)}});
 $('#main').addEventListener('input',e=>{if(e.target.id==='ask'){showHits();return}const k=e.target.dataset.r;if(!k)return;room[k]=e.target.value===''?0:+e.target.value;store.room=room;save();calc()});
 

@@ -144,6 +144,25 @@ main{padding:26px max(4vw,16px) 60px}
 .pro{margin-top:24px;border:2px solid var(--red);border-radius:14px;padding:16px 20px}
 .pro h3{font-size:19px;color:var(--red);margin-bottom:6px}
 .pro ul{margin:0;padding-left:20px}
+.findpro{display:inline-block;margin-top:14px;background:var(--y);color:#16181b;font-weight:800;text-decoration:none;border:2px solid #16181b;border-radius:10px;padding:10px 18px;font-size:17px}
+.findpro:hover{background:#ffd54d}
+.disc{margin:14px 0 0;font-size:14px;color:var(--mut);max-width:75ch}
+.disc a{color:var(--mut)}
+.doc{max-width:760px}
+.doc h1{font-size:clamp(32px,4.4vw,46px);font-weight:850;margin-bottom:6px}
+.doc h2{font-size:21px;font-weight:850;margin:24px 0 6px}
+.doc p,.doc li{font-size:16.5px;max-width:68ch}
+.doc .lead{color:var(--mut);font-size:17px;margin:8px 0 10px}
+.proform{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:18px 0 6px}
+.proform label{display:grid;gap:4px;font-weight:700;font-size:15px}
+.proform select,.proform input{height:52px;border:2.5px solid var(--ink);border-radius:12px;padding:0 14px;font-size:18px;background:var(--bg)}
+.proform input{width:9ch}
+.proform button{height:52px;border:2px solid #16181b;background:var(--y);color:#16181b;border-radius:12px;padding:0 22px;font-weight:800;font-size:17px;cursor:pointer}
+.proerr{color:var(--red);font-weight:700;margin:6px 0 0}
+.prolist{display:grid;gap:10px;margin-top:18px}
+.prolist .hit{text-decoration:none;color:inherit}
+.hire{margin-top:26px;border:1.5px solid var(--line);border-radius:12px;padding:14px 18px;background:var(--panel)}
+.hire h2{margin-top:0}
 .calc{display:grid;gap:12px}
 .unit{display:flex;border:1.5px solid var(--ink);border-radius:8px;overflow:hidden;width:max-content}
 .unit button{border:0;background:none;padding:0 16px;min-height:40px;cursor:pointer;font-weight:700}
@@ -189,10 +208,11 @@ svg text{fill:var(--ink);font:600 14px Archivo,system-ui,sans-serif;paint-order:
   <div class="tape"><div class="blade" aria-hidden="true"><i style="width:0%"></i></div><output>0 of 7 steps</output></div>
   <ol class="steps"><li class="step now"><button data-i="0" aria-pressed="false" aria-label="Mark step 1 done">1</button><div><h4>Measure, then buy</h4><p>Measure the space width, height and depth, plus the gap to the ceiling or range hood. Stock cabinets come in 3 in steps from 9 to 36 in wide; custom sizes can take weeks.</p></div></li><li class="step"><button data-i="1" aria-pressed="false" aria-label="Mark step 2 done">2</button><div><h4>Empty and take down the old cabinet</h4><p>Empty it and take off the doors and shelves to make it lighter. Have your helper hold it while you remove the screws through the back into the wall and any screws joining it to the next cabinet.</p><div class="note w"><b>Safety:</b> Support the cabinet before removing the last screw. It drops straight down.</div></div></li><li class="step"><button data-i="2" aria-pressed="false" aria-label="Mark step 3 done">3</button><div><h4>Mark the studs and a level line</h4><p>Mark each stud. Draw a level line where the cabinet’s bottom will sit; the standard is 54 in from the floor, which is 18 in above a 36 in counter.</p></div></li><li class="step"><button data-i="3" aria-pressed="false" aria-label="Mark step 4 done">4</button><div><h4>Screw on a ledger board</h4><p>Screw a straight 1×3 or 1×4 board along the line into the studs. The cabinet rests on it while you fasten it.</p></div></li><li class="step"><button data-i="4" aria-pressed="false" aria-label="Mark step 5 done">5</button><div><h4>Lift and fasten</h4><p>Take the doors off the new cabinet, lift it onto the ledger and drive cabinet screws through the top and bottom back rails into at least two studs. Shim behind the back where the wall dips, and check level and plumb before the screws are fully tight.</p><div class="note w"><b>Safety:</b> Use cabinet screws, not drywall screws. Drywall screws are brittle and can snap under the weight.</div></div></li><li class="step"><button data-i="5" aria-pressed="false" aria-label="Mark step 6 done">6</button><div><h4>Join it to its neighbours</h4><p>If it sits next to another cabinet, clamp the front frames flush, drill a pilot hole and screw them together.</p></div></li><li class="step"><button data-i="6" aria-pressed="false" aria-label="Mark step 7 done">7</button><div><h4>Finish up</h4><p>Remove the ledger and fill its screw holes. Rehang the doors; the small screws on modern hinges move a door up, down and sideways until the gaps are even.</p></div></li></ol>
   
-  <div class="pro"><h3>Call a pro if</h3><ul><li>You’re replacing all the kitchen cabinets (base cabinets involve counters and plumbing).</li><li>The wall is plaster, tile or brick.</li><li>A gas line, vent or wiring runs where the cabinet goes.</li></ul></div>
+  <div class="pro"><h3>Call a pro if</h3><ul><li>You’re replacing all the kitchen cabinets (base cabinets involve counters and plumbing).</li><li>The wall is plaster, tile or brick.</li><li>A gas line, vent or wiring runs where the cabinet goes.</li></ul><a class="findpro" href="/find-a-pro/?job=cabinet">Find a pro near you ›</a></div>
+  <p class="disc">This guide is general information, not professional advice. You’re responsible for working safely and following local codes and permit rules. <a href="/disclaimer/">Read the safety and liability disclaimer</a>.</p>
   <nav class="related" aria-label="Related guides"><h3>More walls, cabinets and carpentry jobs</h3><ul><li><a href="/guides/drywall/" data-go="drywall">Patch a hole in drywall</a></li><li><a href="/guides/door/" data-go="door">Fix a squeaky or sticking door</a></li><li><a href="/guides/vanity/" data-go="vanity">Replace a bathroom vanity</a></li></ul></nav></main>
 </div>
-<footer><a href="/guides/" id="allg">Browse all guides</a></footer>
+<footer><p>Guides are general information, not professional advice. Work safely and follow your local codes. <a href="/disclaimer/" id="discl">Safety and liability disclaimer</a><span id="allgw"> · <a href="/guides/" id="allg">Browse all guides</a></span></p></footer>
 <script>
 {
 const G=[
@@ -569,6 +589,37 @@ let askCat=null;
 const ROOT=(document.querySelector('meta[name="fixit-root"]')||{}).content;
 const PATHS=!!ROOT&&location.origin===ROOT;
 const gurl=id=>PATHS?'/guides/'+id+'/':'#'+id;
+const prourl=id=>PATHS?'/find-a-pro/?job='+id:'#pros-'+id;
+const TRADES=['plumber','electrician','handyman','painter','HVAC technician','carpenter','drywall contractor','general contractor'];
+const TRADE={faucet:'plumber',sinkfaucet:'plumber',shower:'plumber',drain:'plumber',toilet:'plumber',toiletseat:'plumber',caulk:'plumber',vanity:'plumber',breaker:'electrician',switch:'electrician',smoke:'electrician',paint:'painter',filter:'HVAC technician',drywall:'drywall contractor',cabinet:'carpenter',measure:'general contractor'};
+function disclaimerHTML(){
+  const back=PATHS?'/':'#';
+  return `<a class="back" href="${back}">‹ Back to search</a><article class="doc"><h1>Safety and liability disclaimer</h1><p class="lead">Please read this before you start any job.</p>
+  <h2>General information only</h2><p>Fix-It Bench guides are general information about common household jobs. They are not professional advice and can’t account for every home, product, local code or situation. Always follow the instructions that come with the products you use. Where they differ from a guide, follow the manufacturer.</p>
+  <h2>Your safety is your responsibility</h2><p>Home repairs carry real risks, including electric shock, fire, flooding and water damage, falls, cuts and other injuries, and exposure to lead paint, asbestos or mold in older homes. Before you start:</p><ul><li>Turn off power at the breaker and confirm it’s off with a voltage tester before touching any wiring.</li><li>Shut off the water before opening any plumbing.</li><li>Wear eye protection and gloves, and use a stable ladder.</li><li>Stop if what you find doesn’t match the guide.</li></ul>
+  <h2>Codes, permits and landlords</h2><p>Some work, especially electrical, plumbing and anything involving gas, may require a permit or a licensed professional where you live. Check your local rules. If you rent, ask your landlord before making changes.</p>
+  <h2>When to call a pro</h2><p>If you’re unsure or uncomfortable, or the job involves gas, the main electrical panel, structural changes, or signs of leaks or mold, hire a licensed and insured professional.</p>
+  <h2>No warranty</h2><p>Guides are provided “as is”, without warranties of any kind. Times, costs and skill levels are rough estimates. We work to keep guides accurate, but we can’t guarantee they are complete, current or error-free.</p>
+  <h2>Limitation of liability</h2><p>To the fullest extent permitted by law, Fix-It Bench and its creators are not liable for any injury, loss or damage to people or property that arises from using these guides, or from work done by you or by anyone you hire.</p>
+  <h2>Other websites and businesses</h2><p>Links to directories, stores and businesses, including the “Find a pro near you” search, are provided for convenience. We don’t control, vet or endorse them, and we aren’t responsible for their services, products or prices.</p>
+  <p>By using Fix-It Bench, you agree to these terms.</p></article>`;
+}
+function prosHTML(job){
+  const g=G.find(x=>x.id===job),t=(g&&TRADE[g.id])||'handyman',zip=store.zip||'';
+  const back=g?`<a class="back" href="${gurl(g.id)}">‹ Back to the guide</a>`:`<a class="back" href="${PATHS?'/':'#'}">‹ Back to search</a>`;
+  return `${back}<div class="doc pros"><h1>Find a pro near you</h1><p class="lead">${g?`For help with “${esc(g.name)}”. `:''}Enter your ZIP code and we’ll look up local pros on trusted directories.</p>
+  <form class="proform" id="proform" novalidate><label for="trade">Type of pro<select id="trade">${TRADES.map(x=>`<option${x===t?' selected':''}>${x}</option>`).join('')}</select></label><label for="zip">ZIP code<input id="zip" inputmode="numeric" autocomplete="postal-code" maxlength="5" value="${esc(zip)}" placeholder="12345"></label><button type="submit">Find pros</button></form>
+  <p class="proerr" id="proerr" hidden>Enter a 5-digit ZIP code.</p>
+  <div class="prolist" id="prolist"></div>
+  <section class="hire"><h2>Before you hire</h2><ul><li>Check they’re licensed for this work in your state and carry liability insurance.</li><li>Get at least three written quotes for bigger jobs.</li><li>Ask who pulls any permits the job needs.</li><li>Read recent reviews and ask for references.</li><li>Don’t pay the full price up front.</li></ul></section>
+  <p class="disc">We don’t vet, endorse or get paid by any of these businesses. Your ZIP code is only sent to the site you choose. See the <a href="${PATHS?'/disclaimer/':'#disclaimer'}">safety and liability disclaimer</a>.</p></div>`;
+}
+function proResults(t,z){
+  const q=encodeURIComponent(t+' near '+z),tt=encodeURIComponent(t),zz=encodeURIComponent(z),pl=t==='HVAC technician'?'HVAC technicians':t+'s';
+  const L=[['Google Maps',`Ratings, hours and directions for ${pl} near ${z}`,`https://www.google.com/maps/search/${q}`],['Yelp',`Reviews and photos of ${pl} near ${z}`,`https://www.yelp.com/search?find_desc=${tt}&find_loc=${zz}`],['Better Business Bureau',`Accredited ${pl} near ${z}, with complaint history`,`https://www.bbb.org/search?find_country=USA&find_text=${tt}&find_loc=${zz}`]];
+  return `<h3 style="font-size:17px;color:var(--mut);font-weight:600">${esc(pl[0].toUpperCase()+pl.slice(1))} near ${esc(z)}</h3>`+L.map(([n,d,u])=>`<a class="hit" href="${u}" target="_blank" rel="noopener"><span><b>${n}</b><small>${esc(d)}</small></span><span class="go">Open ›</span></a>`).join('');
+}
+function renderDoc(kind,job){view=kind;$('#main').innerHTML=kind==='pros'?prosHTML(job):disclaimerHTML();scrollTo({top:0})}
 function renderAsk(cid){
   askCat=cid;view='ask';try{sessionStorage.setItem('fixit-cat',cid)}catch(e){}const c=[ALL,...CATS].find(x=>x.id===cid);
   $('#main').innerHTML=`<div class="ask"><h1>What can I do for you?</h1><p class="lead">Tell me what’s wrong in your own words and I’ll find the right ${cid==='all'?'':esc(c.name.toLowerCase())+' '}guide.</p>
@@ -615,7 +666,8 @@ function guideHTML(g,s){
   <div class="tape"><div class="blade" aria-hidden="true"><i style="width:${pct}%"></i></div><output>${done.size} of ${g.steps.length} steps</output>${done.size?'<button class="reset" id="rs">Start over</button>':''}</div>
   <ol class="steps">${g.steps.map((x,i)=>`<li class="step${done.has(i)?' done':''}${i===next?' now':''}"><button data-i="${i}" aria-pressed="${done.has(i)}" aria-label="Mark step ${i+1} ${done.has(i)?'not done':'done'}">${done.has(i)?'✓':i+1}</button><div><h4>${esc(x.t)}</h4><p>${esc(x.d)}</p>${x.tip?`<div class="note"><b>Tip:</b> ${esc(x.tip)}</div>`:''}${x.w?`<div class="note w"><b>Safety:</b> ${esc(x.w)}</div>`:''}</div></li>`).join('')}</ol>
   ${next===-1?'<p class="note"><b>All done.</b> Clean up, put the tools away, and enjoy the fix.</p>':''}
-  <div class="pro"><h3>Call a pro if</h3><ul>${g.pro.map(p=>`<li>${esc(p)}</li>`).join('')}</ul></div>
+  <div class="pro"><h3>Call a pro if</h3><ul>${g.pro.map(p=>`<li>${esc(p)}</li>`).join('')}</ul><a class="findpro" href="${prourl(g.id)}">Find a pro near you ›</a></div>
+  <p class="disc">This guide is general information, not professional advice. You’re responsible for working safely and following local codes and permit rules. <a href="${PATHS?'/disclaimer/':'#disclaimer'}">Read the safety and liability disclaimer</a>.</p>
   ${rel.length?`<nav class="related" aria-label="Related guides"><h3>More ${esc(cat.name.toLowerCase())} jobs</h3><ul>${rel.map(i=>{const r=G.find(x=>x.id===i);return `<li><a href="${gurl(i)}" data-go="${i}">${esc(r.name)}</a></li>`}).join('')}</ul></nav>`:''}`;
 }
 
@@ -663,14 +715,17 @@ function home(cid){renderAsk(cid)}
 function route(){
   const h=location.hash.slice(1),m=$('#main');
   if(h.startsWith('cat-')&&[ALL,...CATS].some(c=>'cat-'+c.id===h)){home(h.slice(4));return}
+  if(h==='disclaimer'||m.dataset.view==='disclaimer'){renderDoc('disclaimer');return}
+  if(h==='pros'||h.startsWith('pros-')){renderDoc('pros',h.slice(5));return}
+  if(m.dataset.view==='pros'){renderDoc('pros',new URLSearchParams(location.search).get('job'));return}
   if(G.some(g=>g.id===h)){if(PATHS&&m.dataset.guide!==h){location.replace(gurl(h));return}go(h);return}
   if(m.dataset.static)return;
   if(m.dataset.guide){go(m.dataset.guide);return}
   home('all');
 }
 
-if(!PATHS){const a=$('#allg');a&&(a.parentNode.hidden=true)}
-$('#home').addEventListener('click',e=>{if(PATHS&&($('#main').dataset.guide||$('#main').dataset.static))return;e.preventDefault();home('all');try{history.replaceState(null,'',location.pathname+location.search)}catch(err){}scrollTo({top:0})});
+if(!PATHS){const a=$('#allgw');a&&(a.hidden=true);const d=$('#discl');d&&(d.href='#disclaimer')}
+$('#home').addEventListener('click',e=>{if(PATHS&&($('#main').dataset.guide||$('#main').dataset.static||$('#main').dataset.view))return;e.preventDefault();home('all');try{history.replaceState(null,'',location.pathname+location.search)}catch(err){}scrollTo({top:0})});
 window.addEventListener('hashchange',route);
 $('#main').addEventListener('click',e=>{
   const c=e.target.closest('.cat');if(c){home(c.dataset.c);const nb=document.querySelector(`.cat[data-c="${c.dataset.c}"]`);nb&&nb.focus({preventScroll:true});return}
@@ -685,6 +740,12 @@ $('#main').addEventListener('click',e=>{
   if(ub&&ub.dataset.u!==room.u){const f=ub.dataset.u==='m'?0.3048:1/0.3048;['L','W','H'].forEach(k=>room[k]=Math.round(room[k]*f*100)/100);room.u=ub.dataset.u;store.room=room;save();renderGuide()}
 });
 $('#main').addEventListener('change',e=>{const t=e.target.dataset.t;if(t===undefined)return;const s=st(cur.id),i=+t,k=s.t.indexOf(i);e.target.checked?k<0&&s.t.push(i):k>=0&&s.t.splice(k,1);save()});
+$('#main').addEventListener('submit',e=>{
+  if(e.target.id!=='proform')return;e.preventDefault();
+  const z=$('#zip').value.trim(),t=$('#trade').value,ok=/^\d{5}$/.test(z);
+  $('#proerr').hidden=ok;if(!ok){$('#zip').focus();return}
+  store.zip=z;save();$('#prolist').innerHTML=proResults(t,z);
+});
 $('#main').addEventListener('keydown',e=>{if(e.target.id==='ask'&&e.key==='Enter'){const f=document.querySelector('#hits .hit.best');f&&openGuide(f.dataset.go)}});
 $('#main').addEventListener('input',e=>{if(e.target.id==='ask'){showHits();return}const k=e.target.dataset.r;if(!k)return;room[k]=e.target.value===''?0:+e.target.value;store.room=room;save();calc()});
 

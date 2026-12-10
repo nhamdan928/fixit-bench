@@ -6,7 +6,7 @@ index.html is the only file to edit. After changing it, run:
     python3 build.py
 
 This writes guides/<id>/index.html for every guide, guides/index.html (a list
-of all guides), sitemap.xml and robots.txt. Commit them along with index.html.
+of all guides), disclaimer/, find-a-pro/, sitemap.xml and robots.txt. Commit them along with index.html.
 
 The guide text is rendered by the app's own JavaScript (run through macOS's
 built-in JavaScript engine via osascript), so the pages always match the app.
@@ -35,7 +35,9 @@ script = script.rstrip()[:-len(tail)] + '''
 __OUT = JSON.stringify({
   guides: G.map(g => ({id: g.id, name: g.name, sum: g.sum, time: g.time, tools: g.tools,
     steps: g.steps, buy: BUY[g.id] ? BUY[g.id].items : [], html: guideHTML(g, {s: [], t: []})})),
-  cats: CATS.map(c => ({id: c.id, name: c.name, ids: c.ids}))
+  cats: CATS.map(c => ({id: c.id, name: c.name, ids: c.ids})),
+  disclaimer: disclaimerHTML(),
+  pros: prosHTML(null)
 });
 }
 __OUT;'''
@@ -120,6 +122,19 @@ with open(os.path.join(out_dir, 'index.html'), 'w', encoding='utf-8') as f:
     f.write(page('All home repair guides | Fix-It Bench',
                  'Every Fix-It Bench guide in one place: plumbing, electrical, walls and cabinets, painting, shelves, home upkeep and measuring.',
                  SITE + '/guides/', 'data-static="1"', ''.join(lst)))
+
+for slug, view, title, desc, body in [
+    ('disclaimer', 'disclaimer', 'Safety and liability disclaimer | Fix-It Bench',
+     'Read before starting any job: Fix-It Bench guides are general information, not professional advice.', data['disclaimer']),
+    ('find-a-pro', 'pros', 'Find a pro near you | Fix-It Bench',
+     'Enter your ZIP code to find plumbers, electricians, handymen and other local pros.', data['pros'])]:
+    d = os.path.join(HERE, slug)
+    if os.path.isdir(d):
+        shutil.rmtree(d)
+    os.makedirs(d)
+    with open(os.path.join(d, 'index.html'), 'w', encoding='utf-8') as f:
+        f.write(page(title, desc, f'{SITE}/{slug}/', f'data-view="{view}"', body))
+    urls.append(f'{SITE}/{slug}/')
 
 today = date.today().isoformat()
 with open(os.path.join(HERE, 'sitemap.xml'), 'w', encoding='utf-8') as f:

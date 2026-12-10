@@ -55,9 +55,18 @@ footer{max-width:1180px;margin:0 auto;padding:10px max(4vw,16px) 40px;font-size:
 footer a{color:var(--mut)}
 .faq{margin-top:28px}
 .faq h3{font-size:20px;font-weight:850;margin-bottom:6px}
-.faq .qa{border-top:1.5px solid var(--line);padding:14px 0 2px}
-.faq h4{margin:0 0 4px;font-size:17px;font-weight:750}
-.faq p{margin:0 0 10px;color:var(--ink);max-width:70ch}
+.faq .qa{border-top:1.5px solid var(--line)}
+.faq .qa:last-child{border-bottom:1.5px solid var(--line)}
+.faq summary{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0;cursor:pointer;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq h4{margin:0;font-size:17px;font-weight:750}
+.faq .arr{flex:0 0 32px;height:32px;border:1.5px solid var(--line);border-radius:50%;display:grid;place-items:center;transition:transform .2s,background .2s}
+.faq .arr svg{width:18px;height:18px;fill:none;stroke:var(--ink);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.faq summary:hover .arr{border-color:var(--ink)}
+.faq .qa[open] .arr{transform:rotate(180deg);background:var(--y);border-color:var(--y)}
+.faq .qa[open] .arr svg{stroke:#16181b}
+.faq p{margin:0 0 14px;padding-right:48px;color:var(--ink);max-width:70ch}
+@media(prefers-reduced-motion:reduce){.faq .arr{transition:none}}
 .related{margin-top:28px}
 .related h3{font-size:20px;font-weight:850;margin-bottom:10px}
 .related ul{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px}
@@ -233,7 +242,7 @@ svg text{fill:var(--ink);font:600 14px Archivo,system-ui,sans-serif;paint-order:
   <ol class="steps"><li class="step now"><button data-i="0" aria-pressed="false" aria-label="Mark step 1 done">1</button><div><h4>Set up the ladder safely</h4><p>Stand the ladder on firm, level ground, 1 ft out from the wall for every 4 ft of height. Use a stabilizer so it rests on the roof, not the gutter.</p><div class="note w"><b>Safety:</b> Keep your hips between the rails and three points of contact at all times. Don’t work in wind, rain or near power lines. Two-story roofs are a job for a pro.</div></div></li><li class="step"><button data-i="1" aria-pressed="false" aria-label="Mark step 2 done">2</button><div><h4>Scoop out the debris</h4><p>Start near a downspout and scoop toward you into the bucket. Move the ladder often instead of reaching.</p></div></li><li class="step"><button data-i="2" aria-pressed="false" aria-label="Mark step 3 done">3</button><div><h4>Flush the gutters</h4><p>Run the hose from the far end toward the downspout and watch the water drain away.</p></div></li><li class="step"><button data-i="3" aria-pressed="false" aria-label="Mark step 4 done">4</button><div><h4>Clear the downspouts</h4><p>If water backs up, spray the hose up from the bottom or down from the top, and tap the side to loosen the clog.</p></div></li><li class="step"><button data-i="4" aria-pressed="false" aria-label="Mark step 5 done">5</button><div><h4>Check for problems</h4><p>While you’re up there, look for sagging sections, leaking seams and loose brackets.</p></div></li></ol>
   
   <div class="pro"><h3>Call a pro if</h3><ul><li>The house is two stories or more, or the roof is steep.</li><li>The gutters are pulling away from the house or sagging.</li></ul><div class="probtns"><a class="findpro" href="/find-a-pro/?job=gutter">Find a pro near you ›</a><a class="becomepro" href="/become-a-pro/">Become a pro with us</a></div></div>
-  <section class="faq" aria-label="Common questions"><h3>Common questions</h3><div class="qa"><h4>How often should gutters be cleaned?</h4><p>At least twice a year, in late spring and late fall. Homes under trees may need it more often.</p></div><div class="qa"><h4>Is it safe to clean gutters yourself?</h4><p>With a sturdy ladder on firm ground and a helper, single-story gutters are a common DIY job. For two-story homes or steep roofs, hiring a pro is safer.</p></div><div class="qa"><h4>Do gutter guards really work?</h4><p>They cut down on cleaning but don’t eliminate it. Fine debris and roof grit still get through, so check them once a year.</p></div></section>
+  <section class="faq" aria-label="Common questions"><h3>Common questions</h3><details class="qa"><summary><h4>How often should gutters be cleaned?</h4><span class="arr" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span></summary><p>At least twice a year, in late spring and late fall. Homes under trees may need it more often.</p></details><details class="qa"><summary><h4>Is it safe to clean gutters yourself?</h4><span class="arr" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span></summary><p>With a sturdy ladder on firm ground and a helper, single-story gutters are a common DIY job. For two-story homes or steep roofs, hiring a pro is safer.</p></details><details class="qa"><summary><h4>Do gutter guards really work?</h4><span class="arr" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span></summary><p>They cut down on cleaning but don’t eliminate it. Fine debris and roof grit still get through, so check them once a year.</p></details></section>
   <p class="disc">This guide is general information, not professional advice. You’re responsible for working safely and following local codes and permit rules. <a href="/disclaimer/">Read the safety and liability disclaimer</a>.</p>
   <nav class="related" aria-label="Related guides"><h3>More home upkeep jobs</h3><ul><li><a href="/guides/filter/" data-go="filter">How to change the furnace or AC filter</a></li><li><a href="/guides/smoke/" data-go="smoke">How to test or replace a smoke alarm</a></li><li><a href="/guides/codetector/" data-go="codetector">How to install a carbon monoxide alarm</a></li><li><a href="/guides/dryervent/" data-go="dryervent">How to clean a dryer vent</a></li><li><a href="/guides/dishwasher/" data-go="dishwasher">How to fix a dishwasher that won’t drain</a></li><li><a href="/guides/waterheater/" data-go="waterheater">How to flush a water heater</a></li><li><a href="/guides/weatherstrip/" data-go="weatherstrip">How to weatherstrip a drafty door</a></li></ul></nav></main>
 </div>
@@ -1172,7 +1181,7 @@ function guideHTML(g,s){
   ${rel.length?`<nav class="related" aria-label="Related guides"><h3>More ${esc(cat.name.toLowerCase())} jobs</h3><ul>${rel.map(i=>{const r=G.find(x=>x.id===i);return `<li><a href="${gurl(i)}" data-go="${i}">${esc(howTo(r.name))}</a></li>`}).join('')}</ul></nav>`:''}`;
 }
 
-function faqHTML(f){return `<section class="faq" aria-label="Common questions"><h3>Common questions</h3>${f.map(([q,a])=>`<div class="qa"><h4>${esc(q)}</h4><p>${esc(a)}</p></div>`).join('')}</section>`}
+function faqHTML(f){return `<section class="faq" aria-label="Common questions"><h3>Common questions</h3>${f.map(([q,a])=>`<details class="qa"><summary><h4>${esc(q)}</h4><span class="arr" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span></summary><p>${esc(a)}</p></details>`).join('')}</section>`}
 function buyHTML(b){return `<section class="buy" aria-label="Buy before you start"><div class="bh"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h3l2.5 11h10l2-8H7.2"/><circle cx="10" cy="19.5" r="1.5"/><circle cx="17" cy="19.5" r="1.5"/></svg><h3>Buy before you start</h3></div><p>This job needs parts you’ll have to buy first.</p><ul>${b.items.map(i=>`<li>${esc(i)}</li>`).join('')}</ul>${b.note?`<p class="bn"><b>Before you shop:</b> ${esc(b.note)}</p>`:''}</section>`}
 function toolsHTML(g,s){return `<div class="panel"><h3>Tools and materials</h3><ul class="tools">${g.tools.map((t,i)=>`<li><label><input type="checkbox" data-t="${i}"${s.t.includes(i)?' checked':''}><span>${esc(t)}</span></label></li>`).join('')}</ul></div>`}
 

@@ -96,6 +96,13 @@ header p{margin-inline:auto}
 .ask .lead{margin-inline:auto}
 .ask .ex,.ask .list{justify-content:center}
 body:has(.ask) footer{text-align:center}
+main .top{flex-direction:column;align-items:center;text-align:center}
+main .top h1,main .top p{margin-inline:auto}
+main .facts{justify-content:center}
+.doc>h1,.allg>h1{text-align:center}
+.doc>.lead,.allg>.lead{text-align:center;margin-inline:auto}
+main .doc{margin-inline:auto}
+main:has(>.doc)>.back{margin-left:max(0px,calc((100% - 760px)/2))}
 }
 .hits{margin-top:26px;display:grid;gap:10px}
 .hits:empty{display:none}

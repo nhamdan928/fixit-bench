@@ -167,6 +167,8 @@ main{padding:26px max(4vw,16px) 60px}
 .probtns .findpro{margin-top:0}
 .becomepro{display:inline-block;color:var(--ink);font-weight:800;text-decoration:none;border:2px solid var(--ink);border-radius:10px;padding:10px 18px;font-size:17px}
 .becomepro:hover{background:var(--panel)}
+.paidnote{margin-top:26px;border:2px solid var(--line);border-left:6px solid var(--ink);border-radius:12px;padding:4px 18px 8px}
+.paidnote h2{margin-top:14px}
 .joinpro{margin-top:26px;border:2px solid var(--ink);border-radius:12px;padding:16px 18px;background:var(--yd);display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between}
 .joinpro h2{margin:0 0 4px}
 .joinpro p{margin:0}
@@ -1104,6 +1106,7 @@ function prosHTML(job){
   <div class="prolist" id="prolist"></div>
   <section class="joinpro"><div><h2>Are you a local pro?</h2><p>Join our network and get matched with homeowners near you who need a hand.</p></div><a class="findpro" href="${partnerurl}">Become a pro with us ›</a></section>
   <section class="hire"><h2>Before you hire</h2><ul><li>Check they’re licensed for this work in your state and carry liability insurance.</li><li>Get at least three written quotes for bigger jobs.</li><li>Ask who pulls any permits the job needs.</li><li>Read recent reviews and ask for references.</li><li>Don’t pay the full price up front.</li></ul></section>
+  <section class="paidnote" aria-label="About our pro network"><h2>About our pro network</h2><ul><li><b>Pros pay to be part of our network.</b> Being listed is not an endorsement or a guarantee of anyone’s work.</li><li>Pros are independent businesses, not employees or agents of Fix-It Bench. Any agreement for work is between you and the pro.</li><li><b>Fix-It Bench is not liable for any issues, damages, injuries or other problems that arise from work done in your home.</b> Take any problem with the work up with the pro directly. This applies to the fullest extent the law allows.</li></ul></section>
   <p class="disc">Your ZIP code is saved only in this browser. See the <a href="${PATHS?'/disclaimer/':'#disclaimer'}">safety and liability disclaimer</a>.</p></div>`;
 }
 function proResults(t,z){

@@ -209,7 +209,10 @@ main{padding:26px max(4vw,16px) 60px}
 .pform .opt{font-weight:500;color:var(--mut)}
 .pform .qok{display:flex;gap:10px;align-items:flex-start;font-weight:500;font-size:15px;cursor:pointer}
 .pform .qok input{width:22px;height:22px;flex:none;accent-color:var(--ink);margin:1px 0 0}
-.probtns button.findpro{cursor:pointer;font-family:inherit}
+.probtns button.findpro,.qyn button{cursor:pointer;font-family:inherit}
+.qyn{display:flex;gap:12px;margin-top:14px}
+.qyn button{min-width:96px;margin-top:0;text-align:center}
+.qyn button:disabled{opacity:.6;cursor:wait}
 .pdone{margin-top:12px;border:2px solid var(--ink);border-radius:12px;padding:16px 18px;background:var(--yd)}
 .pdone h3{margin:0;font-size:22px;font-weight:850}
 .pdone p{margin:6px 0 0}
@@ -1861,7 +1864,15 @@ function renderGuide(){
   if(g.id==='measure'){calc();planObs.disconnect();planObs.observe($('#plan'));requestAnimationFrame(drawPlan)}
 }
 let qdraft={},qsent={};
+const QUOTE_FORM=false; // true shows the full "Get a free quote" form; false asks a Yes/No question instead
+function askHTML(g){
+  const a=(store.qa||{})[g.id];
+  const body=a?`<div class="pdone" role="status"><h3>${a==='yes'?'Thanks, noted.':'Thanks for letting us know.'}</h3><p>${a==='yes'?'We’re lining up trusted local pros. Free quotes are coming soon.':'Good luck with the job. The steps above walk you through it.'}</p></div>`
+    :`<h3 id="qh">Do you need a quote from a pro?</h3><p>Let us know and we’ll use it to bring trusted local pros to Fix-It Bench.</p><div class="qyn"><button type="button" class="findpro" data-qa="yes">Yes</button><button type="button" class="becomepro" data-qa="no">No</button></div>`;
+  return `<section class="quote" id="quote" aria-labelledby="qh">${body}</section>`;
+}
 function quoteHTML(g){
+  if(!QUOTE_FORM)return askHTML(g);
   const t=TRADE[g.id]||'handyman',d=k=>esc(qdraft[k]||''),zip=esc(qdraft.zip||store.zip||'');
   if(qsent[g.id])return `<section class="quote" id="quote" aria-label="Get a free quote"><div class="pdone" role="status"><h3>Thanks, your request is in.</h3><p>We’ll pass it to a local ${esc(t)}, who will contact you about the job. There’s no obligation to hire.</p></div></section>`;
   return `<section class="quote" id="quote" aria-labelledby="qh"><h3 id="qh">Get a free quote</h3><p>Rather have a pro handle it? Tell us about the job and we’ll connect you with a local ${esc(t)}. Free, with no obligation to hire.</p>
@@ -1888,7 +1899,7 @@ function guideHTML(g,s){
   <div class="tape"><div class="blade" aria-hidden="true"><i style="width:${pct}%"></i></div><output>${done.size} of ${g.steps.length} steps</output>${done.size?'<button class="reset" id="rs">Start over</button>':''}</div>
   <ol class="steps">${g.steps.map((x,i)=>`<li class="step${done.has(i)?' done':''}${i===next?' now':''}"><button data-i="${i}" aria-pressed="${done.has(i)}" aria-label="Mark step ${i+1} ${done.has(i)?'not done':'done'}">${done.has(i)?'✓':i+1}</button><div><h4>${esc(x.t)}</h4><p>${esc(x.d)}</p>${x.tip?`<div class="note"><b>Tip:</b> ${esc(x.tip)}</div>`:''}${x.w?`<div class="note w"><b>Safety:</b> ${esc(x.w)}</div>`:''}</div></li>`).join('')}</ol>
   ${next===-1?'<p class="note"><b>All done.</b> Clean up, put the tools away, and enjoy the fix.</p>':''}
-  <div class="pro"><h3>Call a pro if</h3><ul>${g.pro.map(p=>`<li>${esc(p)}</li>`).join('')}</ul><div class="probtns"><button type="button" class="findpro" data-quote>Get a free quote ›</button><a class="becomepro" href="${prourl(g.id)}">Find a pro near you</a><a class="becomepro" href="${partnerurl}">Become a pro with us</a></div></div>
+  <div class="pro"><h3>Call a pro if</h3><ul>${g.pro.map(p=>`<li>${esc(p)}</li>`).join('')}</ul><div class="probtns"><button type="button" class="findpro" data-quote>${QUOTE_FORM?'Get a free quote ›':'Need a quote? ›'}</button><a class="becomepro" href="${prourl(g.id)}">Find a pro near you</a><a class="becomepro" href="${partnerurl}">Become a pro with us</a></div></div>
   ${quoteHTML(g)}
   ${FAQ[g.id]?faqHTML(FAQ[g.id]):''}
   <p class="disc">This guide is general information, not professional advice. You’re responsible for working safely and following local codes and permit rules. <a href="${PATHS?'/disclaimer/':'#disclaimer'}">Read the safety and liability disclaimer</a>.</p>
@@ -1963,7 +1974,12 @@ $('#main').addEventListener('click',e=>{
   const h=e.target.closest('[data-go]');if(h){if(PATHS&&h.tagName==='A')return;e.preventDefault();openGuide(h.dataset.go);return}
   const b=e.target.closest('.step button');
   if(b){const s=st(cur.id),i=+b.dataset.i,k=s.s.indexOf(i);k<0?s.s.push(i):s.s.splice(k,1);save();renderGuide();const nb=document.querySelector(`.step button[data-i="${i}"]`);nb&&nb.focus();return}
-  if(e.target.closest('[data-quote]')){const q=$('#quote');q&&q.scrollIntoView({behavior:'smooth',block:'start'});const n=$('#qname');n&&setTimeout(()=>n.focus({preventScroll:true}),400);return}
+  const qa=e.target.closest('[data-qa]');
+  if(qa){const ans=qa.dataset.qa,g=cur;document.querySelectorAll('[data-qa]').forEach(b=>b.disabled=true);
+    const done=()=>{store.qa=store.qa||{};store.qa[g.id]=ans;save();const q=$('#quote');if(q)q.outerHTML=askHTML(g)};
+    fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:FORM_KEY,subject:'Quote interest: '+(ans==='yes'?'Yes':'No')+' – '+howTo(g.name).replace(/^How to /,''),from_name:'Fix-It Bench','Needs a quote from a pro':ans==='yes'?'Yes':'No','Job':howTo(g.name),'Type of pro':TRADE[g.id]||'handyman','Guide':ROOT?ROOT+'/guides/'+g.id+'/':g.id})}).catch(()=>{}).finally(done);
+    return}
+  if(e.target.closest('[data-quote]')){const q=$('#quote');q&&q.scrollIntoView({behavior:'smooth',block:'start'});const n=$('#qname')||$('[data-qa]');n&&setTimeout(()=>n.focus({preventScroll:true}),400);return}
   if(e.target.id==='rs'){st(cur.id).s=[];save();renderGuide();return}
   const ub=e.target.closest('[data-u]');
   if(ub&&ub.dataset.u!==room.u){const f=ub.dataset.u==='m'?0.3048:1/0.3048;['L','W','H'].forEach(k=>room[k]=Math.round(room[k]*f*100)/100);room.u=ub.dataset.u;store.room=room;save();renderGuide()}

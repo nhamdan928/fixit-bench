@@ -99,6 +99,7 @@ body:has(.ask) footer{text-align:center}
 main .top{flex-direction:column;align-items:center;text-align:center}
 main .top h1,main .top p{margin-inline:auto}
 main .facts{justify-content:center}
+main .aff{text-align:center}
 .doc>h1,.allg>h1{text-align:center}
 .doc>.lead,.allg>.lead{text-align:center;margin-inline:auto}
 main .doc{margin-inline:auto}
@@ -144,6 +145,7 @@ main:has(>.doc)>.back{margin-left:max(0px,calc((100% - 760px)/2))}
 main{padding:26px max(4vw,16px) 60px}
 .top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between;margin-bottom:18px}
 .top h1{font-size:clamp(32px,4.4vw,48px);font-weight:850;text-wrap:balance;max-width:18ch}
+.aff{margin:-6px 0 16px;font-size:14px;color:var(--mut)}
 .top p{margin:8px 0 0;color:var(--mut);max-width:60ch;font-size:17px}
 .facts{display:flex;gap:8px;flex-wrap:wrap}
 .fact{border:1.5px solid var(--ink);border-radius:8px;padding:6px 12px;line-height:1.2}
@@ -263,6 +265,7 @@ svg text{fill:var(--ink);font:600 14px Archivo,system-ui,sans-serif;paint-order:
   <button class="back" data-back>‹ Back to search</button>
   <div class="top"><div><h1>How to replace a light switch</h1><p>Swaps a worn or broken single-pole switch (one switch controlling a light from one place) for a new one.</p></div>
   <div class="facts"><div class="fact"><small>Time</small><b>20–40 min</b></div><div class="fact"><small>Skill</small><b>Medium</b></div><div class="fact"><small>Cost</small><b>$5–15</b></div></div></div>
+  <p class="aff">We may earn a commission from links on this page.</p>
   <section class="buy" aria-label="Buy before you start"><div class="bh"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h3l2.5 11h10l2-8H7.2"/><circle cx="10" cy="19.5" r="1.5"/><circle cx="17" cy="19.5" r="1.5"/></svg><h3>Buy before you start</h3></div><p>This job needs parts you’ll have to buy first.</p><ul><li>New light switch</li><li>Same type (single-pole or 3-way) and amp rating as the old one</li></ul><p class="bn"><b>Before you shop:</b> Check the switch type first (step 1).</p></section>
   <div class="hero"><div class="fig"><svg viewBox="0 0 320 228" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Drawing: How to replace a light switch"><rect class="w" x="24" y="30" width="96" height="160" rx="8"/><rect class="k" x="24" y="30" width="96" height="160" rx="8"/><rect class="bg" x="56" y="84" width="32" height="52" rx="4"/><path class="k" d="M56 84h32v52H56z"/><rect class="y" x="62" y="90" width="20" height="22" rx="3"/><path class="k" d="M62 90h20v22H62z"/><text x="24" y="20">Breaker off first</text><rect class="w" x="176" y="40" width="44" height="140" rx="4"/><path class="k" d="M176 40h44v140h-44z"/><rect class="m" x="186" y="96" width="24" height="28" rx="3"/><circle class="y" cx="222" cy="72" r="7"/><circle class="k" cx="222" cy="72" r="7"/><circle class="y" cx="222" cy="148" r="7"/><circle class="k" cx="222" cy="148" r="7"/><circle class="s" cx="174" cy="170" r="6"/><circle class="k" cx="174" cy="170" r="6"/><path class="k" d="M229 72h70M229 148h70" style="stroke-width:5"/><path d="M168 170c-14 10-30 20-36 40" fill="none" stroke="var(--steel)" stroke-width="4"/><text x="236" y="62">Hot</text><text x="236" y="138">Hot</text><text x="200" y="210">Ground</text></svg></div><div class="panel"><h3>Tools and materials</h3><ul class="tools"><li><label><input type="checkbox" data-t="0"><span>New single-pole switch, same amp rating (15 A or 20 A)</span></label></li><li><label><input type="checkbox" data-t="1"><span>Non-contact voltage tester</span></label></li><li><label><input type="checkbox" data-t="2"><span>Flat and Phillips screwdrivers</span></label></li><li><label><input type="checkbox" data-t="3"><span>Needle-nose pliers</span></label></li><li><label><input type="checkbox" data-t="4"><span>Phone for photos</span></label></li><li><label><input type="checkbox" data-t="5"><span>Electrical tape</span></label></li></ul></div></div>
   
@@ -274,7 +277,7 @@ svg text{fill:var(--ink);font:600 14px Archivo,system-ui,sans-serif;paint-order:
   <p class="disc">This guide is general information, not professional advice. You’re responsible for working safely and following local codes and permit rules. <a href="/disclaimer/">Read the safety and liability disclaimer</a>.</p>
   <nav class="related" aria-label="Related guides"><h3>More electrical jobs</h3><ul><li><a href="/guides/breaker/" data-go="breaker">How to reset a tripped breaker or GFCI</a></li><li><a href="/guides/outlet/" data-go="outlet">How to replace an electrical outlet</a></li><li><a href="/guides/dimmer/" data-go="dimmer">How to install a dimmer switch</a></li><li><a href="/guides/lightfixture/" data-go="lightfixture">How to replace a ceiling light fixture</a></li><li><a href="/guides/fanwobble/" data-go="fanwobble">How to fix a wobbly ceiling fan</a></li><li><a href="/guides/thermostat/" data-go="thermostat">How to replace a thermostat</a></li><li><a href="/guides/doorbell/" data-go="doorbell">How to install a video doorbell</a></li><li><a href="/guides/undercab/" data-go="undercab">How to install under-cabinet lights</a></li><li><a href="/guides/bathfan/" data-go="bathfan">How to clean a noisy bathroom exhaust fan</a></li></ul></nav></main>
 </div>
-<footer><p>Guides are general information, not professional advice. Work safely and follow your local codes. <a href="/disclaimer/" id="discl">Safety and liability disclaimer</a><span id="allgw"> · <a href="/guides/" id="allg">Browse all guides</a></span></p></footer>
+<footer><p>Guides are general information, not professional advice. Work safely and follow your local codes. <a href="/disclaimer/" id="discl">Safety and liability disclaimer</a> · <a href="/privacy/" id="privl">Privacy</a> · <a href="/terms/" id="terml">Terms</a><span id="allgw"> · <a href="/guides/" id="allg">Browse all guides</a></span></p></footer>
 <script>
 {
 const G=[
@@ -1480,6 +1483,37 @@ const FORM_KEY='54e03cfe-575e-45d6-a857-7febef03e3bf'; // Web3Forms access key: 
 const plural=t=>t==='handyman'?'handymen':t+'s';
 const TRADES=['plumber','electrician','handyman','painter','HVAC technician','carpenter','drywall contractor','flooring installer','appliance repair technician','general contractor'];
 const TRADE={faucet:'plumber',sinkfaucet:'plumber',shower:'plumber',drain:'plumber',toilet:'plumber',toiletseat:'plumber',caulk:'plumber',vanity:'plumber',breaker:'electrician',switch:'electrician',smoke:'electrician',paint:'painter',filter:'HVAC technician',drywall:'drywall contractor',cabinet:'carpenter',measure:'general contractor',disposal:'plumber',toiletclog:'plumber',tubdrain:'plumber',waxring:'plumber',supplyline:'plumber',kitchendrain:'plumber',waterheater:'plumber',outlet:'electrician',lightfixture:'electrician',dimmer:'electrician',fanwobble:'electrician',codetector:'electrician',nailpop:'drywall contractor',baseboard:'carpenter',squeakyfloor:'carpenter',lvp:'flooring installer',wallpaper:'painter',dishwasher:'appliance repair technician',fillvalve:'plumber',toilethandle:'plumber',aerator:'plumber',ptrap:'plumber',popup:'plumber',spigot:'plumber',frozenpipe:'plumber',sumppump:'plumber',thermostat:'HVAC technician',doorbell:'electrician',undercab:'electrician',bathfan:'electrician',touchup:'painter',floorscratch:'flooring installer',floortile:'flooring installer',fridgecoils:'appliance repair technician',fridgefilter:'appliance repair technician',washer:'appliance repair technician',rangehood:'appliance repair technician'};
+const CONTACT_EMAIL=''; // public contact address for privacy and terms questions
+const contactHTML=()=>CONTACT_EMAIL?`email us at <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>`:'contact us at the email address we’ll post on this page soon';
+const UPDATED='December 11, 2026';
+function privacyHTML(){
+  return `<a class="back" href="${PATHS?'/':'#'}">‹ Back to search</a><article class="doc"><h1>Privacy policy</h1><p class="lead">Last updated ${UPDATED}. This explains what information Fix-It Bench collects and how we use it.</p>
+  <h2>The short version</h2><p>You can use every guide without an account and without telling us who you are. We only receive personal details if you choose to send them through a form, and we don’t sell them.</p>
+  <h2>Information saved only in your browser</h2><p>Your guide progress, ticked-off tools, room measurements and the ZIP code you enter on “Find a pro near you” are saved in your browser’s local storage so they’re there next time. They stay on your device and are not sent to us. Clearing your browser data removes them.</p>
+  <h2>Information you send us</h2><p>If you apply to join our pro network, the form sends us your name, phone number, email, type of business and your answer about licensing. It is delivered to our inbox by Web3Forms, a form-delivery service. We use it to review your application and contact you about the network.</p>
+  <h2>Information collected automatically</h2><p>Like most websites, our hosting and network providers (Render and Cloudflare) process technical data such as your IP address, browser type and the pages requested, to deliver the site and protect it from abuse. Our pages load the Archivo font from Google Fonts, so Google receives your IP address when the font loads. If we add a privacy-friendly analytics tool to count visits, we’ll list it here.</p>
+  <h2>Affiliate and outside links</h2><p>Some links to stores may be affiliate links, which means we may earn a commission if you buy something. When you click one, the store may use cookies to record that you came from Fix-It Bench. Their own privacy policies apply once you’re on their site.</p>
+  <h2>How we use and share information</h2><ul><li>To run, secure and improve the site.</li><li>To review pro applications and reply to you.</li><li>With service providers who help us run the site (such as Render, Cloudflare and Web3Forms), only as needed to provide their service.</li><li>When the law requires it, or to protect the rights and safety of our users or others.</li></ul><p>We do not sell your personal information.</p>
+  <h2>How long we keep it</h2><p>We keep pro applications for as long as we need them to review and manage the network, then delete them.</p>
+  <h2>Your choices</h2><p>You can ask us to show, correct or delete personal information you’ve sent us. To do that, ${contactHTML()}.</p>
+  <h2>Children</h2><p>Fix-It Bench is meant for adults. We don’t knowingly collect personal information from children under 13.</p>
+  <h2>Changes</h2><p>If we change this policy, we’ll update the date at the top of this page.</p></article>`;
+}
+function termsHTML(){
+  return `<a class="back" href="${PATHS?'/':'#'}">‹ Back to search</a><article class="doc"><h1>Terms of use</h1><p class="lead">Last updated ${UPDATED}. By using Fix-It Bench, you agree to these terms.</p>
+  <h2>What Fix-It Bench is</h2><p>Fix-It Bench offers free, general information about common household jobs. It is not professional advice. Please read the <a href="${PATHS?'/disclaimer/':'#disclaimer'}">safety and liability disclaimer</a>, which is part of these terms.</p>
+  <h2>Using the guides</h2><p>You’re responsible for deciding whether a job is right for you, working safely, and following local codes, permit rules and product instructions. If you rent, get your landlord’s permission before making changes.</p>
+  <h2>No warranty</h2><p>The site and guides are provided “as is”, without warranties of any kind. We try to keep them accurate but can’t promise they are complete, current or error-free.</p>
+  <h2>Limitation of liability</h2><p>To the fullest extent permitted by law, Fix-It Bench and its creators are not liable for any injury, loss or damage that arises from using the site or its guides, or from work done by you or anyone you hire.</p>
+  <h2>Our pro network</h2><p>Pros shown through “Find a pro near you” pay to be part of our network. Listing is not an endorsement or a guarantee of their work. Pros are independent businesses, not our employees or agents, and any agreement for work is between you and the pro. To the fullest extent permitted by law, we are not liable for issues, damages, injuries or other problems that arise from work a pro does in your home.</p>
+  <h2>Affiliate links</h2><p>Some links to products and stores may be affiliate links, and we may earn a commission from purchases made through them, at no extra cost to you. This never changes the instructions in a guide.</p>
+  <h2>Information you send us</h2><p>If you submit a form, the information must be accurate and yours to share. How we handle it is explained in our <a href="${PATHS?'/privacy/':'#privacy'}">privacy policy</a>.</p>
+  <h2>Our content</h2><p>The guides, drawings and design of Fix-It Bench belong to us. You’re welcome to use them for your own projects and to link to any page, but please don’t copy or republish them without permission.</p>
+  <h2>Other websites</h2><p>Links to other websites are provided for convenience. We don’t control them and aren’t responsible for their content, products or prices.</p>
+  <h2>Changes</h2><p>We may update these terms. The date at the top shows the latest version, and continuing to use the site means you accept it.</p>
+  <h2>Governing law</h2><p>These terms are governed by the laws of the State of Illinois, without regard to its conflict-of-law rules.</p>
+  <h2>Questions</h2><p>For questions about these terms, ${contactHTML()}.</p></article>`;
+}
 function disclaimerHTML(){
   const back=PATHS?'/':'#';
   return `<a class="back" href="${back}">‹ Back to search</a><article class="doc"><h1>Safety and liability disclaimer</h1><p class="lead">Please read this before you start any job.</p>
@@ -1523,7 +1557,7 @@ function partnerHTML(){
   <div class="pdone" id="pdone" hidden role="status"><h3>Thanks, your application is in.</h3><p>We’ll review it and get back to you by phone or email.</p></div>
   </article>`;
 }
-function renderDoc(kind,job){view=kind;$('#main').innerHTML=kind==='pros'?prosHTML(job):kind==='partner'?partnerHTML():disclaimerHTML();scrollTo({top:0})}
+function renderDoc(kind,job){view=kind;$('#main').innerHTML=kind==='pros'?prosHTML(job):kind==='partner'?partnerHTML():kind==='privacy'?privacyHTML():kind==='terms'?termsHTML():disclaimerHTML();scrollTo({top:0})}
 function renderAsk(cid){
   askCat=cid;view='ask';try{sessionStorage.setItem('fixit-cat',cid)}catch(e){}const c=[ALL,...CATS].find(x=>x.id===cid);
   $('#main').innerHTML=`<div class="ask"><h1>What can I do for you?</h1><p class="lead">Tell me what’s wrong in your own words and I’ll find the right ${cid==='all'?'':esc(c.name.toLowerCase())+' '}guide.</p>
@@ -1564,6 +1598,7 @@ function guideHTML(g,s){
   <button class="back" data-back>‹ Back to search</button>
   <div class="top"><div><h1>${esc(howTo(g.name))}</h1><p>${esc(g.sum)}</p></div>
   <div class="facts"><div class="fact"><small>Time</small><b>${esc(g.time)}</b></div><div class="fact"><small>Skill</small><b>${esc(g.lvl)}</b></div><div class="fact"><small>Cost</small><b>${esc(g.cost)}</b></div></div></div>
+  <p class="aff">We may earn a commission from links on this page.</p>
   ${BUY[g.id]?buyHTML(BUY[g.id]):''}
   <div class="hero">${pic}${side}</div>
   ${g.id==='measure'?toolsHTML(g,s):''}
@@ -1622,6 +1657,8 @@ function route(){
   const h=location.hash.slice(1),m=$('#main');
   if(h.startsWith('cat-')&&[ALL,...CATS].some(c=>'cat-'+c.id===h)){home(h.slice(4));return}
   if(h==='disclaimer'||m.dataset.view==='disclaimer'){renderDoc('disclaimer');return}
+  if(h==='privacy'||m.dataset.view==='privacy'){renderDoc('privacy');return}
+  if(h==='terms'||m.dataset.view==='terms'){renderDoc('terms');return}
   if(h==='pros'||h.startsWith('pros-')){renderDoc('pros',h.slice(5));return}
   if(h==='become-pro'||m.dataset.view==='partner'){renderDoc('partner');return}
   if(m.dataset.view==='pros'){renderDoc('pros',new URLSearchParams(location.search).get('job'));return}
@@ -1631,7 +1668,7 @@ function route(){
   home('all');
 }
 
-if(!PATHS){const a=$('#allgw');a&&(a.hidden=true);const d=$('#discl');d&&(d.href='#disclaimer')}
+if(!PATHS){const a=$('#allgw');a&&(a.hidden=true);const d=$('#discl');d&&(d.href='#disclaimer');const pv=$('#privl');pv&&(pv.href='#privacy');const tm=$('#terml');tm&&(tm.href='#terms')}
 $('#home').addEventListener('click',e=>{if(PATHS&&($('#main').dataset.guide||$('#main').dataset.static||$('#main').dataset.view))return;e.preventDefault();home('all');try{history.replaceState(null,'',location.pathname+location.search)}catch(err){}scrollTo({top:0})});
 window.addEventListener('hashchange',route);
 $('#main').addEventListener('click',e=>{

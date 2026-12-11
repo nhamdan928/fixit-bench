@@ -41,7 +41,9 @@ __OUT = JSON.stringify({
   cats: CATS.map(c => ({id: c.id, name: c.name, ids: c.ids})),
   disclaimer: disclaimerHTML(),
   pros: prosHTML(null),
-  partner: partnerHTML()
+  partner: partnerHTML(),
+  privacy: privacyHTML(),
+  terms: termsHTML()
 });
 }
 __OUT;'''
@@ -145,7 +147,11 @@ for slug, view, title, desc, body in [
     ('find-a-pro', 'pros', 'Find a pro near you | Fix-It Bench',
      'Enter your ZIP code to find plumbers, electricians, handymen and other local pros.', data['pros']),
     ('become-a-pro', 'partner', 'Become a pro with us | Fix-It Bench',
-     'Plumbers, electricians, handymen and other pros: join the Fix-It Bench network and get matched with homeowners near you.', data['partner'])]:
+     'Plumbers, electricians, handymen and other pros: join the Fix-It Bench network and get matched with homeowners near you.', data['partner']),
+    ('privacy', 'privacy', 'Privacy policy | Fix-It Bench',
+     'What information Fix-It Bench collects, how it is used, and your choices.', data['privacy']),
+    ('terms', 'terms', 'Terms of use | Fix-It Bench',
+     'The terms for using Fix-It Bench, its guides and its pro network.', data['terms'])]:
     d = os.path.join(HERE, slug)
     if os.path.isdir(d):
         shutil.rmtree(d)

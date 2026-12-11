@@ -1860,8 +1860,8 @@ let qdraft={},qsent={},qans={}; // qans: Yes/No answers for this page view only,
 const QUOTE_FORM=false; // true shows the full "Get a free quote" form; false asks a Yes/No question instead
 function askHTML(g){
   const a=qans[g.id];
-  const body=a?`<div class="pdone" role="status"><h3>${a==='yes'?'Thanks, noted.':'Thanks for letting us know.'}</h3><p>${a==='yes'?'We’re lining up trusted local pros. Free quotes are coming soon.':'Good luck with the job. The steps above walk you through it.'}</p></div>`
-    :`<h3 id="qh">Do you need a quote from a pro?</h3><p>Let us know and we’ll use it to bring trusted local pros to Fix-It Bench.</p><div class="qyn"><button type="button" class="findpro" data-qa="yes">Yes</button><button type="button" class="becomepro" data-qa="no">No</button></div>`;
+  const body=a?`<div class="pdone" role="status"><h3>${a==='yes'?'Thanks, noted.':'Thanks for letting us know.'}</h3><p>${a==='yes'?'We’re currently building our pro network and will keep you updated here on Fix-It Bench.':'Good luck with the job. The steps above walk you through it.'}</p></div>`
+    :`<h3 id="qh">Do you need a quote from a pro?</h3><p>We’re currently building our network of trusted local pros and will keep you updated here on Fix-It Bench.</p><div class="qyn"><button type="button" class="findpro" data-qa="yes">Yes</button><button type="button" class="becomepro" data-qa="no">No</button></div>`;
   return `<section class="quote" id="quote" aria-labelledby="qh">${body}</section>`;
 }
 function quoteHTML(g){
@@ -1892,8 +1892,8 @@ function guideHTML(g,s){
   <div class="tape"><div class="blade" aria-hidden="true"><i style="width:${pct}%"></i></div><output>${done.size} of ${g.steps.length} steps</output>${done.size?'<button class="reset" id="rs">Start over</button>':''}</div>
   <ol class="steps">${g.steps.map((x,i)=>`<li class="step${done.has(i)?' done':''}${i===next?' now':''}"><button data-i="${i}" aria-pressed="${done.has(i)}" aria-label="Mark step ${i+1} ${done.has(i)?'not done':'done'}">${done.has(i)?'✓':i+1}</button><div><h4>${esc(x.t)}</h4><p>${esc(x.d)}</p>${x.tip?`<div class="note"><b>Tip:</b> ${esc(x.tip)}</div>`:''}${x.w?`<div class="note w"><b>Safety:</b> ${esc(x.w)}</div>`:''}</div></li>`).join('')}</ol>
   ${next===-1?'<p class="note"><b>All done.</b> Clean up, put the tools away, and enjoy the fix.</p>':''}
-  <div class="pro"><h3>Call a pro if</h3><ul>${g.pro.map(p=>`<li>${esc(p)}</li>`).join('')}</ul><div class="probtns"><button type="button" class="findpro" data-quote>${QUOTE_FORM?'Get a free quote ›':'Need a quote? ›'}</button><a class="becomepro" href="${prourl(g.id)}">Find a pro near you</a><a class="becomepro" href="${partnerurl}">Become a pro with us</a></div></div>
   ${quoteHTML(g)}
+  <div class="pro"><h3>Call a pro if</h3><ul>${g.pro.map(p=>`<li>${esc(p)}</li>`).join('')}</ul><div class="probtns">${QUOTE_FORM?`<button type="button" class="findpro" data-quote>Get a free quote ›</button><a class="becomepro" href="${prourl(g.id)}">Find a pro near you</a>`:`<a class="findpro" href="${prourl(g.id)}">Find a pro near you ›</a>`}<a class="becomepro" href="${partnerurl}">Become a pro with us</a></div></div>
   ${FAQ[g.id]?faqHTML(FAQ[g.id]):''}
   <p class="disc">This guide is general information, not professional advice. You’re responsible for working safely and following local codes and permit rules. <a href="${PATHS?'/disclaimer/':'#disclaimer'}">Read the safety and liability disclaimer</a>.</p>
   ${rel.length?`<nav class="related" aria-label="Related guides"><h3>More ${esc(cat.name.toLowerCase())} jobs</h3><ul>${rel.map(i=>{const r=G.find(x=>x.id===i);return `<li><a href="${gurl(i)}" data-go="${i}">${esc(howTo(r.name))}</a></li>`}).join('')}</ul></nav>`:''}`;

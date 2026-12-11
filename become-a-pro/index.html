@@ -1612,6 +1612,7 @@ let store={};
 try{store=JSON.parse(localStorage.getItem('fixit-bench')||'{}')}catch(e){store={}}
 const save=()=>{try{localStorage.setItem('fixit-bench',JSON.stringify(store))}catch(e){}};
 const st=id=>store[id]||(store[id]={s:[],t:[]});
+if(store.qa){delete store.qa;save()} // answers were saved by an earlier version; clear them
 let cur=G.find(g=>g.id===location.hash.slice(1))||G[0];
 let room=Object.assign({u:'ft',L:12,W:11,H:8,D:1,N:2},store.room||{});
 
@@ -1867,10 +1868,10 @@ function renderGuide(){
   $('#main').innerHTML=guideHTML(g,s);
   if(g.id==='measure'){calc();planObs.disconnect();planObs.observe($('#plan'));requestAnimationFrame(drawPlan)}
 }
-let qdraft={},qsent={};
+let qdraft={},qsent={},qans={}; // qans: Yes/No answers for this page view only, so the question is asked fresh on every visit
 const QUOTE_FORM=false; // true shows the full "Get a free quote" form; false asks a Yes/No question instead
 function askHTML(g){
-  const a=(store.qa||{})[g.id];
+  const a=qans[g.id];
   const body=a?`<div class="pdone" role="status"><h3>${a==='yes'?'Thanks, noted.':'Thanks for letting us know.'}</h3><p>${a==='yes'?'We’re lining up trusted local pros. Free quotes are coming soon.':'Good luck with the job. The steps above walk you through it.'}</p></div>`
     :`<h3 id="qh">Do you need a quote from a pro?</h3><p>Let us know and we’ll use it to bring trusted local pros to Fix-It Bench.</p><div class="qyn"><button type="button" class="findpro" data-qa="yes">Yes</button><button type="button" class="becomepro" data-qa="no">No</button></div>`;
   return `<section class="quote" id="quote" aria-labelledby="qh">${body}</section>`;
@@ -1980,7 +1981,7 @@ $('#main').addEventListener('click',e=>{
   if(b){const s=st(cur.id),i=+b.dataset.i,k=s.s.indexOf(i);k<0?s.s.push(i):s.s.splice(k,1);save();renderGuide();const nb=document.querySelector(`.step button[data-i="${i}"]`);nb&&nb.focus();return}
   const qa=e.target.closest('[data-qa]');
   if(qa){const ans=qa.dataset.qa,g=cur;document.querySelectorAll('[data-qa]').forEach(b=>b.disabled=true);
-    const done=()=>{store.qa=store.qa||{};store.qa[g.id]=ans;save();const q=$('#quote');if(q)q.outerHTML=askHTML(g)};
+    const done=()=>{qans[g.id]=ans;const q=$('#quote');if(q)q.outerHTML=askHTML(g)};
     fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:FORM_KEY,subject:'Quote interest: '+(ans==='yes'?'Yes':'No')+' – '+howTo(g.name).replace(/^How to /,''),from_name:'Fix-It Bench','Needs a quote from a pro':ans==='yes'?'Yes':'No','Job':howTo(g.name),'Type of pro':TRADE[g.id]||'handyman','Guide':ROOT?ROOT+'/guides/'+g.id+'/':g.id})}).catch(()=>{}).finally(done);
     return}
   if(e.target.closest('[data-quote]')){const q=$('#quote');q&&q.scrollIntoView({behavior:'smooth',block:'start'});const n=$('#qname')||$('[data-qa]');n&&setTimeout(()=>n.focus({preventScroll:true}),400);return}

@@ -2055,7 +2055,7 @@ function renderAsk(cid){
 }
 function hitHTML(g,best){return `<button class="hit${best?' best':''}" data-go="${g.id}"><span>${best?'<span class="tag">Best match</span><br>':''}<b>${esc(howTo(g.name))}</b><small>${esc(g.sum)}</small>${BUY[g.id]?'<span class="needbuy">Buy first: '+esc(BUY[g.id].items[0])+'</span>':''}</span><span class="go">Show me how ›</span></button>`}
 function missHTML(q,partial){
-  return `<div class="miss${partial?' part':''}"><h3>${partial?'Not what you need? We don’t have that… yet!':'We don’t have that… yet!'}</h3><p>We’re adding new jobs all the time. Let us know what you were looking for and we’ll work on a guide for it.</p>${reqBtn(q)}<p class="small">Sends us just what you typed. Or try describing it another way.</p></div>`;
+  return `<div class="miss${partial?' part':''}"><h3>${partial?'Not what you need? ':''}I’m sorry, we don’t have that yet!</h3><p>Please let us know to add this in the future.</p>${reqBtn(q)}<p class="small">Sends us just what you typed. Or try describing it another way.</p></div>`;
 }
 // Guide requests are emailed to us through Web3Forms, like the other forms on the site
 const REQ_SENT=new Set();
@@ -2241,7 +2241,7 @@ function chStep(g,i){
   return `<p><b>Step ${i+1} of ${g.steps.length}: ${esc(s.t)}</b></p><p>${esc(s.d)}</p>${s.tip?`<p><b>Tip:</b> ${esc(s.tip)}</p>`:''}${s.w?`<p class="cwarn"><b>Safety:</b> ${esc(s.w)}</p>`:''}`;
 }
 function chMiss(raw){
-  return `<p>I couldn’t find a guide for that yet. Try telling me what’s wrong in a few words, like “the toilet keeps running” or “there’s a hole in my wall”.</p><p>Or ask us to write one. This sends us just your question.</p>${reqBtn(raw)}`+chChips(EX.all.slice(0,3));
+  return `<p>I’m sorry, we don’t have that yet! Please let us know to add this in the future.</p>${reqBtn(raw)}`+chChips(EX.all.slice(0,3));
 }
 
 function chWelcome(){return `<p>Hi! I’m Fix-it Faisal, the Fix-It Bench repair helper. Tell me what’s wrong, or ask about a job: tools, time, cost, steps or when to call a pro. I’ll answer from our ${G.length} guides and point you to the right one.</p>`+chChips([...EX.all.slice(0,3),...CH_TOPICS])}

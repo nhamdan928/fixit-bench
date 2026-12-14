@@ -160,6 +160,23 @@ for slug, view, title, desc, body in [
         f.write(page(title, desc, f'{SITE}/{slug}/', f'data-view="{view}"', body))
     urls.append(f'{SITE}/{slug}/')
 
+# 4. Page not found: Render serves /404.html for any address that doesn't exist.
+POPULAR = ['toilet', 'faucet', 'drywall', 'breaker', 'toiletclog', 'smallholes', 'smoke', 'tvmount']
+nf = ['<div class="doc nf"><h1>We can’t find that page</h1><p class="lead">The link may be old or mistyped. '
+      'Tell us what needs fixing, or try one of our most popular guides.</p>'
+      '<form class="nfsearch" action="/" method="get" role="search"><label class="askbox" for="nfq">'
+      '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l6 6"/></svg>'
+      '<input id="nfq" name="q" type="search" autocomplete="off" placeholder="Describe what needs fixing" aria-label="Describe what needs fixing"></label>'
+      '<button type="submit" class="findpro">Search ›</button></form><h2>Popular guides</h2><div class="hits">']
+for i in POPULAR:
+    g = byid[i]
+    nf.append(f'<a class="hit" href="/guides/{i}/" style="text-decoration:none;color:inherit"><span><b>{html.escape(how(g["name"]))}</b>'
+              f'<small>{html.escape(g["sum"])}</small></span><span class="go">Show me how ›</span></a>')
+nf.append('</div><p class="nflinks"><a href="/">Go to the home page ›</a> <a href="/guides/">Browse all guides ›</a></p></div>')
+with open(os.path.join(HERE, '404.html'), 'w', encoding='utf-8') as f:
+    f.write(page('Page not found | Fix-It Bench', 'This page doesn’t exist. Search Fix-It Bench’s step-by-step home repair guides instead.',
+                 SITE + '/404.html', 'data-static="1"', ''.join(nf), '\n<meta name="robots" content="noindex">'))
+
 # 3. Preview images (1200x630) for link previews, drawn with headless Chrome.
 #    An image is only redrawn when its text or drawing changes.
 CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'

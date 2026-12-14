@@ -290,6 +290,7 @@ svg text{fill:var(--ink);font:600 14px Archivo,system-ui,sans-serif;paint-order:
 .chatfine{margin:0;padding:0 12px 10px;font-size:12px;color:var(--mut)}
 @media(max-width:600px){.chat:not([hidden]){inset:0;width:auto;height:auto;border-radius:0;border:0}.chatfab:not([hidden]){right:14px;bottom:14px}}
 @media(prefers-reduced-motion:reduce){.typing span{animation:none}}
+.related .also{margin:14px 0 0;font-size:15px;color:var(--mut)}.related .also a{color:var(--ink)}
 </style>
 </head>
 <body>
@@ -1785,14 +1786,14 @@ let room=Object.assign({u:'ft',L:12,W:11,H:8,D:1,N:2},store.room||{});
 
 const ico=p=>`<svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
 const CATS=[
-{id:'plumbing',name:'Plumbing',svg:ico('<path d="M12 3c-4 5-6 8-6 11a6 6 0 0 0 12 0c0-3-2-6-6-11z"/>'),ids:['faucet','aerator','loosefaucet','sinkfaucet','shower','showerclean','tubspout','vanity','drain','popup','kitchendrain','ptrap','tubdrain','toilet','fillvalve','toilethandle','toiletclog','weakflush','waxring','loosetoilet','roughin','toiletseat','supplyline','disposal','waterheater','spigot','frozenpipe','caulk']},
-{id:'electrical',name:'Electrical',svg:ico('<path d="M13 2L5 13h6l-1 9 8-11h-6z"/>'),ids:['breaker','switch','outlet','looseoutlet','dimmer','lightfixture','fanwobble','thermostat','doorbell','undercab','bathfan']},
-{id:'construction',name:'Walls, cabinets and carpentry',svg:ico('<path d="M4 20l9-9M10 6l3-3 8 8-3 3-2-2-2 2-4-4 2-2z"/>'),ids:['drywall','bigdrywall','smallholes','nailpop','drywalltape','cornerbead','plaster','texture','ceilingstain','wallanchor','hollowdoor','door','vanity','cabinet','cabhinge','drawer','cabpull','baseboard','handrail','strippedscrew']},
-{id:'doors',name:'Doors and windows',svg:ico('<rect x="6" y="3" width="12" height="18" rx="1"/><circle cx="15" cy="12" r="1"/>'),ids:['door','doorlatch','doorknob','stucklock','deadbolt','doorstop','slidingdoor','closetdoor','weatherstrip','stuckwindow','windowcaulk','screen','doorbell','windowmeasure','blinds','curtain']},
-{id:'floors',name:'Floors and trim',svg:ico('<rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 10h18M3 15h18M10 5v5M15 10v5M8 15v4"/>'),ids:['lvp','flooringqty','tileqty','rugsize','squeakyfloor','floorscratch','floortile','baseboard','grout']},
-{id:'decorating',name:'Painting and decorating',svg:ico('<rect x="4" y="3" width="14" height="6" rx="1"/><path d="M18 6h2v5h-8v3"/><rect x="10" y="14" width="4" height="7" rx="1"/>'),ids:['paint','touchup','smallholes','texture','ceilingstain','wallpaper','backsplash','grout','picture','curtain','blinds']},
-{id:'upkeep',name:'Home upkeep',svg:ico('<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/>'),ids:['filter','smoke','codetector','gutter','dryervent','dishwasher','dishclean','washer','fridgecoils','fridgefilter','rangehood','bathfan','sumppump','waterheater','spigot','frozenpipe','weatherstrip','windowcaulk','mildew','showerclean','shutoffmap','appliancefit']},
-{id:'mounting',name:'Shelves and mounting',svg:ico('<path d="M3 9h18M3 17h18"/><path d="M6 9l3 4M18 17l-3 4"/>'),ids:['findstud','mountheight','shelf','closet','towelbar','tvmount','picture','wallanchor','curtain']},
+{id:'plumbing',name:'Plumbing',svg:ico('<path d="M12 3c-4 5-6 8-6 11a6 6 0 0 0 12 0c0-3-2-6-6-11z"/>'),ids:['faucet','aerator','loosefaucet','sinkfaucet','shower','showerclean','tubspout','vanity','drain','popup','kitchendrain','ptrap','tubdrain','toilet','fillvalve','toilethandle','toiletclog','weakflush','waxring','loosetoilet','roughin','toiletseat','supplyline','disposal','dishwasher','waterheater','spigot','frozenpipe','sumppump','shutoffmap','caulk']},
+{id:'electrical',name:'Electrical',svg:ico('<path d="M13 2L5 13h6l-1 9 8-11h-6z"/>'),ids:['breaker','shutoffmap','switch','outlet','looseoutlet','dimmer','lightfixture','fanwobble','thermostat','doorbell','undercab','bathfan','smoke','codetector']},
+{id:'construction',name:'Walls, cabinets and carpentry',svg:ico('<path d="M4 20l9-9M10 6l3-3 8 8-3 3-2-2-2 2-4-4 2-2z"/>'),ids:['drywall','bigdrywall','smallholes','nailpop','drywalltape','cornerbead','plaster','texture','ceilingstain','wallanchor','findstud','hollowdoor','door','vanity','cabinet','cabhinge','drawer','cabpull','shelf','closet','baseboard','squeakyfloor','handrail','strippedscrew']},
+{id:'doors',name:'Doors and windows',svg:ico('<rect x="6" y="3" width="12" height="18" rx="1"/><circle cx="15" cy="12" r="1"/>'),ids:['door','doorlatch','doorknob','stucklock','deadbolt','doorstop','hollowdoor','slidingdoor','closetdoor','weatherstrip','stuckwindow','windowcaulk','screen','doorbell','windowmeasure','blinds','curtain']},
+{id:'floors',name:'Floors and trim',svg:ico('<rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 10h18M3 15h18M10 5v5M15 10v5M8 15v4"/>'),ids:['lvp','flooringqty','tileqty','rugsize','measure','squeakyfloor','floorscratch','floortile','baseboard','grout']},
+{id:'decorating',name:'Painting and decorating',svg:ico('<rect x="4" y="3" width="14" height="6" rx="1"/><path d="M18 6h2v5h-8v3"/><rect x="10" y="14" width="4" height="7" rx="1"/>'),ids:['paint','touchup','smallholes','texture','ceilingstain','wallpaper','backsplash','cabpull','grout','picture','mountheight','curtain','blinds','windowmeasure','rugsize']},
+{id:'upkeep',name:'Home upkeep',svg:ico('<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/>'),ids:['filter','smoke','codetector','gutter','dryervent','dishwasher','dishclean','washer','fridgecoils','fridgefilter','rangehood','bathfan','sumppump','waterheater','spigot','frozenpipe','weatherstrip','windowcaulk','caulk','grout','mildew','showerclean','aerator','shutoffmap','appliancefit']},
+{id:'mounting',name:'Shelves and mounting',svg:ico('<path d="M3 9h18M3 17h18"/><path d="M6 9l3 4M18 17l-3 4"/>'),ids:['findstud','mountheight','shelf','closet','towelbar','tvmount','cabinet','picture','wallanchor','curtain','blinds']},
 {id:'measuring',name:'Measuring and planning',svg:ico('<rect x="2" y="8" width="20" height="8" rx="1"/><path d="M6 8v3M10 8v4M14 8v3M18 8v4"/>'),ids:['measure','flooringqty','tileqty','findstud','mountheight','windowmeasure','appliancefit','furniturefit','rugsize','roughin','shutoffmap']}];
 const ALL={id:'all',name:'All jobs',svg:ico('<circle cx="10" cy="10" r="6.5"/><path d="M15 15l6 6"/>'),ids:G.map(g=>g.id)};
 let view='ask';
@@ -2070,7 +2071,7 @@ function guideHTML(g,s){
   const pct=Math.round(done.size/g.steps.length*100);
   const pic=g.id==='measure'?`<div class="fig" id="plan"><svg aria-label="Floor plan of your room"></svg></div>`:`<div class="fig"><svg viewBox="0 0 320 228" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Drawing: ${esc(howTo(g.name))}">${ART[g.id]}</svg></div>`;
   const side=g.id==='measure'?calcHTML():toolsHTML(g,s);
-  const cat=CATS.find(c=>c.ids.includes(g.id)),rel=cat?cat.ids.filter(i=>i!==g.id):[];
+  const cats=CATS.filter(c=>c.ids.includes(g.id)),cat=cats.find(c=>c.id===HOME_CAT[g.id])||cats[0],rel=cat?cat.ids.filter(i=>i!==g.id):[],also=cats.filter(c=>c!==cat);
   return `
   <button class="back" data-back>‹ Back to search</button>
   <div class="top"><div><h1>${esc(howTo(g.name))}</h1><p>${esc(g.sum)}</p></div>
@@ -2086,9 +2087,11 @@ function guideHTML(g,s){
   <div class="pro"><h3>Call a pro if</h3><ul>${g.pro.map(p=>`<li>${esc(p)}</li>`).join('')}</ul><div class="probtns">${QUOTE_FORM?`<button type="button" class="findpro" data-quote>Get a free quote ›</button><a class="becomepro" href="${prourl(g.id)}">Find a pro near you</a>`:`<a class="findpro" href="${prourl(g.id)}">Find a pro near you ›</a>`}<a class="becomepro" href="${partnerurl}">Become a pro with us</a></div></div>
   ${FAQ[g.id]?faqHTML(FAQ[g.id]):''}
   <p class="disc">This guide is general information, not professional advice. You’re responsible for working safely and following local codes and permit rules. <a href="${PATHS?'/disclaimer/':'#disclaimer'}">Read the safety and liability disclaimer</a>.</p>
-  ${rel.length?`<nav class="related" aria-label="Related guides"><h3>More ${esc(cat.name.toLowerCase())} jobs</h3><ul>${rel.map(i=>{const r=G.find(x=>x.id===i);return `<li><a href="${gurl(i)}" data-go="${i}">${esc(howTo(r.name))}</a></li>`}).join('')}</ul></nav>`:''}`;
+  ${rel.length?`<nav class="related" aria-label="Related guides"><h3>More ${esc(cat.name.toLowerCase())} jobs</h3><ul>${rel.map(i=>{const r=G.find(x=>x.id===i);return `<li><a href="${gurl(i)}" data-go="${i}">${esc(howTo(r.name))}</a></li>`}).join('')}</ul>${also.length?`<p class="also">Also in: ${also.map(c=>`<a href="${PATHS?'/':''}#cat-${c.id}">${esc(c.name)}</a>`).join(', ')}</p>`:''}</nav>`:''}`;
 }
 
+// A guide's main category, where it's listed in more than one and the main one isn't the first
+const HOME_CAT={shutoffmap:'upkeep',smoke:'upkeep',codetector:'upkeep',dishwasher:'upkeep',sumppump:'upkeep',measure:'measuring',findstud:'mounting',shelf:'mounting',closet:'mounting',squeakyfloor:'floors',mountheight:'mounting'};
 function faqHTML(f){return `<section class="faq" aria-label="Common questions"><h3>Common questions</h3>${f.map(([q,a])=>`<details class="qa"><summary><h4>${esc(q)}</h4><span class="arr" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span></summary><p>${esc(a)}</p></details>`).join('')}</section>`}
 function buyHTML(b){return `<section class="buy" aria-label="Buy before you start"><div class="bh"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h3l2.5 11h10l2-8H7.2"/><circle cx="10" cy="19.5" r="1.5"/><circle cx="17" cy="19.5" r="1.5"/></svg><h3>Buy before you start</h3></div><p>This job needs parts you’ll have to buy first.</p><ul>${b.items.map(i=>`<li>${esc(i)}</li>`).join('')}</ul>${b.note?`<p class="bn"><b>Before you shop:</b> ${esc(b.note)}</p>`:''}</section>`}
 function toolsHTML(g,s){return `<div class="panel"><h3>Tools and materials</h3><ul class="tools">${g.tools.map((t,i)=>`<li><label><input type="checkbox" data-t="${i}"${s.t.includes(i)?' checked':''}><span>${esc(t)}</span></label></li>`).join('')}</ul></div>`}

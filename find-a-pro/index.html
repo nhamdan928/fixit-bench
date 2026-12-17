@@ -362,6 +362,12 @@ button.req{font:800 16px Archivo,system-ui,sans-serif;cursor:pointer}button.req:
     <p>You’ve read 2 guides for free. Become a member to get the whole knowledge base: every repair guide, step drawing and checklist.</p>
     <div class="ma"><button class="mbtn y" type="button" id="memplansbtn">See our plans</button><button class="mbtn" type="button" data-memclose>Not now</button></div>
   </div>
+  <div class="mb" id="memwelcome" hidden>
+    <button class="mx" type="button" data-memclose aria-label="Close">×</button>
+    <h2>Thanks for joining!</h2>
+    <p>Your payment went through. Stripe emails your receipt, and you can manage or cancel your plan from the link in that email.</p>
+    <div class="ma"><button class="mbtn y" type="button" data-memclose>Back to the guides</button></div>
+  </div>
   <div class="mb" id="memplans" hidden>
     <button class="mx" type="button" data-memclose aria-label="Close">×</button>
     <h2 id="memph">Membership plans</h2>
@@ -371,7 +377,7 @@ button.req{font:800 16px Archivo,system-ui,sans-serif;cursor:pointer}button.req:
       <li class="plan best"><div><b>$49.99<em>Best value</em></b><span>All guides for one year</span></div><button class="mbtn y" type="button" data-plan="year">Choose</button></li>
     </ul>
     <p class="mthanks" id="memthanks" hidden>Thanks for your interest! Memberships aren’t open yet. Check back soon.</p>
-    <p class="mfine">Prices in US dollars.</p>
+    <p class="mfine">Prices in US dollars. Secure checkout by Stripe.</p>
   </div>
 </dialog>
 <footer><p>Guides are general information, not professional advice. Work safely and follow your local codes. <a href="/disclaimer/" id="discl">Safety and liability disclaimer</a> · <a href="/privacy/" id="privl">Privacy</a> · <a href="/terms/" id="terml">Terms</a><span id="allgw"> · <a href="/guides/" id="allg">Browse all guides</a></span></p></footer>
@@ -2329,6 +2335,9 @@ const gurl=id=>PATHS?'/guides/'+id+'/':'#'+id;
 const prourl=id=>PATHS?'/find-a-pro/?job='+id:'#pros-'+id;
 const partnerurl=PATHS?'/become-a-pro/':'#become-pro';
 // Where pro partner applications are emailed. Leave empty to show "Applications open soon" instead of the form.
+// Stripe Payment Links for the membership plans. Paste each link from the Stripe dashboard (https://buy.stripe.com/...).
+// While a link is empty, its Choose button shows a "memberships aren't open yet" note instead.
+const PAY_LINKS={week:'',month:'',year:''};
 const FORM_KEY='54e03cfe-575e-45d6-a857-7febef03e3bf'; // Web3Forms access key: applications are emailed to the address it was created with
 const plural=t=>t==='handyman'?'handymen':t+'s';
 const TRADES=['plumber','electrician','handyman','painter','HVAC technician','carpenter','drywall contractor','flooring installer','appliance repair technician','general contractor'];
@@ -2340,7 +2349,7 @@ function privacyHTML(){
   return `<a class="back" href="${PATHS?'/':'#'}">‹ Back to search</a><article class="doc"><h1>Privacy policy</h1><p class="lead">Last updated ${UPDATED}. This explains what information Fix-It Bench collects and how we use it.</p>
   <h2>The short version</h2><p>You can use every guide without an account and without telling us who you are. We only receive personal details if you choose to send them through a form, and we don’t sell them.</p>
   <h2>Information saved only in your browser</h2><p>Which guides you’ve opened (so we know when to show the membership offer), your guide progress, ticked-off tools, room measurements, the membership plan you pick and the ZIP code you enter on “Find a pro near you” are saved in your browser’s local storage so they’re there next time. They stay on your device and are not sent to us. Clearing your browser data removes them. What you type into the Fix-it Faisal chat is answered inside your browser from our guides and is not sent to us; the conversation is kept only until you close the tab.</p>
-  <h2>Information you send us</h2><p>If you ask for a quote on a guide, the form sends us your name, phone number, email, ZIP code, the job and any details you add. With your permission, we share it with a pro in our network who serves your area, so they can contact you about the job by phone, text or email. That pro handles your information under their own policies.</p><p>If you apply to join our pro network, the form sends us your name, phone number, email, type of business and your answer about licensing. It is delivered to our inbox by Web3Forms, a form-delivery service. We use it to review your application and contact you about the network.</p><p>If you ask us to add a guide, we receive only the words you searched for or typed, delivered the same way by Web3Forms. Please don’t include personal details in a request.</p>
+  <h2>Information you send us</h2><p>If you buy a membership, payment is handled by Stripe on its own checkout page. Stripe receives your card details and email under its own privacy policy; we never see your full card number. If you ask for a quote on a guide, the form sends us your name, phone number, email, ZIP code, the job and any details you add. With your permission, we share it with a pro in our network who serves your area, so they can contact you about the job by phone, text or email. That pro handles your information under their own policies.</p><p>If you apply to join our pro network, the form sends us your name, phone number, email, type of business and your answer about licensing. It is delivered to our inbox by Web3Forms, a form-delivery service. We use it to review your application and contact you about the network.</p><p>If you ask us to add a guide, we receive only the words you searched for or typed, delivered the same way by Web3Forms. Please don’t include personal details in a request.</p>
   <h2>Information collected automatically</h2><p>Like most websites, our hosting and network providers (Render and Cloudflare) process technical data such as your IP address, browser type and the pages requested, to deliver the site and protect it from abuse. Our pages load the Archivo font from Google Fonts, so Google receives your IP address when the font loads. We use Cloudflare Web Analytics to count visits and see which pages are used. It doesn’t use cookies or track you across other websites.</p>
   <h2>Affiliate and outside links</h2><p>Some links to stores may be affiliate links, which means we may earn a commission if you buy something. When you click one, the store may use cookies to record that you came from Fix-It Bench. Their own privacy policies apply once you’re on their site.</p>
   <h2>How we use and share information</h2><ul><li>To run, secure and improve the site.</li><li>To pass quote requests to a local pro, with your permission.</li><li>To review pro applications and reply to you.</li><li>With a pro in our network, when you ask for a quote.</li><li>With service providers who help us run the site (such as Render, Cloudflare and Web3Forms), only as needed to provide their service.</li><li>When the law requires it, or to protect the rights and safety of our users or others.</li></ul><p>We do not sell your personal information to data brokers or advertisers.</p>
@@ -2357,7 +2366,7 @@ function termsHTML(){
   <h2>Limitation of liability</h2><p>To the fullest extent permitted by law, Fix-It Bench and its creators are not liable for any injury, loss or damage that arises from using the site or its guides, or from work done by you or anyone you hire.</p>
   <h2>Our pro network</h2><p>Pros shown through “Find a pro near you” pay to be part of our network. Listing is not an endorsement or a guarantee of their work. Pros are independent businesses, not our employees or agents, and any agreement for work is between you and the pro. To the fullest extent permitted by law, we are not liable for issues, damages, injuries or other problems that arise from work a pro does in your home.</p>
   <h2>Affiliate links</h2><p>Some links to products and stores may be affiliate links, and we may earn a commission from purchases made through them, at no extra cost to you. This never changes the instructions in a guide.</p>
-  <h2>Information you send us</h2><p>If you submit a form, the information must be accurate and yours to share. How we handle it is explained in our <a href="${PATHS?'/privacy/':'#privacy'}">privacy policy</a>.</p>
+  <h2>Information you send us</h2><p>If you buy a membership, payment is handled by Stripe on its own checkout page. Stripe receives your card details and email under its own privacy policy; we never see your full card number. If you submit a form, the information must be accurate and yours to share. How we handle it is explained in our <a href="${PATHS?'/privacy/':'#privacy'}">privacy policy</a>.</p>
   <h2>Our content</h2><p>The guides, drawings and design of Fix-It Bench belong to us. You’re welcome to use them for your own projects and to link to any page, but please don’t copy or republish them without permission.</p>
   <h2>Other websites</h2><p>Links to other websites are provided for convenience. We don’t control them and aren’t responsible for their content, products or prices.</p>
   <h2>Changes</h2><p>We may update these terms. The date at the top shows the latest version, and continuing to use the site means you accept it.</p>
@@ -2546,14 +2555,28 @@ function memCheck(g){
 function memOpen(g){
   const d=$('#mem');if(!d||d.open||!d.showModal)return;
   store.memShown=Date.now();save();
-  $('#memask').hidden=false;$('#memplans').hidden=true;$('#memthanks').hidden=true;
+  $('#memask').hidden=false;$('#memplans').hidden=true;$('#memwelcome').hidden=true;$('#memthanks').hidden=true;
   $('#memguide').textContent=g?': '+g.name:'';
   d.showModal();
 }
 (()=>{const d=$('#mem');if(!d)return;
   d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-memclose]'))d.close()});
   $('#memplansbtn').addEventListener('click',()=>{$('#memask').hidden=true;$('#memplans').hidden=false;d.querySelector('[data-plan="year"]').focus()});
-  d.querySelectorAll('[data-plan]').forEach(b=>b.addEventListener('click',()=>{store.memPlan=b.dataset.plan;save();$('#memthanks').hidden=false}));
+  d.querySelectorAll('[data-plan]').forEach(b=>b.addEventListener('click',()=>{
+    const plan=b.dataset.plan,link=PAY_LINKS[plan];
+    if(!/^https:\/\/(buy|checkout)\.stripe\.com\//.test(link||'')){store.memPlan=plan;save();$('#memthanks').hidden=false;return}
+    const ref=plan==='week'&&cur?plan+'_'+cur.id:plan;
+    const url=link+(link.includes('?')?'&':'?')+'client_reference_id='+encodeURIComponent(ref);
+    if(PATHS)location.href=url;else window.open(url,'_blank','noopener');
+  }));
+  const paid=((location.search||'').match(/[?&]paid=(\w+)/)||[])[1];
+  if(paid&&PAY_LINKS.hasOwnProperty(paid)){
+    store.memPlan=paid;store.memPaid=Date.now();save();
+    const rest=location.search.replace(/[?&]paid=\w+/,'').replace(/^&/,'?');
+    try{history.replaceState(null,'',location.pathname+rest+location.hash)}catch(e){}
+    $('#memask').hidden=true;$('#memplans').hidden=true;$('#memwelcome').hidden=false;
+    if(d.showModal)d.showModal();
+  }
 })();
 function home(cid){renderAsk(cid)}
 function route(){

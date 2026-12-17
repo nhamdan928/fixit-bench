@@ -2565,6 +2565,12 @@ function memCheck(g){
   if(store.memShown&&Date.now()-store.memShown<MEM_SNOOZE)return;
   memOpen(g);
 }
+function memShowPlans(){
+  const d=$('#mem');if(!d||!d.showModal)return;
+  $('#memask').hidden=true;$('#memwelcome').hidden=true;$('#memthanks').hidden=true;$('#memplans').hidden=false;
+  $('#memguide').textContent=view==='guide'&&cur?': '+cur.name:'';
+  if(!d.open)d.showModal();d.querySelector('[data-plan="month"]').focus();
+}
 function memOpen(g){
   const d=$('#mem');if(!d||d.open||!d.showModal)return;
   store.memShown=Date.now();save();
@@ -2578,13 +2584,13 @@ function memOpen(g){
   d.querySelectorAll('[data-plan]').forEach(b=>b.addEventListener('click',()=>{
     const plan=b.dataset.plan,link=PAY_LINKS[plan];
     if(!/^https:\/\/(buy|checkout)\.stripe\.com\//.test(link||'')){store.memPlan=plan;save();$('#memthanks').hidden=false;return}
-    const ref=plan==='week'&&cur?plan+'_'+cur.id:plan;
+    const ref=plan==='week'&&view==='guide'&&cur?plan+'_'+cur.id:plan;
     const url=link+(link.includes('?')?'&':'?')+'client_reference_id='+encodeURIComponent(ref);
     if(PATHS)location.href=url;else window.open(url,'_blank','noopener');
   }));
   const paid=((location.search||'').match(/[?&]paid=(\w+)/)||[])[1];
   if(paid&&PAY_LINKS.hasOwnProperty(paid)){
-    store.memPlan=paid;store.memPaid=Date.now();save();
+    store.memPlan=paid;store.member={plan:paid,since:Date.now()};save();
     const rest=location.search.replace(/[?&]paid=\w+/,'').replace(/^&/,'?');
     try{history.replaceState(null,'',location.pathname+rest+location.hash)}catch(e){}
     $('#memask').hidden=true;$('#memplans').hidden=true;$('#memwelcome').hidden=false;
@@ -2724,11 +2730,13 @@ function chSend(t){
   t=t.trim().slice(0,300);if(!t)return;
   chLog().querySelectorAll('.chips').forEach(c=>c.remove());
   chAdd('me',esc(t));const tp=chAdd('bot typing','<span></span><span></span><span></span>');chLog().scrollTop=chLog().scrollHeight;
-  setTimeout(()=>{let h;try{h=chAnswer(t)}catch(e){h='<p>Sorry, something went wrong there. Try asking another way.</p>'}tp.remove();const d=chAdd('bot',h);const l=chLog();l.scrollTop=Math.max(0,d.offsetTop-l.offsetTop-8);chSave()},420);
+  setTimeout(()=>{let h;try{h=isMember()?chAnswer(t):chLocked()}catch(e){h='<p>Sorry, something went wrong there. Try asking another way.</p>'}tp.remove();const d=chAdd('bot',h);const l=chLog();l.scrollTop=Math.max(0,d.offsetTop-l.offsetTop-8);chSave()},420);
 }
+function isMember(){const m=store.member;return !!(m&&(m.plan==='month'||m.plan==='year')&&Date.now()-m.since<(m.plan==='year'?366:31)*864e5)}
+function chLocked(){return '<p>Fix-it Faisal’s answers are part of the monthly and yearly memberships.</p><p><button class="chip" type="button" data-memplans>See plans</button></p>'}
 function chatOpen(){
   CH.open=true;chatSync();
-  if(!chLog().children.length){chAdd('bot',chWelcome());chSave()}
+  if(!chLog().children.length){chAdd('bot',chWelcome());if(!isMember())chAdd('bot',chLocked());chSave()}
   $('#chatfab').setAttribute('aria-expanded','true');setTimeout(()=>{const i=$('#chatq');i&&i.focus()},30);
 }
 function chatClose(){CH.open=false;chatSync();$('#chatfab').setAttribute('aria-expanded','false');const f=$('#chatfab');f.hidden||f.focus()}
@@ -2739,6 +2747,7 @@ $('#chatx').addEventListener('click',chatClose);
 $('#chat').addEventListener('keydown',e=>{if(e.key==='Escape')chatClose()});
 $('#chatform').addEventListener('submit',e=>{e.preventDefault();const i=$('#chatq');chSend(i.value);i.value=''});
 $('#chat').addEventListener('click',e=>{
+  if(e.target.closest('[data-memplans]')){memShowPlans();return}
   const s=e.target.closest('[data-say]');if(s){chSend(s.dataset.say);return}
   const rq=e.target.closest('[data-req]');if(rq){sendReq(rq,'Fix-it Faisal chat');return}
   const c=e.target.closest('[data-ccat]');if(c){chatClose();home(c.dataset.ccat);const n=document.querySelector('.cats');n&&n.scrollIntoView({behavior:'smooth',block:'start'});return}

@@ -324,7 +324,8 @@ button.req{font:800 16px Archivo,system-ui,sans-serif;cursor:pointer}button.req:
 .mem .plan span{font-size:14px;line-height:1.35;color:var(--mut)}
 .mem .plan em{font-style:normal;font-size:12px;font-weight:800;background:var(--y);color:#16181b;border-radius:999px;padding:2px 8px;margin-left:6px;vertical-align:2px}
 .mem .plan .mbtn{padding:8px 14px;min-height:40px;font-size:15px}
-.mem .mfine{font-size:13px;margin:0}
+.mem .mfine{font-size:13px;margin:0}.mem .mback{margin-top:14px}.mem .mback a{color:var(--ink)}
+#main.locked{filter:blur(7px);user-select:none;pointer-events:none}
 .mem .mthanks{background:var(--yd);border-radius:10px;padding:10px 12px;color:var(--ink);margin:0 0 14px}
 
 .reqok{margin:12px 0 0;font-weight:700}.cm .reqok{margin:0 0 8px}
@@ -361,9 +362,10 @@ button.req{font:800 16px Archivo,system-ui,sans-serif;cursor:pointer}button.req:
 <dialog class="mem" id="mem" aria-labelledby="memh">
   <div class="mb" id="memask">
     <button class="mx" type="button" data-memclose aria-label="Close">×</button>
-    <h2 id="memh">Enjoying Fix-It Bench?</h2>
-    <p>You’ve read 2 guides for free. Become a member to get the whole knowledge base: every repair guide, step drawing and checklist, plus Fix-it Faisal on monthly and yearly plans.</p>
-    <div class="ma"><button class="mbtn y" type="button" id="memplansbtn">See our plans</button><button class="mbtn" type="button" data-memclose>Not now</button></div>
+    <h2 id="memh">Become a member to keep reading</h2>
+    <p>You’ve used your 2 free guides. Members get the whole knowledge base: every repair guide, step drawing and checklist, plus Fix-it Faisal on monthly and yearly plans.</p>
+    <div class="ma"><button class="mbtn y" type="button" id="memplansbtn">See our plans</button></div>
+    <p class="mfine mback"><a href="/" class="mhome" hidden>Back to home</a></p>
   </div>
   <div class="mb" id="memwelcome" hidden>
     <button class="mx" type="button" data-memclose aria-label="Close">×</button>
@@ -381,6 +383,7 @@ button.req{font:800 16px Archivo,system-ui,sans-serif;cursor:pointer}button.req:
     </ul>
     <p class="mthanks" id="memthanks" hidden>Thanks for your interest! Memberships aren’t open yet. Check back soon.</p>
     <p class="mfine">Prices in US dollars. Secure checkout by Stripe.</p>
+    <p class="mfine mback"><a href="/" class="mhome" hidden>Back to home</a></p>
   </div>
 </dialog>
 <footer><p>Guides are general information, not professional advice. Work safely and follow your local codes. <a href="/disclaimer/" id="discl">Safety and liability disclaimer</a> · <a href="/privacy/" id="privl">Privacy</a> · <a href="/terms/" id="terml">Terms</a><span id="allgw"> · <a href="/guides/" id="allg">Browse all guides</a></span></p></footer>
@@ -2419,8 +2422,9 @@ function partnerHTML(){
   <div class="pdone" id="pdone" hidden role="status"><h3>Thanks, your application is in.</h3><p>We’ll review it and get back to you by phone or email.</p></div>
   </article>`;
 }
-function renderDoc(kind,job){view=kind;$('#main').innerHTML=kind==='pros'?prosHTML(job):kind==='partner'?partnerHTML():kind==='privacy'?privacyHTML():kind==='terms'?termsHTML():disclaimerHTML();chatSync();scrollTo({top:0})}
-function renderAsk(cid){
+function renderDoc(kind,job){memClear();view=kind;$('#main').innerHTML=kind==='pros'?prosHTML(job):kind==='partner'?partnerHTML():kind==='privacy'?privacyHTML():kind==='terms'?termsHTML():disclaimerHTML();chatSync();scrollTo({top:0})}
+function memClear(){const m=$('#main');m.classList.remove('locked');m.inert=false;const d=$('#mem');if(d&&d.dataset.lock){d.dataset.lock='';d.close()}}
+function renderAsk(cid){memClear();
   askCat=cid;view='ask';try{sessionStorage.setItem('fixit-cat',cid)}catch(e){}const c=[ALL,...CATS].find(x=>x.id===cid);
   $('#main').innerHTML=`<div class="ask"><h1>What can I do for you?</h1><p class="lead">Tell me what’s wrong in your own words and I’ll find the right ${cid==='all'?'':esc(c.name.toLowerCase())+' '}guide.</p>
   <label class="askbox" for="ask"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l6 6"/></svg><input id="ask" type="search" autocomplete="off" placeholder="${cid==='all'?'Describe what needs fixing':'e.g. '+esc(EX[cid][0].toLowerCase())}" aria-label="Describe what you want to do"></label>
@@ -2546,14 +2550,23 @@ function drawPlan(){
 const planObs=new ResizeObserver(drawPlan);
 
 function go(id){cur=G.find(g=>g.id===id)||G[0];view='guide';renderGuide();memCheck(cur)}
-const MEM_FREE=2,MEM_SNOOZE=7*864e5;
+const MEM_FREE=2,DAY=864e5;
+function weekPass(id){const m=store.member;return !!(m&&m.plan==='week'&&m.guide===id&&Date.now()-m.since<7*DAY)}
+function guideFree(id){const i=(store.seenGuides||[]).indexOf(id);return i>-1&&i<MEM_FREE}
+function hasAccess(id){return guideFree(id)||isMember()||weekPass(id)}
 function memCheck(g){
   const seen=store.seenGuides||(store.seenGuides=[]);
-  if(seen.includes(g.id))return;
-  seen.push(g.id);save();
-  if(seen.length<=MEM_FREE||store.memPlan)return;
-  if(store.memShown&&Date.now()-store.memShown<MEM_SNOOZE)return;
-  memOpen(g);
+  if(!seen.includes(g.id)){seen.push(g.id);save()}
+  memLock(!hasAccess(g.id),g);
+}
+function memLock(on,g){
+  const m=$('#main'),d=$('#mem');
+  m.classList.toggle('locked',on);m.inert=on;
+  if(!d)return;
+  d.dataset.lock=on?'1':'';
+  d.querySelectorAll('[data-memclose].mx').forEach(b=>b.hidden=on);
+  d.querySelectorAll('.mhome').forEach(b=>b.hidden=!on);
+  if(on)memOpen(g);else if(d.open&&$('#memwelcome').hidden)d.close();
 }
 function memShowPlans(){
   const d=$('#mem');if(!d||!d.showModal)return;
@@ -2562,17 +2575,22 @@ function memShowPlans(){
   if(!d.open)d.showModal();d.querySelector('[data-plan="month"]').focus();
 }
 function memOpen(g){
-  const d=$('#mem');if(!d||d.open||!d.showModal)return;
-  store.memShown=Date.now();save();
+  const d=$('#mem');if(!d||!d.showModal)return;
   $('#memask').hidden=false;$('#memplans').hidden=true;$('#memwelcome').hidden=true;$('#memthanks').hidden=true;
   $('#memguide').textContent=g?': '+g.name:'';
-  d.showModal();
+  if(!d.open)d.showModal();
 }
 (()=>{const d=$('#mem');if(!d)return;
-  d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-memclose]'))d.close()});
+  d.addEventListener('cancel',e=>{if(d.dataset.lock)e.preventDefault()});
+  d.addEventListener('click',e=>{
+    if(e.target.closest('.mhome')){e.preventDefault();d.dataset.lock='';d.close();if(PATHS)location.href='/';else{try{history.replaceState(null,'',location.pathname+location.search)}catch(err){}$('#main').classList.remove('locked');$('#main').inert=false;home(ALL.id);scrollTo({top:0})}return}
+    if(d.dataset.lock)return;
+    if(e.target===d||e.target.closest('[data-memclose]'))d.close();
+  });
   $('#memplansbtn').addEventListener('click',()=>{$('#memask').hidden=true;$('#memplans').hidden=false;d.querySelector('[data-plan="year"]').focus()});
   d.querySelectorAll('[data-plan]').forEach(b=>b.addEventListener('click',()=>{
     const plan=b.dataset.plan,link=PAY_LINKS[plan];
+    if(plan==='week'){if(view==='guide'&&cur){store.pendingWeek=cur.id;save()}}
     if(!/^https:\/\/(buy|checkout)\.stripe\.com\//.test(link||'')){store.memPlan=plan;save();$('#memthanks').hidden=false;return}
     const ref=plan==='week'&&view==='guide'&&cur?plan+'_'+cur.id:plan;
     const url=link+(link.includes('?')?'&':'?')+'client_reference_id='+encodeURIComponent(ref);
@@ -2580,7 +2598,9 @@ function memOpen(g){
   }));
   const paid=((location.search||'').match(/[?&]paid=(\w+)/)||[])[1];
   if(paid&&PAY_LINKS.hasOwnProperty(paid)){
-    store.memPlan=paid;store.member={plan:paid,since:Date.now()};save();
+    store.memPlan=paid;store.member={plan:paid,since:Date.now()};
+    if(paid==='week'&&store.pendingWeek)store.member.guide=store.pendingWeek;
+    save();
     const rest=location.search.replace(/[?&]paid=\w+/,'').replace(/^&/,'?');
     try{history.replaceState(null,'',location.pathname+rest+location.hash)}catch(e){}
     $('#memask').hidden=true;$('#memplans').hidden=true;$('#memwelcome').hidden=false;

@@ -306,6 +306,28 @@ svg text{fill:var(--ink);font:600 14px Archivo,system-ui,sans-serif;paint-order:
 .share{display:inline-flex;align-items:center;gap:8px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);border-radius:999px;padding:8px 16px;min-height:44px;font:700 15px Archivo,system-ui,sans-serif;cursor:pointer}
 .share:hover{background:var(--yd)}.share svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 button.req{font:800 16px Archivo,system-ui,sans-serif;cursor:pointer}button.req:disabled{opacity:.7;cursor:default}
+.mem{border:2px solid var(--ink);border-radius:16px;background:var(--bg);color:var(--ink);padding:0;width:min(460px,calc(100vw - 32px));max-height:calc(100dvh - 32px);box-shadow:0 14px 44px rgba(0,0,0,.3)}
+.mem::backdrop{background:rgba(0,0,0,.45)}
+.mem .mb{padding:24px 24px 20px;position:relative}
+.mem h2{font:800 23px/1.2 Archivo,system-ui,sans-serif;margin:0 32px 8px 0}
+.mem p{margin:0 0 16px;color:var(--mut);line-height:1.45}
+.mem .mx{position:absolute;top:12px;right:12px;width:36px;height:36px;border:0;background:none;font-size:24px;line-height:1;cursor:pointer;border-radius:8px;color:var(--ink)}
+.mem .mx:hover{background:var(--panel)}
+.mem .ma{display:flex;gap:10px;flex-wrap:wrap}
+.mem .mbtn{font:800 16px Archivo,system-ui,sans-serif;cursor:pointer;border-radius:999px;padding:10px 18px;min-height:44px;border:2px solid var(--ink);background:var(--bg);color:var(--ink)}
+.mem .mbtn.y{background:var(--y);color:#16181b;border-color:#16181b}
+.mem .mbtn:hover{filter:brightness(.96)}
+.mem .plans{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:10px}
+.mem .plan{border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;align-items:center;gap:12px;background:var(--panel)}
+.mem .plan.best{border:2px solid var(--y)}
+.mem .plan div{flex:1}
+.mem .plan b{display:block;font:800 17px Archivo,system-ui,sans-serif}
+.mem .plan span{font-size:14px;line-height:1.35;color:var(--mut)}
+.mem .plan em{font-style:normal;font-size:12px;font-weight:800;background:var(--y);color:#16181b;border-radius:999px;padding:2px 8px;margin-left:6px;vertical-align:2px}
+.mem .plan .mbtn{padding:8px 14px;min-height:40px;font-size:15px}
+.mem .mfine{font-size:13px;margin:0}
+.mem .mthanks{background:var(--yd);border-radius:10px;padding:10px 12px;color:var(--ink);margin:0 0 14px}
+
 .reqok{margin:12px 0 0;font-weight:700}.cm .reqok{margin:0 0 8px}
 @media(min-width:761px){main .sharerow{text-align:center}}
 </style>
@@ -327,6 +349,25 @@ button.req{font:800 16px Archivo,system-ui,sans-serif;cursor:pointer}button.req:
   <form class="chatin" id="chatform"><input id="chatq" autocomplete="off" maxlength="300" placeholder="Ask about a repair…" aria-label="Ask Fix-it Faisal"><button type="submit" aria-label="Send">›</button></form>
   <p class="chatfine">Answers come from Fix-It Bench guides. What you type stays in your browser.</p>
 </section>
+<dialog class="mem" id="mem" aria-labelledby="memh">
+  <div class="mb" id="memask">
+    <button class="mx" type="button" data-memclose aria-label="Close">×</button>
+    <h2 id="memh">Enjoying Fix-It Bench?</h2>
+    <p>You’ve read 2 guides for free. Become a member to get the whole knowledge base: every repair guide, step drawing and checklist.</p>
+    <div class="ma"><button class="mbtn y" type="button" id="memplansbtn">See our plans</button><button class="mbtn" type="button" data-memclose>Not now</button></div>
+  </div>
+  <div class="mb" id="memplans" hidden>
+    <button class="mx" type="button" data-memclose aria-label="Close">×</button>
+    <h2 id="memph">Membership plans</h2>
+    <ul class="plans">
+      <li class="plan"><div><b>$3.99</b><span>One guide for one week<span id="memguide"></span></span></div><button class="mbtn" type="button" data-plan="week">Choose</button></li>
+      <li class="plan"><div><b>$5.99</b><span>All guides for one month</span></div><button class="mbtn" type="button" data-plan="month">Choose</button></li>
+      <li class="plan best"><div><b>$49.99<em>Best value</em></b><span>All guides for one year</span></div><button class="mbtn y" type="button" data-plan="year">Choose</button></li>
+    </ul>
+    <p class="mthanks" id="memthanks" hidden>Thanks for your interest! Memberships aren’t open yet. Check back soon.</p>
+    <p class="mfine">Prices in US dollars.</p>
+  </div>
+</dialog>
 <footer><p>Guides are general information, not professional advice. Work safely and follow your local codes. <a href="/disclaimer/" id="discl">Safety and liability disclaimer</a> · <a href="/privacy/" id="privl">Privacy</a> · <a href="/terms/" id="terml">Terms</a><span id="allgw"> · <a href="/guides/" id="allg">Browse all guides</a></span></p></footer>
 <script>
 {
@@ -2292,7 +2333,7 @@ const UPDATED='December 14, 2026';
 function privacyHTML(){
   return `<a class="back" href="${PATHS?'/':'#'}">‹ Back to search</a><article class="doc"><h1>Privacy policy</h1><p class="lead">Last updated ${UPDATED}. This explains what information Fix-It Bench collects and how we use it.</p>
   <h2>The short version</h2><p>You can use every guide without an account and without telling us who you are. We only receive personal details if you choose to send them through a form, and we don’t sell them.</p>
-  <h2>Information saved only in your browser</h2><p>Your guide progress, ticked-off tools, room measurements and the ZIP code you enter on “Find a pro near you” are saved in your browser’s local storage so they’re there next time. They stay on your device and are not sent to us. Clearing your browser data removes them. What you type into the Fix-it Faisal chat is answered inside your browser from our guides and is not sent to us; the conversation is kept only until you close the tab.</p>
+  <h2>Information saved only in your browser</h2><p>Which guides you’ve opened (so we know when to show the membership offer), your guide progress, ticked-off tools, room measurements, the membership plan you pick and the ZIP code you enter on “Find a pro near you” are saved in your browser’s local storage so they’re there next time. They stay on your device and are not sent to us. Clearing your browser data removes them. What you type into the Fix-it Faisal chat is answered inside your browser from our guides and is not sent to us; the conversation is kept only until you close the tab.</p>
   <h2>Information you send us</h2><p>If you ask for a quote on a guide, the form sends us your name, phone number, email, ZIP code, the job and any details you add. With your permission, we share it with a pro in our network who serves your area, so they can contact you about the job by phone, text or email. That pro handles your information under their own policies.</p><p>If you apply to join our pro network, the form sends us your name, phone number, email, type of business and your answer about licensing. It is delivered to our inbox by Web3Forms, a form-delivery service. We use it to review your application and contact you about the network.</p><p>If you ask us to add a guide, we receive only the words you searched for or typed, delivered the same way by Web3Forms. Please don’t include personal details in a request.</p>
   <h2>Information collected automatically</h2><p>Like most websites, our hosting and network providers (Render and Cloudflare) process technical data such as your IP address, browser type and the pages requested, to deliver the site and protect it from abuse. Our pages load the Archivo font from Google Fonts, so Google receives your IP address when the font loads. We use Cloudflare Web Analytics to count visits and see which pages are used. It doesn’t use cookies or track you across other websites.</p>
   <h2>Affiliate and outside links</h2><p>Some links to stores may be affiliate links, which means we may earn a commission if you buy something. When you click one, the store may use cookies to record that you came from Fix-It Bench. Their own privacy policies apply once you’re on their site.</p>
@@ -2486,7 +2527,28 @@ function drawPlan(){
 }
 const planObs=new ResizeObserver(drawPlan);
 
-function go(id){cur=G.find(g=>g.id===id)||G[0];view='guide';renderGuide()}
+function go(id){cur=G.find(g=>g.id===id)||G[0];view='guide';renderGuide();memCheck(cur)}
+const MEM_FREE=2,MEM_SNOOZE=7*864e5;
+function memCheck(g){
+  const seen=store.seenGuides||(store.seenGuides=[]);
+  if(seen.includes(g.id))return;
+  seen.push(g.id);save();
+  if(seen.length<=MEM_FREE||store.memPlan)return;
+  if(store.memShown&&Date.now()-store.memShown<MEM_SNOOZE)return;
+  memOpen(g);
+}
+function memOpen(g){
+  const d=$('#mem');if(!d||d.open||!d.showModal)return;
+  store.memShown=Date.now();save();
+  $('#memask').hidden=false;$('#memplans').hidden=true;$('#memthanks').hidden=true;
+  $('#memguide').textContent=g?': '+g.name:'';
+  d.showModal();
+}
+(()=>{const d=$('#mem');if(!d)return;
+  d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-memclose]'))d.close()});
+  $('#memplansbtn').addEventListener('click',()=>{$('#memask').hidden=true;$('#memplans').hidden=false;d.querySelector('[data-plan="year"]').focus()});
+  d.querySelectorAll('[data-plan]').forEach(b=>b.addEventListener('click',()=>{store.memPlan=b.dataset.plan;save();$('#memthanks').hidden=false}));
+})();
 function home(cid){renderAsk(cid)}
 function route(){
   const h=location.hash.slice(1),m=$('#main');

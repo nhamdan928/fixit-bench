@@ -243,6 +243,17 @@ else:
     json.dump(manifest, open(man_path, 'w'), indent=0, sort_keys=True)
 print(f'Preview images: {drawn} drawn, {len(cards) - drawn} unchanged')
 
+# Guide list for Fix-it Faisal's photo check (read by the diagnose function on the server).
+cat_of = {}
+for c in data['cats']:
+    if c['id'] == 'all':
+        continue
+    for i in c['ids']:
+        cat_of.setdefault(i, c['name'])
+with open(os.path.join(out_dir, 'catalog.json'), 'w', encoding='utf-8') as f:
+    json.dump([{'id': g['id'], 'name': g['name'], 'cat': cat_of.get(g['id'], ''), 'sum': g['sum'],
+                'steps': [st['t'] for st in g['steps']]} for g in data['guides']], f, ensure_ascii=False, separators=(',', ':'))
+
 today = date.today().isoformat()
 with open(os.path.join(HERE, 'sitemap.xml'), 'w', encoding='utf-8') as f:
     f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')

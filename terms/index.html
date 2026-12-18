@@ -324,7 +324,15 @@ button.req{font:800 16px Archivo,system-ui,sans-serif;cursor:pointer}button.req:
 .mem .plan span{font-size:14px;line-height:1.35;color:var(--mut)}
 .mem .plan em{font-style:normal;font-size:12px;font-weight:800;background:var(--y);color:#16181b;border-radius:999px;padding:2px 8px;margin-left:6px;vertical-align:2px}
 .mem .plan .mbtn{padding:8px 14px;min-height:40px;font-size:15px}
-.mem .mfine{font-size:13px;margin:0}.mem .mback{margin-top:14px}.mem .mback a{color:var(--ink)}
+.mem .mfine{font-size:13px;margin:0}
+.mem{overflow-y:auto}
+.mem .msub{font-weight:700;color:var(--ink);margin:-2px 0 14px;font-size:15px}
+.mem .plan b small{font:600 13px system-ui,sans-serif;color:var(--mut)}
+.mem .pinc{margin:6px 0 0;padding-left:18px;font-size:13.5px;line-height:1.4;color:var(--ink)}
+.mem .pinc li{margin:2px 0}
+.mem .plan em{white-space:nowrap}
+.mem .plan>div>span{display:block}
+@media (max-width:540px){.mem .plan{flex-wrap:wrap}.mem .plan>div{flex-basis:100%}.mem .plan .mbtn{width:100%}}.mem .mback{margin-top:14px}.mem .mback a{color:var(--ink)}
 #main.locked{filter:blur(7px);user-select:none;pointer-events:none}
 .mem .mthanks{background:var(--yd);border-radius:10px;padding:10px 12px;color:var(--ink);margin:0 0 14px}
 
@@ -365,6 +373,7 @@ button.req{font:800 16px Archivo,system-ui,sans-serif;cursor:pointer}button.req:
   <div class="mb" id="memask">
     <button class="mx" type="button" data-memclose aria-label="Close">×</button>
     <h2 id="memh">Become a member to keep reading</h2>
+    <p class="msub">Plans from $3.99 a week, $5.99 a month or $49.99 a year</p>
     <p>You’ve used your 2 free guides. Members get the whole knowledge base: every repair guide, step drawing and checklist, plus Fix-it Faisal on monthly and yearly plans.</p>
     <div class="ma"><button class="mbtn y" type="button" id="memplansbtn">See our plans</button></div>
     <p class="mfine mback"><a href="/" class="mhome" hidden>Back to home</a></p>
@@ -378,10 +387,14 @@ button.req{font:800 16px Archivo,system-ui,sans-serif;cursor:pointer}button.req:
   <div class="mb" id="memplans" hidden>
     <button class="mx" type="button" data-memclose aria-label="Close">×</button>
     <h2 id="memph">Membership plans</h2>
+    <p class="msub">$3.99 a week for one guide · $5.99 a month or $49.99 a year for everything</p>
     <ul class="plans">
-      <li class="plan"><div><b>$3.99</b><span>One guide for one week<span id="memguide"></span></span></div><button class="mbtn" type="button" data-plan="week">Choose</button></li>
-      <li class="plan"><div><b>$5.99</b><span>All guides for one month, plus Fix-it Faisal</span></div><button class="mbtn" type="button" data-plan="month">Choose</button></li>
-      <li class="plan best"><div><b>$49.99<em>Best value</em></b><span>All guides for one year, plus Fix-it Faisal</span></div><button class="mbtn y" type="button" data-plan="year">Choose</button></li>
+      <li class="plan"><div><b>$3.99 <small>/ week</small></b><span>One guide for one week<span id="memguide"></span></span>
+        <ul class="pinc"><li>Every step, drawing and checklist in that guide</li><li>Tools and parts list</li><li>7 days of access</li></ul></div><button class="mbtn" type="button" data-plan="week">Choose</button></li>
+      <li class="plan"><div><b>$5.99 <small>/ month</small></b><span>All guides for one month</span>
+        <ul class="pinc"><li>All 123 repair guides</li><li>Every step drawing and checklist</li><li>Fix-it Faisal answers your repair questions</li></ul></div><button class="mbtn" type="button" data-plan="month">Choose</button></li>
+      <li class="plan best"><div><b>$49.99 <small>/ year</small><em>Best value</em></b><span>All guides for one year</span>
+        <ul class="pinc"><li>Everything in the monthly plan, for 12 months</li><li>Works out to about $4.17 a month</li><li>Saves about 30% vs. 12 monthly payments</li></ul></div><button class="mbtn y" type="button" data-plan="year">Choose</button></li>
     </ul>
     <p class="mthanks" id="memthanks" hidden>Thanks for your interest! Memberships aren’t open yet. Check back soon.</p>
     <p class="mfine">Prices in US dollars. Secure checkout by Stripe.</p>

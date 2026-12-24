@@ -26,72 +26,74 @@
 <meta name="claude:search" content="A home repair guide app with step-by-step instructions for everyday handy work, grouped into plumbing, electrical, walls and carpentry, and measuring. It opens on a search page where you describe your problem in plain words and it matches you to the right guide; categories narrow the search. Guides coverpatching drywall, fixing a leaky faucet, resetting a breaker, replacing a light switch, measuring a room, unclogging a sink, fixing a running toilet and more. Each guide has a drawing, a tools checklist, steps you tick off on a tape-measure progress bar, and a room measuring calculator. Like a DIY handbook or home maintenance manual in tape-measure yellow.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,500..700&display=swap" rel="stylesheet">
 <style>
 /* VOICE everyday, practical, a friend who knows tools
-   IDEA a tape measure and a workshop manual: yellow blade, black ticks, numbered steps
+   IDEA a well-made home repair handbook: white page, serif headings, one deep green
    PICTURE a line drawing of each repair; for measuring, a live floor plan of your room
-   COLOUR white ground, near-black ink, tape yellow #ffc414 fields, safety red for warnings
-   TYPE Archivo wide 800 display + Archivo text
-   LAYOUT yellow header band; guide list left, guide right; phone: list becomes a chip row */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#131518);--ink:light-dark(#16181b,#eeeeea);--mut:light-dark(#5a5f66,#a6abb1);--line:light-dark(#e3e1da,#2c3035);--panel:light-dark(#f4f2ec,#1c1f23);--y:#ffc414;--yd:light-dark(#fff3c4,#3a3110);--red:light-dark(#c92f1c,#ff7a63);--steel:light-dark(#2e3a44,#a9bccb);--wall:light-dark(#ffffff,#24282d)}
+   COLOUR white ground, near-black ink, deep green for actions, pale green for fills, red for warnings;
+          drawings use brass and slate, never green, which would read as a ground wire
+   TYPE Source Serif 4 headings + Source Sans 3 text
+   LAYOUT plain centred masthead with a rule under it; longer guides get numbered sections and a contents list */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141614);--ink:light-dark(#1d211f,#ecebe6);--mut:light-dark(#5c635f,#a9afa9);--line:light-dark(#dcdfdc,#343935);--panel:light-dark(#f3f6f4,#1d221f);--g:light-dark(#1f5a43,#a9cdb8);--gh:light-dark(#174634,#c0dccb);--on:light-dark(#ffffff,#141614);--pale:#a9cdb8;--y:light-dark(#e6b84a,#e0b552);--yd:light-dark(#e8f1ec,#20302a);--red:light-dark(#a3271c,#ff8f80);--steel:light-dark(#2e3a44,#a9bccb);--wall:light-dark(#ffffff,#262b28);--serif:"Source Serif 4",Georgia,serif;--sans:"Source Sans 3",system-ui,sans-serif}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-stretch:115%;letter-spacing:-.02em;line-height:1.05;margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 var(--sans);overflow-x:clip}
+h1,h2,h3{font-family:var(--serif);font-weight:600;letter-spacing:-.01em;line-height:1.12;margin:0}
 button,input,select{font:inherit;color:inherit}
-:focus-visible{outline:3px solid var(--red);outline-offset:2px}
-header{background:var(--y);color:#16181b;padding:22px max(5vw,16px) 18px;display:flex;flex-wrap:wrap;gap:14px 28px;align-items:end;justify-content:space-between;background-image:repeating-linear-gradient(90deg,#16181b 0 2px,transparent 2px 24px),repeating-linear-gradient(90deg,#16181b 0 1px,transparent 1px 6px);background-size:100% 14px,100% 7px;background-repeat:no-repeat;background-position:0 100%,0 100%}
-header .logo{margin:0;line-height:1.05;letter-spacing:-.02em;font-size:clamp(34px,5vw,50px);font-weight:900;font-stretch:125%}
-header p{margin:4px 0 0;font-size:16px;max-width:46ch}
+:focus-visible{outline:3px solid var(--g);outline-offset:2px}
+header{padding:20px max(5vw,16px) 16px;display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center;justify-content:space-between;border-bottom:1px solid var(--ink)}
+header .logo{margin:0;font:600 32px/1.1 var(--serif);letter-spacing:-.01em}
+header p{margin:6px 0 0;font-size:16px;color:var(--mut)}
 .search{position:relative;flex:0 1 340px;margin-bottom:14px}
-.search input{width:100%;height:46px;border:2px solid #16181b;border-radius:8px;background:#fff;color:#16181b;padding:0 14px 0 40px;font-size:16px}
+.search input{width:100%;height:46px;border:1px solid var(--g);border-radius:4px;background:#fff;color:#16181b;padding:0 14px 0 40px;font-size:16px}
 .search svg{position:absolute;left:12px;top:13px;width:20px;height:20px}
 .wrap{max-width:1180px;margin:0 auto}
 .cats{margin-top:18px}
-.cats h3{font-size:15px;font-stretch:100%;letter-spacing:0;color:var(--mut);font-weight:600;margin:0 0 8px}
+.cats h3,.hits h3{font-family:var(--sans)}
+.cats h3{font-size:15px;letter-spacing:0;color:var(--mut);font-weight:600;margin:0 0 8px}
 .list{display:flex;flex-wrap:wrap;gap:8px}
-.cat{display:flex;align-items:center;gap:10px;border:1.5px solid var(--line);background:var(--bg);padding:6px 14px 6px 6px;border-radius:12px;min-height:48px;cursor:pointer;text-align:left;font-weight:700;font-size:16px}
+.cat{display:flex;align-items:center;gap:10px;border:1px solid var(--line);background:var(--bg);padding:6px 14px 6px 6px;border-radius:4px;min-height:48px;cursor:pointer;text-align:left;font-weight:700;font-size:16px}
 .cat:hover{border-color:var(--ink)}
 footer{max-width:1180px;margin:0 auto;padding:10px max(4vw,16px) 40px;font-size:14px;color:var(--mut)}
 footer a{color:var(--mut)}
 .faq{margin-top:28px}
-.faq h3{font-size:20px;font-weight:850;margin-bottom:6px}
-.faq .qa{border-top:1.5px solid var(--line)}
-.faq .qa:last-child{border-bottom:1.5px solid var(--line)}
+.faq h3{font-size:20px;font-weight:600;margin-bottom:6px}
+.faq .qa{border-top:1px solid var(--line)}
+.faq .qa:last-child{border-bottom:1px solid var(--line)}
 .faq summary{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0;cursor:pointer;list-style:none}
 .faq summary::-webkit-details-marker{display:none}
-.faq h4{margin:0;font-size:17px;font-weight:750}
-.faq .arr{flex:0 0 32px;height:32px;border:1.5px solid var(--line);border-radius:50%;display:grid;place-items:center;transition:transform .2s,background .2s}
+.faq h4{margin:0;font-size:17px;font-weight:700}
+.faq .arr{flex:0 0 32px;height:32px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;transition:transform .2s,background .2s}
 .faq .arr svg{width:18px;height:18px;fill:none;stroke:var(--ink);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
 .faq summary:hover .arr{border-color:var(--ink)}
-.faq .qa[open] .arr{transform:rotate(180deg);background:var(--y);border-color:var(--y)}
+.faq .qa[open] .arr{transform:rotate(180deg);background:var(--pale);border-color:var(--pale)}
 .faq .qa[open] .arr svg{stroke:#16181b}
 .faq p{margin:0 0 14px;padding-right:48px;color:var(--ink);max-width:70ch}
 @media(prefers-reduced-motion:reduce){.faq .arr{transition:none}}
 .related{margin-top:28px}
-.related h3{font-size:20px;font-weight:850;margin-bottom:10px}
+.related h3{font-size:20px;font-weight:600;margin-bottom:10px}
 .related ul{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px}
-.related a{display:inline-block;border:1.5px solid var(--line);border-radius:10px;padding:8px 12px;color:var(--ink);text-decoration:none;font-weight:700}
+.related a{display:inline-block;border:1px solid var(--line);border-radius:4px;padding:8px 12px;color:var(--ink);text-decoration:none;font-weight:700}
 .related a:hover{border-color:var(--ink)}
-.allg h1{font-size:clamp(32px,4.4vw,48px);font-weight:850;margin-bottom:8px}
-.allg h2{font-size:22px;font-weight:850;margin:26px 0 10px}
+.allg h1{font-size:clamp(32px,4.4vw,48px);font-weight:600;margin-bottom:8px}
+.allg h2{font-size:22px;font-weight:600;margin:26px 0 10px}
 .allg .lead a{color:var(--ink);font-weight:700}
 .back{display:inline-block;border:0;background:none;padding:0;margin:0 0 14px;font-weight:700;font-size:16px;cursor:pointer;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 .cat .ic svg{width:20px;height:20px;fill:none;stroke:#16181b;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
 .cat[aria-current=true]{background:var(--ink);color:var(--bg)}
 header .logo a{color:inherit;text-decoration:none}
 .ask{max-width:780px;padding-top:clamp(8px,3vw,40px)}
-.ask h1{font-size:clamp(36px,5vw,52px);font-weight:850}
+.ask h1{font-size:clamp(36px,5vw,52px);font-weight:600}
 .ask .lead{color:var(--mut);font-size:17px;margin:10px 0 18px;max-width:60ch}
 .askbox{position:relative;display:block}
-.askbox input{width:100%;height:60px;border:2.5px solid var(--ink);border-radius:12px;padding:0 16px 0 52px;font-size:18px;background:var(--bg)}
+.askbox input{width:100%;height:60px;border:1px solid var(--ink);border-radius:4px;padding:0 16px 0 52px;font-size:18px;background:var(--bg)}
 .askbox svg{position:absolute;left:17px;top:19px;width:22px;height:22px;fill:none;stroke:var(--ink);stroke-width:2.5;stroke-linecap:round}
 .ex{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.ex button{border:1.5px solid var(--line);background:var(--panel);border-radius:999px;padding:0 14px;min-height:40px;cursor:pointer;font-size:15px}
+.ex button{border:1px solid var(--line);background:var(--panel);border-radius:4px;padding:0 14px;min-height:40px;cursor:pointer;font-size:15px}
 .ex button:hover{border-color:var(--ink)}
 @media(min-width:761px){
 header{flex-direction:column;align-items:center;justify-content:center;text-align:center}
@@ -112,68 +114,67 @@ main:has(>.doc)>.back{margin-left:max(0px,calc((100% - 760px)/2))}
 .hits{margin-top:26px;display:grid;gap:10px}
 .hits:empty{display:none}
 .hits:not(:empty)+.cats{margin-top:32px}
-.hits h3{font-size:17px;font-stretch:100%;letter-spacing:0;color:var(--mut);font-weight:600}
-.hit{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:center;border:1.5px solid var(--line);border-radius:12px;padding:14px 16px;text-align:left;background:var(--bg);cursor:pointer;width:100%}
+.hits h3{font-size:17px;letter-spacing:0;color:var(--mut);font-weight:600}
+.hit{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:center;border:1px solid var(--line);border-radius:4px;padding:14px 16px;text-align:left;background:var(--bg);cursor:pointer;width:100%}
 .hit:hover{border-color:var(--ink)}
-.hit.best{border:2px solid #16181b;background:var(--yd)}
-.hit b{font-size:19px;font-stretch:108%;line-height:1.25}
+.hit.best{border:1px solid var(--g);background:var(--yd)}
+.hit b{font-size:19px;line-height:1.25}
 .hit small{display:block;color:var(--mut);font-size:14px;margin-top:3px}
-.hit .tag{display:inline-block;font-size:13px;font-weight:800;background:var(--y);color:#16181b;border-radius:4px;padding:1px 7px;margin-bottom:4px}
-.hit .go{font-weight:800;white-space:nowrap}
-.miss{border:2px dashed var(--ink);border-radius:12px;padding:16px 18px;background:var(--panel)}
-.miss h3{margin:0;font-size:22px;font-weight:850;color:var(--ink)}
+.hit .tag{display:inline-block;font-size:13px;font-weight:600;background:var(--pale);color:#16181b;border-radius:4px;padding:1px 7px;margin-bottom:4px}
+.hit .go{font-weight:600;white-space:nowrap}
+.miss{border:2px dashed var(--ink);border-radius:4px;padding:16px 18px;background:var(--panel)}
+.miss h3{margin:0;font-size:22px;font-weight:600;color:var(--ink)}
 .miss p{margin:6px 0 0;font-size:16px;max-width:60ch}
-.miss .req{display:inline-block;margin-top:12px;background:var(--y);color:#16181b;font-weight:800;text-decoration:none;border:2px solid #16181b;border-radius:10px;padding:9px 16px}
-.miss .req:hover{background:#ffd54d}
+.miss .req{display:inline-block;margin-top:12px;background:var(--g);color:var(--on);font-weight:600;text-decoration:none;border:1px solid var(--g);border-radius:4px;padding:9px 16px}
+.miss .req:hover{background:var(--gh)}
 .miss .small{font-size:14px;color:var(--mut)}
 .miss.part{margin-top:8px}
 .miss.part h3{font-size:18px}
-.needbuy{display:inline-block;margin-top:6px;font-size:13px;font-weight:700;border:1.5px solid var(--ink);border-radius:4px;padding:1px 7px}
-.buy{border:2px solid var(--ink);border-radius:12px;padding:14px 18px;margin:0 0 18px;background:var(--yd)}
+.needbuy{display:inline-block;margin-top:6px;font-size:13px;font-weight:700;border:1px solid var(--ink);border-radius:4px;padding:1px 7px}
+.buy{border:1px solid var(--ink);border-radius:4px;padding:14px 18px;margin:0 0 18px;background:var(--yd)}
 .buy .bh{display:flex;align-items:center;gap:10px}
 .buy svg{width:26px;height:26px;fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
-.buy h3{margin:0;font-size:20px;font-weight:850}
+.buy h3{margin:0;font-size:20px;font-weight:600}
 .buy p{margin:6px 0 0;font-size:15px}
 .buy ul{margin:8px 0 0;padding-left:22px;font-size:16px}
 .buy li{margin:3px 0}
 .buy .bn{max-width:70ch}
-.buy .bn b{font-weight:800}
-.gi{display:flex;gap:12px;align-items:center;text-align:left;border:0;background:none;padding:10px;border-radius:10px;cursor:pointer;min-height:44px;width:100%}
+.buy .bn b{font-weight:600}
+.gi{display:flex;gap:12px;align-items:center;text-align:left;border:0;background:none;padding:10px;border-radius:4px;cursor:pointer;min-height:44px;width:100%}
 .gi:hover{background:var(--panel)}
 .gi[aria-current=true]{background:var(--ink);color:var(--bg)}
 .gi b{display:block;font-weight:700;line-height:1.2}
 .gi small{display:block;font-size:13px;opacity:.75}
-.ic{flex:none;width:34px;height:34px;border-radius:8px;background:var(--y);color:#16181b;display:grid;place-items:center;font-weight:900;font-stretch:125%;font-size:13px}
+.ic{flex:none;width:34px;height:34px;border-radius:4px;background:var(--pale);color:#16181b;display:grid;place-items:center;font-weight:600;font-size:13px}
 .gi .pc{margin-left:auto;font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap;opacity:.8}
 .empty{color:var(--mut);padding:10px;font-size:15px}
 main{padding:26px max(4vw,16px) 60px}
 .top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between;margin-bottom:18px}
-.top h1{font-size:clamp(32px,4.4vw,48px);font-weight:850;text-wrap:balance;max-width:18ch}
+.top h1{font-size:clamp(32px,4.4vw,48px);font-weight:600;text-wrap:balance;max-width:18ch}
 .aff{margin:-6px 0 16px;font-size:14px;color:var(--mut)}
 .top p{margin:8px 0 0;color:var(--mut);max-width:60ch;font-size:17px}
 .facts{display:flex;gap:8px;flex-wrap:wrap}
-.fact{border:1.5px solid var(--ink);border-radius:8px;padding:6px 12px;line-height:1.2}
+.fact{border:1px solid var(--ink);border-radius:4px;padding:6px 12px;line-height:1.2}
 .fact small{display:block;font-size:13px;color:var(--mut)}
 .fact b{white-space:nowrap}
 .hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:18px;margin-bottom:22px}
-.fig{position:relative;min-height:320px;background:var(--panel);border-radius:14px;overflow:hidden}
+.fig{position:relative;min-height:320px;background:var(--panel);border-radius:4px;overflow:hidden}
 .fig>svg{position:absolute;inset:0;width:100%;height:100%}
-.panel{background:var(--panel);border-radius:14px;padding:18px 20px}
+.panel{background:var(--panel);border-radius:4px;padding:18px 20px}
 .panel h3{font-size:19px;margin-bottom:10px}
 .tools{list-style:none;margin:0;padding:0;display:grid;gap:2px}
 .tools label{display:flex;gap:10px;align-items:flex-start;padding:6px 0;cursor:pointer;line-height:1.35}
-.tools input{width:20px;height:20px;margin:1px 0 0;accent-color:#16181b;flex:none}
+.tools input{width:20px;height:20px;margin:1px 0 0;accent-color:var(--g);flex:none}
 .tools input:checked+span{text-decoration:line-through;color:var(--mut)}
 .tape{margin:4px 0 8px;display:flex;align-items:center;gap:14px}
-.blade{flex:1;height:34px;border-radius:4px;background:var(--panel);position:relative;overflow:hidden;border:1.5px solid var(--ink)}
-.blade i{position:absolute;inset:0 auto 0 0;background:var(--y);transition:width .5s cubic-bezier(.3,.7,.3,1)}
-.blade::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,#16181b 0 2px,transparent 2px 10%) 0 0/100% 14px no-repeat,repeating-linear-gradient(90deg,#16181b 0 1px,transparent 1px 2.5%) 0 0/100% 7px no-repeat;opacity:.85}
-.tape output{font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
+.blade{flex:1;height:6px;border-radius:3px;background:var(--line);position:relative;overflow:hidden}
+.blade i{position:absolute;inset:0 auto 0 0;background:var(--g);transition:width .5s cubic-bezier(.3,.7,.3,1)}
+.tape output{font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
 .reset{border:0;background:none;text-decoration:underline;color:var(--mut);cursor:pointer;min-height:44px;padding:0 4px}
 .gx{margin:0 0 22px}
-.gx h2{font-size:26px;font-weight:850;font-stretch:108%;margin:34px 0 8px}
+.gx h2{font-size:26px;font-weight:600;margin:34px 0 8px}
 .top~.gx:not(ol~.gx) h2:first-child{margin-top:0}
-.gx h3{font-size:19px;font-weight:800;margin:20px 0 6px}
+.gx h3{font-size:19px;font-weight:600;margin:20px 0 6px}
 .gx p,.gx ul,.gx ol{max-width:68ch;margin:0 0 12px}
 .gx ul,.gx ol{padding-left:22px}
 .gx li{margin:5px 0}
@@ -183,61 +184,60 @@ main{padding:26px max(4vw,16px) 60px}
 .gx .panel{margin:0 0 18px}
 .gx .panel h3{margin-top:0}
 .panel.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px 32px}
-.stopbox{border:2px solid var(--red);border-radius:12px;padding:14px 18px;margin:0 0 16px}
+.stopbox{border-radius:4px;background:light-dark(#faefed,#33201d);padding:18px 22px;margin:0 0 16px}
 .stopbox h3{color:var(--red);margin-top:0}
 .stopbox ul{margin-bottom:0}
 .gt{width:100%;max-width:900px;border-collapse:collapse;margin:0 0 16px;font-size:16px}
-.gt th{text-align:left;font-weight:800;border-bottom:2px solid var(--ink);padding:8px 16px 8px 0}
+.gt th{text-align:left;font-weight:600;border-bottom:1px solid var(--ink);padding:8px 16px 8px 0}
 .gt td{vertical-align:top;border-bottom:1px solid var(--line);padding:10px 16px 10px 0}
 .gl td:first-child{width:90px}
 .gfig{margin:4px 0 18px;max-width:480px}
-.gfig img{display:block;width:100%;height:auto;background:#fff;border-radius:12px;border:1px solid var(--line)}
+.gfig img{display:block;width:100%;height:auto;background:#fff}
 .gfig figcaption{margin-top:6px;font-size:15px;color:var(--mut)}
 .steps .cardh{padding:26px 0 12px}
-.cardh h3{font-size:22px;font-weight:850}
+.cardh h3{font-size:22px;font-weight:600}
 .cardh p{margin:4px 0 0;max-width:68ch}
 .cardh h3+p{color:var(--mut);font-weight:650}
-.cardc{background:var(--panel);border-radius:10px;padding:12px 16px;margin:0 0 8px;max-width:76ch}
+.cardc{border-block:1px solid var(--line);padding:12px 0;margin:0 0 8px}
 .step .sx{margin-top:6px}
 @media(max-width:600px){.panel.two{grid-template-columns:minmax(0,1fr)}
 .gt:not(.gl) thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .gt:not(.gl),.gt:not(.gl) tbody,.gt:not(.gl) tr,.gt:not(.gl) td{display:block}
 .gt:not(.gl) tr{border-bottom:1px solid var(--line);padding:10px 0}
 .gt:not(.gl) td{border:0;padding:3px 0}
-.gt:not(.gl) td+td::before{content:attr(data-h)": ";font-weight:750;color:var(--mut)}}
+.gt:not(.gl) td+td::before{content:attr(data-h)": ";font-weight:700;color:var(--mut)}}
 .steps{list-style:none;margin:0;padding:0;counter-reset:s}
 .step{display:grid;grid-template-columns:52px minmax(0,1fr);gap:4px 14px;padding:16px 0;border-top:1px solid var(--line)}
-.step button{width:44px;height:44px;border-radius:50%;border:2px solid var(--ink);background:var(--bg);font-weight:900;font-stretch:120%;cursor:pointer;font-size:17px}
-.step.done button{background:var(--ink);color:var(--bg)}
-.step.now{background:linear-gradient(90deg,var(--yd),transparent 80%);margin:0 -14px;padding-inline:14px;border-radius:10px}
-.step.now button{background:var(--y);color:#16181b;border-color:#16181b}
-.step h4{margin:9px 0 4px;font-size:19px;font-stretch:108%;line-height:1.2}
+.step button{width:44px;height:44px;border-radius:4px;border:1px solid var(--line);background:none;color:var(--g);font:600 20px/1 var(--serif);cursor:pointer}
+.step.done button{background:var(--g);border-color:var(--g);color:var(--on)}
+.step.now button{border:2px solid var(--g)}
+.step h4{margin:9px 0 4px;font-size:19px;line-height:1.2}
 .step.done h4{color:var(--mut);text-decoration:line-through;text-decoration-thickness:2px}
 .step p{margin:0;max-width:68ch}
-.sfig{margin:12px 0 2px;max-width:340px;background:var(--panel);border-radius:12px;overflow:hidden}
+.sfig{margin:12px 0 2px;max-width:340px;background:var(--panel);border-radius:4px;overflow:hidden}
 .sfig svg{display:block;width:100%;height:auto}
 .step.done .sfig{opacity:.55}
-.note{margin-top:8px;padding:8px 12px;border-radius:8px;font-size:15px;max-width:68ch;background:var(--yd)}
+.note{margin-top:8px;padding:8px 12px;border-radius:4px;font-size:15px;max-width:68ch;background:var(--yd)}
 .note.w{background:none;border-left:4px solid var(--red);border-radius:0;padding:4px 12px;color:var(--ink)}
-.note b{font-weight:800}
-.pro{margin-top:24px;border:2px solid var(--red);border-radius:14px;padding:16px 20px}
+.note b{font-weight:600}
+.pro{margin-top:24px;border-radius:4px;background:light-dark(#faefed,#33201d);padding:18px 22px}
 .pro h3{font-size:19px;color:var(--red);margin-bottom:6px}
 .pro ul{margin:0;padding-left:20px}
-.findpro{display:inline-block;margin-top:14px;background:var(--y);color:#16181b;font-weight:800;text-decoration:none;border:2px solid #16181b;border-radius:10px;padding:10px 18px;font-size:17px}
-.findpro:hover{background:#ffd54d}
+.findpro{display:inline-block;margin-top:14px;background:var(--g);color:var(--on);font-weight:600;text-decoration:none;border:1px solid var(--g);border-radius:4px;padding:10px 18px;font-size:17px}
+.findpro:hover{background:var(--gh)}
 .probtns{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
 .probtns .findpro{margin-top:0}
-.becomepro{display:inline-block;color:var(--ink);font-weight:800;text-decoration:none;border:2px solid var(--ink);border-radius:10px;padding:10px 18px;font-size:17px}
+.becomepro{display:inline-block;color:var(--ink);font-weight:600;text-decoration:none;border:1px solid var(--ink);border-radius:4px;padding:10px 18px;font-size:17px}
 .becomepro:hover{background:var(--panel)}
-.paidnote{margin-top:26px;border:2px solid var(--line);border-left:6px solid var(--ink);border-radius:12px;padding:4px 18px 8px}
+.paidnote{margin-top:26px;border:1px solid var(--line);border-left:6px solid var(--ink);border-radius:4px;padding:4px 18px 8px}
 .paidnote h2{margin-top:14px}
-.joinpro{margin-top:26px;border:2px solid var(--ink);border-radius:12px;padding:16px 18px;background:var(--yd);display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between}
+.joinpro{margin-top:26px;border:1px solid var(--ink);border-radius:4px;padding:16px 18px;background:var(--yd);display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between}
 .joinpro h2{margin:0 0 4px}
 .joinpro p{margin:0}
 .joinpro .findpro{margin-top:0}
 .pform{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px 16px;margin-top:12px}
 .pform label{display:grid;gap:4px;font-weight:700;font-size:15px}
-.pform input,.pform select{height:48px;border:2px solid var(--ink);border-radius:10px;padding:0 12px;font-size:17px;background:var(--bg)}
+.pform input,.pform select{height:48px;border:1px solid var(--ink);border-radius:4px;padding:0 12px;font-size:17px;background:var(--bg)}
 .pform .full{grid-column:1/-1}
 .pform .plic{border:0;padding:0;margin:4px 0 0;display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center}
 .pform .plic legend{font-weight:700;font-size:15px;padding:0;margin-bottom:8px}
@@ -246,10 +246,10 @@ main{padding:26px max(4vw,16px) 60px}
 .pform .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 .pform button:disabled{opacity:.6;cursor:wait}
 .pform .pfine{margin:0;font-size:14px;color:var(--mut)}
-.quote{margin-top:24px;border:2px solid var(--ink);border-radius:14px;padding:16px 20px;background:var(--panel,#f4f1ea)}
-.quote h3{font-size:22px;font-weight:850;margin:0}
+.quote{margin-top:24px;border-radius:4px;padding:16px 20px;background:var(--panel,#f4f1ea)}
+.quote h3{font-size:22px;font-weight:600;margin:0}
 .quote>p{margin:6px 0 0}
-.pform textarea{border:2px solid var(--ink);border-radius:10px;padding:10px 12px;font:inherit;font-size:17px;background:var(--bg);resize:vertical}
+.pform textarea{border:1px solid var(--ink);border-radius:4px;padding:10px 12px;font:inherit;font-size:17px;background:var(--bg);resize:vertical}
 .pform .opt{font-weight:500;color:var(--mut)}
 .pform .qok{display:flex;gap:10px;align-items:flex-start;font-weight:500;font-size:15px;cursor:pointer}
 .pform .qok input{width:22px;height:22px;flex:none;accent-color:var(--ink);margin:1px 0 0}
@@ -257,39 +257,39 @@ main{padding:26px max(4vw,16px) 60px}
 .qyn{display:flex;gap:12px;margin-top:14px}
 .qyn button{min-width:96px;margin-top:0;text-align:center}
 .qyn button:disabled{opacity:.6;cursor:wait}
-.pdone{margin-top:12px;border:2px solid var(--ink);border-radius:12px;padding:16px 18px;background:var(--yd)}
-.pdone h3{margin:0;font-size:22px;font-weight:850}
+.pdone{margin-top:12px;border:1px solid var(--ink);border-radius:4px;padding:16px 18px;background:var(--yd)}
+.pdone h3{margin:0;font-size:22px;font-weight:600}
 .pdone p{margin:6px 0 0}
-.pform button{justify-self:start;height:52px;border:2px solid #16181b;background:var(--y);color:#16181b;border-radius:12px;padding:0 22px;font-weight:800;font-size:17px;cursor:pointer}
+.pform button{justify-self:start;height:52px;border:1px solid var(--g);background:var(--g);color:var(--on);border-radius:4px;padding:0 22px;font-weight:600;font-size:17px;cursor:pointer}
 .steps3{padding-left:22px}
 .disc{margin:14px 0 0;font-size:14px;color:var(--mut);max-width:75ch}
 .disc a{color:var(--mut)}
 .doc{max-width:760px}
-.doc h1{font-size:clamp(32px,4.4vw,46px);font-weight:850;margin-bottom:6px}
-.doc h2{font-size:21px;font-weight:850;margin:24px 0 6px}
+.doc h1{font-size:clamp(32px,4.4vw,46px);font-weight:600;margin-bottom:6px}
+.doc h2{font-size:21px;font-weight:600;margin:24px 0 6px}
 .doc p,.doc li{font-size:16.5px;max-width:68ch}
 .doc .lead{color:var(--mut);font-size:17px;margin:8px 0 10px}
 .proform{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:18px 0 6px}
 .proform label{display:grid;gap:4px;font-weight:700;font-size:15px}
-.proform select,.proform input{height:52px;border:2.5px solid var(--ink);border-radius:12px;padding:0 14px;font-size:18px;background:var(--bg)}
+.proform select,.proform input{height:52px;border:1px solid var(--ink);border-radius:4px;padding:0 14px;font-size:18px;background:var(--bg)}
 .proform input{width:9ch}
-.proform button{height:52px;border:2px solid #16181b;background:var(--y);color:#16181b;border-radius:12px;padding:0 22px;font-weight:800;font-size:17px;cursor:pointer}
+.proform button{height:52px;border:1px solid var(--g);background:var(--g);color:var(--on);border-radius:4px;padding:0 22px;font-weight:600;font-size:17px;cursor:pointer}
 .proerr{color:var(--red);font-weight:700;margin:6px 0 0}
 .prolist{display:grid;gap:10px;margin-top:18px}
 .prolist .hit{text-decoration:none;color:inherit}
-.hire{margin-top:26px;border:1.5px solid var(--line);border-radius:12px;padding:14px 18px;background:var(--panel)}
+.hire{margin-top:26px;border:1px solid var(--line);border-radius:4px;padding:14px 18px;background:var(--panel)}
 .hire h2{margin-top:0}
 .calc{display:grid;gap:12px}
-.unit{display:flex;border:1.5px solid var(--ink);border-radius:8px;overflow:hidden;width:max-content}
+.unit{display:flex;border:1px solid var(--ink);border-radius:4px;overflow:hidden;width:max-content}
 .unit button{border:0;background:none;padding:0 16px;min-height:40px;cursor:pointer;font-weight:700}
 .unit button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .inp{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5em,1fr));gap:10px}
 .inp label{font-size:14px;font-weight:600;display:grid;gap:4px}
-.inp input{height:44px;border:1.5px solid var(--ink);border-radius:8px;padding:0 10px;font-size:16px;background:var(--bg);width:100%}
+.inp input{height:44px;border:1px solid var(--ink);border-radius:4px;padding:0 10px;font-size:16px;background:var(--bg);width:100%}
 .res{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:8px 16px;margin-top:4px}
-.res div{border-top:1.5px solid var(--ink);padding-top:6px}
+.res div{border-top:1px solid var(--ink);padding-top:6px}
 .res small{display:block;font-size:13px;color:var(--mut);line-height:1.3}
-.res b{font-size:22px;font-stretch:112%;white-space:nowrap;font-variant-numeric:tabular-nums}
+.res b{font-size:22px;white-space:nowrap;font-variant-numeric:tabular-nums}
 .res em{font-style:normal;font-size:13px;color:var(--mut);display:block}
 svg .k{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
 svg .kt{fill:none;stroke:var(--ink);stroke-width:1.2}
@@ -299,46 +299,46 @@ svg .s{fill:var(--steel)}
 svg .m{fill:var(--mut)}
 svg .r{fill:var(--red)}
 svg .bg{fill:var(--panel)}
-svg text{fill:var(--ink);font:600 14px Archivo,system-ui,sans-serif;paint-order:stroke;stroke:var(--panel);stroke-width:4px}
-@media(max-width:600px){.list{gap:6px}.cat{font-size:14px;min-height:40px;padding:4px 10px 4px 4px;gap:7px;border-radius:10px}.cat .ic{width:28px;height:28px;border-radius:7px}.cat .ic svg{width:17px;height:17px}}
+svg text{fill:var(--ink);font:600 14px var(--sans);paint-order:stroke;stroke:var(--panel);stroke-width:4px}
+@media(max-width:600px){.list{gap:6px}.cat{font-size:14px;min-height:40px;padding:4px 10px 4px 4px;gap:7px;border-radius:4px}.cat .ic{width:28px;height:28px;border-radius:7px}.cat .ic svg{width:17px;height:17px}}
 @media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}.fig{min-height:260px}}
 @media(max-width:600px){.hit{grid-template-columns:minmax(0,1fr)}header{padding-top:16px}.search{flex-basis:100%}.step{grid-template-columns:46px minmax(0,1fr);gap:4px 10px}.top h1{max-width:none}}
 @media(prefers-reduced-motion:reduce){.blade i{transition:none}}
-.chatcta{display:inline-block;margin-top:14px;border:0;background:none;color:var(--ink);font:inherit;font-size:16px;font-weight:700;text-decoration:underline;text-decoration-color:var(--y);text-decoration-thickness:3px;text-underline-offset:4px;cursor:pointer;padding:6px 2px}
-.chatfab:not([hidden]){position:fixed;right:20px;bottom:20px;z-index:40;display:flex;align-items:center;gap:8px;background:var(--y);color:#16181b;border:2px solid #16181b;border-radius:999px;padding:12px 20px 12px 16px;font:800 16px Archivo,system-ui,sans-serif;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.2)}
+.chatcta{display:inline-block;margin-top:14px;border:0;background:none;color:var(--ink);font:inherit;font-size:16px;font-weight:700;text-decoration:underline;text-decoration-color:var(--pale);text-decoration-thickness:3px;text-underline-offset:4px;cursor:pointer;padding:6px 2px}
+.chatfab:not([hidden]){position:fixed;right:20px;bottom:20px;z-index:40;display:flex;align-items:center;gap:8px;background:var(--g);color:var(--on);border:1px solid var(--g);border-radius:4px;padding:12px 20px 12px 16px;font:600 16px var(--sans);cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.2)}
 .chatfab svg,.chathead svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round;flex:none}
-.chat:not([hidden]){position:fixed;right:20px;bottom:20px;z-index:41;width:min(410px,calc(100vw - 40px));height:min(640px,calc(100dvh - 40px));display:flex;flex-direction:column;background:var(--bg);color:var(--ink);border:2px solid var(--ink);border-radius:16px;box-shadow:0 14px 44px rgba(0,0,0,.28);overflow:hidden;text-align:left}
-.chathead{display:flex;align-items:center;gap:10px;padding:10px 10px 10px 16px;background:var(--y);color:#16181b;border-bottom:2px solid #16181b}
+.chat:not([hidden]){position:fixed;right:20px;bottom:20px;z-index:41;width:min(410px,calc(100vw - 40px));height:min(640px,calc(100dvh - 40px));display:flex;flex-direction:column;background:var(--bg);color:var(--ink);border:1px solid var(--ink);border-radius:4px;box-shadow:0 14px 44px rgba(0,0,0,.28);overflow:hidden;text-align:left}
+.chathead{display:flex;align-items:center;gap:10px;padding:10px 10px 10px 16px;background:var(--g);color:var(--on)}
 .chathead div{flex:1;min-width:0}.chathead h2{margin:0;font-size:18px;line-height:1.2}.chathead p{margin:0;font-size:13px}
-.chatx{width:44px;height:44px;border-radius:50%;border:2px solid #16181b;background:transparent;color:#16181b;font-size:26px;line-height:1;cursor:pointer;flex:none}
+.chatx{width:44px;height:44px;border-radius:4px;border:0;background:transparent;color:inherit;font-size:26px;line-height:1;cursor:pointer;flex:none}
 .chatlog{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;background:var(--panel);overscroll-behavior:contain}
-.cm{max-width:90%;border-radius:14px;padding:10px 13px;font-size:15px;line-height:1.45;overflow-wrap:anywhere}
+.cm{max-width:90%;border-radius:4px;padding:10px 13px;font-size:15px;line-height:1.45;overflow-wrap:anywhere}
 .cm p{margin:0 0 8px}.cm>:last-child{margin-bottom:0}
 .cm.me{align-self:flex-end;background:var(--ink);color:var(--bg);border-bottom-right-radius:4px}
-.cm.bot{align-self:flex-start;background:var(--bg);border:1.5px solid var(--line);border-bottom-left-radius:4px}
+.cm.bot{align-self:flex-start;background:var(--bg);border:1px solid var(--line);border-bottom-left-radius:4px}
 .cm ul,.cm ol{margin:0 0 8px;padding-left:22px}.cm li{margin:3px 0}
 .cm a{color:var(--ink);font-weight:700}
 .cfacts{font-size:13px;color:var(--mut)}
-.cg{display:block;border:2px solid var(--ink);border-radius:10px;padding:9px 12px;margin:0 0 8px;text-decoration:none;background:var(--yd)}
-.cm a.cg{font-weight:400}.cg b{display:block;font-weight:800}.cg small{display:block;color:var(--mut);font-size:13px}.cg span{display:block;margin-top:4px;font-weight:800;font-size:14px}
+.cg{display:block;border:1px solid var(--ink);border-radius:4px;padding:9px 12px;margin:0 0 8px;text-decoration:none;background:var(--yd)}
+.cm a.cg{font-weight:400}.cg b{display:block;font-weight:600}.cg small{display:block;color:var(--mut);font-size:13px}.cg span{display:block;margin-top:4px;font-weight:600;font-size:14px}
 .cwarn{border-left:4px solid var(--red);padding:4px 0 4px 10px}
 .calt{font-size:14px}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-.chip{border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);border-radius:999px;padding:6px 12px;min-height:36px;font-size:14px;cursor:pointer;text-align:left}
+.chip{border:1px solid var(--ink);background:var(--bg);color:var(--ink);border-radius:4px;padding:6px 12px;min-height:36px;font-size:14px;cursor:pointer;text-align:left}
 .chip:hover{background:var(--yd)}
 .typing{display:flex;gap:5px;padding:14px}.typing span{width:7px;height:7px;border-radius:50%;background:var(--mut);animation:ctyp 1s infinite}.typing span:nth-child(2){animation-delay:.15s}.typing span:nth-child(3){animation-delay:.3s}
 @keyframes ctyp{0%,60%,100%{opacity:.3}30%{opacity:1}}
-.chatin{display:flex;gap:8px;padding:10px 10px 6px;border-top:1.5px solid var(--line)}
-.chatin input{flex:1;min-width:0;min-height:46px;border:2px solid var(--ink);border-radius:10px;padding:0 12px;font-size:16px;background:var(--bg);color:var(--ink)}
+.chatin{display:flex;gap:8px;padding:10px 10px 6px;border-top:1px solid var(--line)}
+.chatin input{flex:1;min-width:0;min-height:46px;border:1px solid var(--ink);border-radius:4px;padding:0 12px;font-size:16px;background:var(--bg);color:var(--ink)}
 .chatin .chatcam{width:46px;background:var(--bg);color:var(--ink);border-color:var(--ink);display:grid;place-items:center}.chatcam svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
-.cm img.cphoto{display:block;max-width:160px;max-height:160px;border-radius:8px;margin-bottom:4px}
-.cm .cwarn{background:#fde2df;color:#16181b;border-radius:8px;padding:8px 10px}
+.cm img.cphoto{display:block;max-width:160px;max-height:160px;border-radius:4px;margin-bottom:4px}
+.cm .cwarn{background:#fde2df;color:#16181b;border-radius:4px;padding:8px 10px}
 .acct{margin:0;font-size:15px;font-weight:700}.acct[hidden]{display:none!important}.acct a,.mem .msignq a,.mem .mwsign a,.mem .mfine a{color:inherit}
-.acct{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}.acct a{display:inline-flex;align-items:center;min-height:40px}.acct .acup{border:2px solid #16181b;background:var(--y);color:#16181b;border-radius:10px;padding:0 14px;text-decoration:none}
+.acct{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}.acct a{display:inline-flex;align-items:center;min-height:40px}.acct .acup{border:1px solid var(--g);background:var(--g);color:var(--on);border-radius:4px;padding:0 14px;text-decoration:none}
 #memsign .mfine,#memacct .mfine{margin-top:12px}
-.mem .aclist{margin:0 0 14px;padding:0;list-style:none}.mem .aclist li{border-top:1.5px solid var(--line);padding:10px 0;overflow-wrap:anywhere}.mem .aclist b{display:block}
-.mem .mfield{width:100%;min-height:44px;border:2px solid var(--ink);border-radius:10px;padding:0 12px;font-size:16px;background:var(--bg);color:var(--ink);margin-bottom:12px}
-.chatin button{width:50px;border-radius:10px;border:2px solid #16181b;background:var(--y);color:#16181b;font-size:26px;font-weight:900;cursor:pointer}
+.mem .aclist{margin:0 0 14px;padding:0;list-style:none}.mem .aclist li{border-top:1px solid var(--line);padding:10px 0;overflow-wrap:anywhere}.mem .aclist b{display:block}
+.mem .mfield{width:100%;min-height:44px;border:1px solid var(--ink);border-radius:4px;padding:0 12px;font-size:16px;background:var(--bg);color:var(--ink);margin-bottom:12px}
+.chatin button{width:50px;border-radius:4px;border:1px solid var(--g);background:var(--g);color:var(--on);font-size:26px;font-weight:600;cursor:pointer}
 .chatfine{margin:0;padding:0 12px 10px;font-size:12px;color:var(--mut)}
 @media(max-width:600px){.chat:not([hidden]){inset:0;width:auto;height:auto;border-radius:0;border:0}.chatfab:not([hidden]){right:14px;bottom:14px}}
 @media(prefers-reduced-motion:reduce){.typing span{animation:none}}
@@ -347,29 +347,29 @@ svg text{fill:var(--ink);font:600 14px Archivo,system-ui,sans-serif;paint-order:
 .nf .hits{display:grid;gap:10px}.nflinks{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:22px}.nflinks a{color:var(--ink);font-weight:700}
 @media(max-width:600px){.nf .nfsearch{flex-direction:column}}
 .sharerow{margin:4px 0 12px}
-.share{display:inline-flex;align-items:center;gap:8px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);border-radius:999px;padding:8px 16px;min-height:44px;font:700 15px Archivo,system-ui,sans-serif;cursor:pointer}
+.share{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--ink);background:var(--bg);color:var(--ink);border-radius:4px;padding:8px 16px;min-height:44px;font:700 15px var(--sans);cursor:pointer}
 .share:hover{background:var(--yd)}.share svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-button.req{font:800 16px Archivo,system-ui,sans-serif;cursor:pointer}button.req:disabled{opacity:.7;cursor:default}
-.mem{border:2px solid var(--ink);border-radius:16px;background:var(--bg);color:var(--ink);padding:0;width:min(460px,calc(100vw - 32px));max-height:calc(100dvh - 32px);box-shadow:0 14px 44px rgba(0,0,0,.3)}
+button.req{font:600 16px var(--sans);cursor:pointer}button.req:disabled{opacity:.7;cursor:default}
+.mem{border:1px solid var(--ink);border-radius:4px;background:var(--bg);color:var(--ink);padding:0;width:min(460px,calc(100vw - 32px));max-height:calc(100dvh - 32px);box-shadow:0 14px 44px rgba(0,0,0,.3)}
 .mem::backdrop{background:rgba(0,0,0,.45)}
 .mem .mb{padding:24px 24px 20px;position:relative}
-.mem h2{font:800 23px/1.2 Archivo,system-ui,sans-serif;margin:0 32px 8px 0}
+.mem h2{font:600 23px/1.2 var(--serif);margin:0 32px 8px 0}
 .mem p{margin:0 0 16px;color:var(--mut);line-height:1.45}
-.mem .mx{position:absolute;top:12px;right:12px;width:36px;height:36px;border:0;background:none;font-size:24px;line-height:1;cursor:pointer;border-radius:8px;color:var(--ink)}
+.mem .mx{position:absolute;top:12px;right:12px;width:36px;height:36px;border:0;background:none;font-size:24px;line-height:1;cursor:pointer;border-radius:4px;color:var(--ink)}
 .mem .mx:hover{background:var(--panel)}
 .mem .ma{display:flex;gap:10px;flex-wrap:wrap}
-.mem .mbtn{font:800 16px Archivo,system-ui,sans-serif;cursor:pointer;border-radius:999px;padding:10px 18px;min-height:44px;border:2px solid var(--ink);background:var(--bg);color:var(--ink)}
-.mem .mbtn.y{background:var(--y);color:#16181b;border-color:#16181b}
+.mem .mbtn{font:600 16px var(--sans);cursor:pointer;border-radius:4px;padding:10px 18px;min-height:44px;border:1px solid var(--ink);background:var(--bg);color:var(--ink)}
+.mem .mbtn.y{background:var(--g);color:var(--on);border-color:var(--g)}
 .mem .mbtn:hover{filter:brightness(.96)}
-.mem .mfix{border:2px solid var(--ink);border-radius:12px;padding:14px;margin:4px 0 14px;display:flex;flex-direction:column;gap:6px;align-items:flex-start;background:var(--panel)}
-.mem .mfix b{font:800 17px Archivo,system-ui,sans-serif}.mem .mfix span{color:var(--mut)}.mem .mfix small{color:var(--mut);font-size:13px}
+.mem .mfix{border:1px solid var(--ink);border-radius:4px;padding:14px;margin:4px 0 14px;display:flex;flex-direction:column;gap:6px;align-items:flex-start;background:var(--panel)}
+.mem .mfix b{font:600 17px var(--sans)}.mem .mfix span{color:var(--mut)}.mem .mfix small{color:var(--mut);font-size:13px}
 .mem .plans{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:10px}
-.mem .plan{border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;align-items:center;gap:12px;background:var(--panel)}
-.mem .plan.best{border:2px solid var(--y)}
+.mem .plan{border:1px solid var(--line);border-radius:4px;padding:12px 14px;display:flex;align-items:center;gap:12px;background:var(--panel)}
+.mem .plan.best{border:2px solid var(--g)}
 .mem .plan div{flex:1}
-.mem .plan b{display:block;font:800 17px Archivo,system-ui,sans-serif}
+.mem .plan b{display:block;font:600 17px var(--sans)}
 .mem .plan span{font-size:14px;line-height:1.35;color:var(--mut)}
-.mem .plan em{font-style:normal;font-size:12px;font-weight:800;background:var(--y);color:#16181b;border-radius:999px;padding:2px 8px;margin-left:6px;vertical-align:2px}
+.mem .plan em{font-style:normal;font-size:12px;font-weight:600;background:var(--pale);color:#16181b;border-radius:4px;padding:2px 8px;margin-left:6px;vertical-align:2px}
 .mem .plan .mbtn{padding:8px 14px;min-height:40px;font-size:15px}
 .mem .mfine{font-size:13px;margin:0}
 .mem{overflow-y:auto}
@@ -378,16 +378,52 @@ button.req{font:800 16px Archivo,system-ui,sans-serif;cursor:pointer}button.req:
 .mem .pinc{margin:6px 0 0;padding-left:18px;font-size:13.5px;line-height:1.4;color:var(--ink)}
 .mem .pinc li{margin:2px 0}
 .mem label.pick{display:block;font-size:13px;font-weight:700;margin:10px 0 4px;color:var(--ink)}
-.mem select.pick{width:100%;min-height:40px;border:1.5px solid var(--ink);border-radius:10px;padding:6px 8px;background:var(--bg);color:var(--ink);font-size:14px}
+.mem select.pick{width:100%;min-height:40px;border:1px solid var(--ink);border-radius:4px;padding:6px 8px;background:var(--bg);color:var(--ink);font-size:14px}
 .mem select.pick.need{border-color:var(--red);outline:2px solid var(--red)}
 .mem .plan em{white-space:nowrap}
 .mem .plan>div>span{display:block}
 @media (max-width:540px){.mem .plan{flex-wrap:wrap}.mem .plan>div{flex-basis:100%}.mem .plan .mbtn{width:100%}}.mem .mback{margin-top:14px}.mem .mback a{color:var(--ink)}
 #main.locked{filter:blur(7px);user-select:none;pointer-events:none}
-.mem .mthanks{background:var(--yd);border-radius:10px;padding:10px 12px;color:var(--ink);margin:0 0 14px}
+.mem .mthanks{background:var(--yd);border-radius:4px;padding:10px 12px;color:var(--ink);margin:0 0 14px}
 
 .reqok{margin:12px 0 0;font-weight:700}.cm .reqok{margin:0 0 8px}
 @media(min-width:761px){main .sharerow{text-align:center}}
+/* Longer guides: numbered sections, contents list on wide screens */
+.long .top{display:block;max-width:760px;text-align:left}
+.long .top h1{font-size:clamp(34px,4.6vw,52px);line-height:1.08;max-width:22ch;margin-inline:0}
+.long .top p{font-size:19px;margin-inline:0}
+.long .sharerow,.long .aff{text-align:left}
+.long .aff{margin:0 0 26px}
+.long .gs{padding-bottom:30px;scroll-margin-top:20px}
+.long .gx{margin:0}
+.long .gx h2{font-size:29px;margin:0 0 12px}
+.long .gx h3,.long .faq h3,.long .related h3{font-size:20px}
+.long .gx .note{background:none;border-block:1px solid var(--line);border-radius:0;padding:14px 0}
+.long .gt{max-width:none}
+.long .gt th{border-bottom:1px solid var(--ink)}
+.long .gfig{max-width:440px}
+.long .steps{padding:0;max-width:none}
+.long .steps li{margin-block:0}
+.long .steps .cardh{padding-top:30px}
+.long .steps .cardc{margin-bottom:8px}
+.long .cardh h3{font-size:23px;margin:0}
+.long .step button{font-size:19px}
+.toc{border-top:1px solid var(--ink);padding-top:12px;font-size:15px;line-height:1.3}
+.toc b{display:block;margin-bottom:8px}
+.toc a{display:flex;gap:10px;padding:7px 0;color:var(--mut);text-decoration:none}
+.toc a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.toc a[aria-current]{color:var(--ink);font-weight:700}
+.toc span{flex:0 0 14px}
+@media(max-width:899px){.toc{display:none}}
+@media(min-width:900px){
+.glay{display:grid;grid-template-columns:minmax(0,760px) 220px;gap:0 72px;justify-content:space-between}
+.toc{order:2;position:sticky;top:24px;align-self:start;max-height:calc(100vh - 110px);overflow:auto}
+.gs.glance{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);grid-template-rows:auto auto 1fr;column-gap:36px;align-items:start}
+.gs.glance h2{grid-column:1/-1}
+.gs.glance .gfig{grid-area:2/2/4;margin:0}
+.gs.glance table,.gs.glance .note{grid-column:1}
+}
+@media print{.toc{display:none}.glay{display:block}}
 </style>
 </head>
 <body>
@@ -399,25 +435,24 @@ button.req{font:800 16px Archivo,system-ui,sans-serif;cursor:pointer}button.req:
   <p class="acct" id="acct" hidden></p>
 </header>
 <div class="wrap">
-  <main id="main" aria-live="polite" data-guide="toiletreset">
+  <main id="main" aria-live="polite" data-guide="toiletreset"><div class="long">
   <button class="back" data-back>‹ Back to search</button>
   <div class="top"><div><h1>How to reset or replace a toilet</h1><p>Use this guide if your toilet rocks or leaks at the base, or you want a new one in the same spot. If it’s blocked, start with Unclog a toilet. If it only keeps running, see Stop a running toilet.</p></div>
   </div>
   <div class="sharerow"><button type="button" class="share" data-share><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7.5 7.5L12 3l4.5 4.5M5 12v8h14v-8"/></svg><span>Share this guide</span></button></div>
   <p class="aff">We may earn a commission from links on this page.</p>
   
-  <div class="gx"><h2>Before you start</h2><p>Once the old toilet is up, this bathroom is out of use until you finish. Go ahead only if the water valve behind the toilet shuts off fully, you have every part, you have a helper for the lifts, and there’s another toilet you can use.</p><h2>At a glance</h2><table class="gt gl"><tbody><tr><td><b>Risk</b></td><td>Low. Heavy lift, and leaks if the seal fails</td></tr><tr><td><b>Skill</b></td><td>Level 2 of 3, Intermediate. You’ve used a wrench and a level before. You need a helper for the lifts</td></tr><tr><td><b>Time</b></td><td>2 to 4 hours, plus a check days later</td></tr></tbody></table><p class="note"><b>Need help with your specific model or project?</b> Share your model number, manual, a photo or a short description with our helper, and get guidance matched to what you have.</p><figure class="gfig"><img src="/figures/toiletreset-parts.webp" alt="A two-piece toilet pulled apart: tank, tank gasket and bolts, bowl, seal, floor bolts and floor flange" width="1200" height="1382" loading="lazy"><figcaption>How the parts stack up. Orange marks what you replace. If the toilet can rock, the seal gets worked loose and it leaks.</figcaption></figure><h2>1. Safety check</h2><div class="stopbox"><h3>Stop and call a pro if</h3><ul><li>The floor around the toilet is soft or spongy, or the ceiling below is stained or sagging. Water has been getting out for a while and the floor needs to be opened up.</li><li>You can’t stop the water. The valve behind the toilet won’t close, and you can’t shut off the main either.</li><li>The floor flange is badly rusted, broken, or not fastened to the floor, or the pipe below it is cracked. A new seal can’t fix that.</li><li>Sewage is coming up in the tub, shower or another drain. That is a blocked line, not a toilet problem.</li></ul></div><h3>Leave these parts to a plumber</h3><p>Moving the drain, replacing a flange that is joined to the pipe, and any repair to the pipe under the floor.</p><h2>2. Requirements</h2><p>Measure before you shop. Write these down and take them to the store.</p><figure class="gfig"><img src="/figures/toiletreset-roughin.webp" alt="Side view of a toilet with the rough-in measured along the floor from the finished wall to the floor bolt" width="1200" height="1108" loading="lazy"><figcaption>The rough-in runs from the finished wall, not the baseboard, to the center of the floor bolts.</figcaption></figure><table class="gt"><thead><tr><th scope="col">Fill in</th><th scope="col">How to get it</th><th scope="col">What it decides</th></tr></thead><tbody><tr><td data-h="Fill in"><b>Rough-in:</b> ____ in.</td><td data-h="How to get it">Measure from the finished wall (not the baseboard) to the center of the floor bolts.</td><td data-h="What it decides">Most toilets need 12 inches. 10 and 14 inch models exist. A 12-inch toilet won’t fit a 10-inch drain.</td></tr><tr><td data-h="Fill in"><b>Flange height:</b> above, level or below the floor</td><td data-h="How to get it">You will see this once the old toilet is up. Buy for all three, or be ready for a store run.</td><td data-h="What it decides">Which seal you use (section 3).</td></tr></tbody></table><p>Buying a longer bowl? Check that the door still clears it.</p><h3>Find your model number</h3><p>Look inside the tank with a flashlight: above and below the water line, behind the fill valve, and on the underside of the lid. Wipe the china first, since the stamp can be faint. The name on the bowl or the seat is only the brand.</p><h3>What a finished job looks like</h3><ul><li>The toilet sits level and doesn’t move when you shift your weight on it.</li><li>The floor, the tank bolts and the water supply stay dry, on day one and several days later.</li><li>One flush clears the bowl, paper included.</li><li>No sewer smell, and no water sneaking from the tank into the bowl.</li></ul><h2>3. Options and selection</h2><h3>Reset, replace or hire it out</h3><table class="gt"><thead><tr><th scope="col">Choice</th><th scope="col">Pick it when</th><th scope="col">Main risk</th></tr></thead><tbody><tr><td data-h="Choice"><b>Reset the toilet you have</b></td><td data-h="Pick it when">It rocks or leaks at the base, but the china is sound and it flushes well.</td><td data-h="Main risk">You find a bad flange once it’s up.</td></tr><tr><td data-h="Choice"><b>Put in a new one</b></td><td data-h="Pick it when">There’s a crack in the bowl or tank, it clogs often, or it uses far more than 1.6 gallons a flush.</td><td data-h="Main risk">Buying one that doesn’t fit the rough-in.</td></tr><tr><td data-h="Choice"><b>Hire it out</b></td><td data-h="Pick it when">The floor or flange is damaged, you can’t lift it with a helper, or it’s your only toilet and you can’t risk a day without it.</td><td data-h="Main risk">Price. Ask if hauling away the old one and flange repair are included.</td></tr></tbody></table><h3>Must-haves for a new toilet</h3><ul><li>Its rough-in matches your measurement.</li><li>The door still clears the bowl.</li></ul><p><b>Consider this upgrade:</b> A toilet with the EPA’s WaterSense label uses 1.28 gallons a flush or less. The label also means an outside lab checked how well it flushes.</p><h3>Compare the toilet types</h3><p>Any type works if it meets the must-haves above. They differ in how they install and clean:</p><ul><li><b>Two-piece:</b> The tank and bowl go in separately, so each lift is lighter. The floor bolts are in plain sight.</li><li><b>One-piece:</b> There are fewer seams to clean and no tank joint that could leak. It’s one heavy lift, so have a helper.</li><li><b>Skirted (smooth sides):</b> The smooth base is easier to wipe down. It hides its bolts and mounts with its own brackets or adapter, so read its manual before you buy. Some skirted models also need holes drilled in the floor, with a masonry bit if the floor is tile.</li></ul><h3>Choose the seal</h3><p>The ideal flange has the underside of its top ring sitting level with the finished floor.</p><figure class="gfig"><img src="/figures/toiletreset-flange.webp" alt="Three floor flange heights and the parts each one needs" width="1200" height="489" loading="lazy"><figcaption>Match yours to one of these once the old toilet is up.</figcaption></figure><table class="gt"><thead><tr><th scope="col">Your flange</th><th scope="col">What to use with a wax ring</th></tr></thead><tbody><tr><td data-h="Your flange">Sits on top of the floor</td><td data-h="What to use with a wax ring">One new ring</td></tr><tr><td data-h="Your flange">Level with the floor, or up to 1/4 inch below</td><td data-h="What to use with a wax ring">A spacer kit to raise the flange, then one new ring. An extra-thick ring also works if its package covers your gap</td></tr><tr><td data-h="Your flange">More than 1/4 inch below</td><td data-h="What to use with a wax ring">Enough spacers or an extender to bring the flange up to the floor, then one new ring</td></tr></tbody></table><p><b>Wax or wax-free?</b> A wax-free seal lets you lift and reposition the toilet, which helps if you’re working alone. Its package shows which parts fit your flange height. Wax gives you one try: if the toilet moves after it touches down, you need a new ring. If your toilet’s manual names a seal, use that one.</p><h2>4. Risks and prevention</h2><table class="gt"><thead><tr><th scope="col">Risk, worst first</th><th scope="col">How to avoid it</th><th scope="col">If it happens</th></tr></thead><tbody><tr><td data-h="Risk, worst first"><b>A slow leak rots the floor</b></td><td data-h="How to avoid it">Lower the toilet straight down once. Don’t rock or twist it.</td><td data-h="If it happens">Lift it and start again with a new seal.</td></tr><tr><td data-h="Risk, worst first"><b>The china cracks</b></td><td data-h="How to avoid it">Tighten both sides in turns, a little at a time. Stop when snug.</td><td data-h="If it happens">Replace the cracked bowl or tank. It can’t be repaired.</td></tr><tr><td data-h="Risk, worst first"><b>The valve breaks or won’t close</b></td><td data-h="How to avoid it">Test it the day before. Find the main shutoff and make sure it turns.</td><td data-h="If it happens">Shut the main. Have the valve replaced before you go on.</td></tr><tr><td data-h="Risk, worst first"><b>The new toilet doesn’t fit</b></td><td data-h="How to avoid it">Measure the rough-in before you buy.</td><td data-h="If it happens">Return it unused. Reset the old toilet with a new seal.</td></tr></tbody></table><h2>5. Preparation</h2><div class="panel two"><div><h3>Tools</h3><ul class="tools"><li><label><input type="checkbox" data-t="0"><span>Adjustable wrench</span></label></li><li><label><input type="checkbox" data-t="1"><span>Screwdrivers</span></label></li><li><label><input type="checkbox" data-t="2"><span>Pliers</span></label></li><li><label><input type="checkbox" data-t="3"><span>Level</span></label></li><li><label><input type="checkbox" data-t="4"><span>Tape measure</span></label></li><li><label><input type="checkbox" data-t="5"><span>Putty knife you can throw away</span></label></li><li><label><input type="checkbox" data-t="6"><span>Hacksaw (floor bolts are often too long)</span></label></li><li><label><input type="checkbox" data-t="7"><span>Bucket and big sponge</span></label></li><li><label><input type="checkbox" data-t="8"><span>Rubber gloves</span></label></li><li><label><input type="checkbox" data-t="9"><span>Drill and bits, only if your new toilet’s manual calls for them</span></label></li></ul></div><div><h3>Materials</h3><ul class="tools"><li><label><input type="checkbox" data-t="10"><span>Seal that suits your flange (section 3), plus a spare</span></label></li><li><label><input type="checkbox" data-t="11"><span>New floor bolts with nuts and washers</span></label></li><li><label><input type="checkbox" data-t="12"><span>New flexible supply line, long enough to curve without a kink (the toilet end is typically 7/8 inch; check the valve end)</span></label></li><li><label><input type="checkbox" data-t="13"><span>Plastic toilet shims</span></label></li><li><label><input type="checkbox" data-t="14"><span>Toilet seat, if yours doesn’t include one</span></label></li><li><label><input type="checkbox" data-t="15"><span>Old rags, trash bags and cardboard or an old blanket</span></label></li><li><label><input type="checkbox" data-t="16"><span>Bathroom caulk</span></label></li></ul></div></div><h3>Check the parts before you start</h3><ul><li>Unpack the toilet and look over every surface for cracks and chips.</li><li>Match what’s in the box to the manual. The seal, floor bolts, supply line and seat are often not included.</li><li>Close the valve behind the toilet and flush. If the tank starts to refill, the valve isn’t holding.</li></ul><h2>6. Step-by-step instructions</h2><p>Doing a reset? Do cards A, B and C, then D for the water supply. If the tank and bowl can be lifted together safely by two people, you can leave the tank on.</p></div>
-  
-  <div class="tape"><div class="blade" aria-hidden="true"><i style="width:0%"></i></div><output>0 of 28 steps</output></div>
+  <div class="glay"><nav class="toc" aria-label="On this page"><b>On this page</b><a href="#sec-0" data-sec="0"><span></span>Before you start</a><a href="#sec-1" data-sec="1"><span></span>At a glance</a><a href="#sec-2" data-sec="2"><span>1</span>Safety check</a><a href="#sec-3" data-sec="3"><span>2</span>Requirements</a><a href="#sec-4" data-sec="4"><span>3</span>Options and selection</a><a href="#sec-5" data-sec="5"><span>4</span>Risks and prevention</a><a href="#sec-6" data-sec="6"><span>5</span>Preparation</a><a href="#sec-7" data-sec="7"><span>6</span>Step-by-step instructions</a><a href="#sec-8" data-sec="8"><span>7</span>Final check</a><a href="#sec-9" data-sec="9"><span>8</span>Completion and follow-up</a></nav><div><div class="gx"><section class="gs" id="sec-0"><h2>Before you start</h2><p>Once the old toilet is up, this bathroom is out of use until you finish. Go ahead only if the water valve behind the toilet shuts off fully, you have every part, you have a helper for the lifts, and there’s another toilet you can use.</p></section><section class="gs glance" id="sec-1"><h2>At a glance</h2><table class="gt gl"><tbody><tr><td><b>Risk</b></td><td>Low. Heavy lift, and leaks if the seal fails</td></tr><tr><td><b>Skill</b></td><td>Level 2 of 3, Intermediate. You’ve used a wrench and a level before. You need a helper for the lifts</td></tr><tr><td><b>Time</b></td><td>2 to 4 hours, plus a check days later</td></tr></tbody></table><p class="note"><b>Need help with your specific model or project?</b> Share your model number, manual, a photo or a short description with our helper, and get guidance matched to what you have.</p><figure class="gfig"><img src="/figures/toiletreset-parts.webp" alt="A two-piece toilet pulled apart: tank, tank gasket and bolts, bowl, seal, floor bolts and floor flange" width="1200" height="1382" loading="lazy"><figcaption>How the parts stack up. Orange marks what you replace. If the toilet can rock, the seal gets worked loose and it leaks.</figcaption></figure></section><section class="gs" id="sec-2"><h2>1. Safety check</h2><div class="stopbox"><h3>Stop and call a pro if</h3><ul><li>The floor around the toilet is soft or spongy, or the ceiling below is stained or sagging. Water has been getting out for a while and the floor needs to be opened up.</li><li>You can’t stop the water. The valve behind the toilet won’t close, and you can’t shut off the main either.</li><li>The floor flange is badly rusted, broken, or not fastened to the floor, or the pipe below it is cracked. A new seal can’t fix that.</li><li>Sewage is coming up in the tub, shower or another drain. That is a blocked line, not a toilet problem.</li></ul></div><h3>Leave these parts to a plumber</h3><p>Moving the drain, replacing a flange that is joined to the pipe, and any repair to the pipe under the floor.</p></section><section class="gs" id="sec-3"><h2>2. Requirements</h2><p>Measure before you shop. Write these down and take them to the store.</p><figure class="gfig"><img src="/figures/toiletreset-roughin.webp" alt="Side view of a toilet with the rough-in measured along the floor from the finished wall to the floor bolt" width="1200" height="1108" loading="lazy"><figcaption>The rough-in runs from the finished wall, not the baseboard, to the center of the floor bolts.</figcaption></figure><table class="gt"><thead><tr><th scope="col">Fill in</th><th scope="col">How to get it</th><th scope="col">What it decides</th></tr></thead><tbody><tr><td data-h="Fill in"><b>Rough-in:</b> ____ in.</td><td data-h="How to get it">Measure from the finished wall (not the baseboard) to the center of the floor bolts.</td><td data-h="What it decides">Most toilets need 12 inches. 10 and 14 inch models exist. A 12-inch toilet won’t fit a 10-inch drain.</td></tr><tr><td data-h="Fill in"><b>Flange height:</b> above, level or below the floor</td><td data-h="How to get it">You will see this once the old toilet is up. Buy for all three, or be ready for a store run.</td><td data-h="What it decides">Which seal you use (section 3).</td></tr></tbody></table><p>Buying a longer bowl? Check that the door still clears it.</p><h3>Find your model number</h3><p>Look inside the tank with a flashlight: above and below the water line, behind the fill valve, and on the underside of the lid. Wipe the china first, since the stamp can be faint. The name on the bowl or the seat is only the brand.</p><h3>What a finished job looks like</h3><ul><li>The toilet sits level and doesn’t move when you shift your weight on it.</li><li>The floor, the tank bolts and the water supply stay dry, on day one and several days later.</li><li>One flush clears the bowl, paper included.</li><li>No sewer smell, and no water sneaking from the tank into the bowl.</li></ul></section><section class="gs" id="sec-4"><h2>3. Options and selection</h2><h3>Reset, replace or hire it out</h3><table class="gt"><thead><tr><th scope="col">Choice</th><th scope="col">Pick it when</th><th scope="col">Main risk</th></tr></thead><tbody><tr><td data-h="Choice"><b>Reset the toilet you have</b></td><td data-h="Pick it when">It rocks or leaks at the base, but the china is sound and it flushes well.</td><td data-h="Main risk">You find a bad flange once it’s up.</td></tr><tr><td data-h="Choice"><b>Put in a new one</b></td><td data-h="Pick it when">There’s a crack in the bowl or tank, it clogs often, or it uses far more than 1.6 gallons a flush.</td><td data-h="Main risk">Buying one that doesn’t fit the rough-in.</td></tr><tr><td data-h="Choice"><b>Hire it out</b></td><td data-h="Pick it when">The floor or flange is damaged, you can’t lift it with a helper, or it’s your only toilet and you can’t risk a day without it.</td><td data-h="Main risk">Price. Ask if hauling away the old one and flange repair are included.</td></tr></tbody></table><h3>Must-haves for a new toilet</h3><ul><li>Its rough-in matches your measurement.</li><li>The door still clears the bowl.</li></ul><p><b>Consider this upgrade:</b> A toilet with the EPA’s WaterSense label uses 1.28 gallons a flush or less. The label also means an outside lab checked how well it flushes.</p><h3>Compare the toilet types</h3><p>Any type works if it meets the must-haves above. They differ in how they install and clean:</p><ul><li><b>Two-piece:</b> The tank and bowl go in separately, so each lift is lighter. The floor bolts are in plain sight.</li><li><b>One-piece:</b> There are fewer seams to clean and no tank joint that could leak. It’s one heavy lift, so have a helper.</li><li><b>Skirted (smooth sides):</b> The smooth base is easier to wipe down. It hides its bolts and mounts with its own brackets or adapter, so read its manual before you buy. Some skirted models also need holes drilled in the floor, with a masonry bit if the floor is tile.</li></ul><h3>Choose the seal</h3><p>The ideal flange has the underside of its top ring sitting level with the finished floor.</p><figure class="gfig"><img src="/figures/toiletreset-flange.webp" alt="Three floor flange heights and the parts each one needs" width="1200" height="489" loading="lazy"><figcaption>Match yours to one of these once the old toilet is up.</figcaption></figure><table class="gt"><thead><tr><th scope="col">Your flange</th><th scope="col">What to use with a wax ring</th></tr></thead><tbody><tr><td data-h="Your flange">Sits on top of the floor</td><td data-h="What to use with a wax ring">One new ring</td></tr><tr><td data-h="Your flange">Level with the floor, or up to 1/4 inch below</td><td data-h="What to use with a wax ring">A spacer kit to raise the flange, then one new ring. An extra-thick ring also works if its package covers your gap</td></tr><tr><td data-h="Your flange">More than 1/4 inch below</td><td data-h="What to use with a wax ring">Enough spacers or an extender to bring the flange up to the floor, then one new ring</td></tr></tbody></table><p><b>Wax or wax-free?</b> A wax-free seal lets you lift and reposition the toilet, which helps if you’re working alone. Its package shows which parts fit your flange height. Wax gives you one try: if the toilet moves after it touches down, you need a new ring. If your toilet’s manual names a seal, use that one.</p></section><section class="gs" id="sec-5"><h2>4. Risks and prevention</h2><table class="gt"><thead><tr><th scope="col">Risk, worst first</th><th scope="col">How to avoid it</th><th scope="col">If it happens</th></tr></thead><tbody><tr><td data-h="Risk, worst first"><b>A slow leak rots the floor</b></td><td data-h="How to avoid it">Lower the toilet straight down once. Don’t rock or twist it.</td><td data-h="If it happens">Lift it and start again with a new seal.</td></tr><tr><td data-h="Risk, worst first"><b>The china cracks</b></td><td data-h="How to avoid it">Tighten both sides in turns, a little at a time. Stop when snug.</td><td data-h="If it happens">Replace the cracked bowl or tank. It can’t be repaired.</td></tr><tr><td data-h="Risk, worst first"><b>The valve breaks or won’t close</b></td><td data-h="How to avoid it">Test it the day before. Find the main shutoff and make sure it turns.</td><td data-h="If it happens">Shut the main. Have the valve replaced before you go on.</td></tr><tr><td data-h="Risk, worst first"><b>The new toilet doesn’t fit</b></td><td data-h="How to avoid it">Measure the rough-in before you buy.</td><td data-h="If it happens">Return it unused. Reset the old toilet with a new seal.</td></tr></tbody></table></section><section class="gs" id="sec-6"><h2>5. Preparation</h2><div class="panel two"><div><h3>Tools</h3><ul class="tools"><li><label><input type="checkbox" data-t="0"><span>Adjustable wrench</span></label></li><li><label><input type="checkbox" data-t="1"><span>Screwdrivers</span></label></li><li><label><input type="checkbox" data-t="2"><span>Pliers</span></label></li><li><label><input type="checkbox" data-t="3"><span>Level</span></label></li><li><label><input type="checkbox" data-t="4"><span>Tape measure</span></label></li><li><label><input type="checkbox" data-t="5"><span>Putty knife you can throw away</span></label></li><li><label><input type="checkbox" data-t="6"><span>Hacksaw (floor bolts are often too long)</span></label></li><li><label><input type="checkbox" data-t="7"><span>Bucket and big sponge</span></label></li><li><label><input type="checkbox" data-t="8"><span>Rubber gloves</span></label></li><li><label><input type="checkbox" data-t="9"><span>Drill and bits, only if your new toilet’s manual calls for them</span></label></li></ul></div><div><h3>Materials</h3><ul class="tools"><li><label><input type="checkbox" data-t="10"><span>Seal that suits your flange (section 3), plus a spare</span></label></li><li><label><input type="checkbox" data-t="11"><span>New floor bolts with nuts and washers</span></label></li><li><label><input type="checkbox" data-t="12"><span>New flexible supply line, long enough to curve without a kink (the toilet end is typically 7/8 inch; check the valve end)</span></label></li><li><label><input type="checkbox" data-t="13"><span>Plastic toilet shims</span></label></li><li><label><input type="checkbox" data-t="14"><span>Toilet seat, if yours doesn’t include one</span></label></li><li><label><input type="checkbox" data-t="15"><span>Old rags, trash bags and cardboard or an old blanket</span></label></li><li><label><input type="checkbox" data-t="16"><span>Bathroom caulk</span></label></li></ul></div></div><h3>Check the parts before you start</h3><ul><li>Unpack the toilet and look over every surface for cracks and chips.</li><li>Match what’s in the box to the manual. The seal, floor bolts, supply line and seat are often not included.</li><li>Close the valve behind the toilet and flush. If the tank starts to refill, the valve isn’t holding.</li></ul></section><section class="gs" id="sec-7"><h2>6. Step-by-step instructions</h2><p>Doing a reset? Do cards A, B and C, then D for the water supply. If the tank and bowl can be lifted together safely by two people, you can leave the tank on.</p><div class="tape"><div class="blade" aria-hidden="true"><i style="width:0%"></i></div><output>0 of 28 steps</output></div>
   <ol class="steps"><li class="cardh"><h3>A. Take up the old toilet</h3><p>Intermediate · About 45 minutes · Two people for the lift</p></li><li class="step now"><button data-i="0" aria-pressed="false" aria-label="Mark step A1 done">A1</button><div><h4>Empty the toilet</h4><p>Close the valve, flush, and hold the handle down. Sponge out the tank and bowl until both are empty.</p></div></li><li class="step"><button data-i="1" aria-pressed="false" aria-label="Mark step A2 done">A2</button><div><h4>Disconnect the water</h4><p>Unplug any heated or bidet seat, then unscrew the supply line from the tank.</p><p class="sx"><b>Looks right when:</b> nothing drips from the valve.</p></div></li><li class="step"><button data-i="2" aria-pressed="false" aria-label="Mark step A3 done">A3</button><div><h4>Take off the tank</h4><p>On a two-piece toilet, remove the bolts that hold the tank to the bowl. Lift the tank off and set it on cardboard.</p></div></li><li class="step"><button data-i="3" aria-pressed="false" aria-label="Mark step A4 done">A4</button><div><h4>Undo the floor bolts</h4><p>Pry off the bolt caps and remove the floor nuts. If a nut spins or is rusted solid, cut the bolt with the hacksaw.</p></div></li><li class="step"><button data-i="4" aria-pressed="false" aria-label="Mark step A5 done">A5</button><div><h4>Break the seal</h4><p>Put on gloves and lay rags around the base, because the bowl still holds some water. Rock the bowl gently to break the seal.</p></div></li><li class="step"><button data-i="5" aria-pressed="false" aria-label="Mark step A6 done">A6</button><div><h4>Lift the bowl</h4><p>With your helper, keep your backs straight and lift the bowl straight up. Set it upside down on the blanket.</p></div></li><li class="step"><button data-i="6" aria-pressed="false" aria-label="Mark step A7 done">A7</button><div><h4>Plug the drain</h4><p>Plug the drain with a rag bigger than the hole.</p><p class="sx"><b>Why:</b> it keeps sewer gas out of the room and tools out of the pipe.</p></div></li><li class="cardc"><b>Check before you go on:</b> press the floor around the hole with your foot. It should be dry and hard. If it gives, stop and call a pro.</li><li class="cardh"><h3>B. Clean and check the flange</h3><p>Intermediate · About 30 minutes</p></li><li class="step"><button data-i="7" aria-pressed="false" aria-label="Mark step B1 done">B1</button><div><h4>Scrape off the old wax</h4><p>Scrape all the old wax off the flange, and off the toilet if you’re reusing it. Wipe both clean.</p></div></li><li class="step"><button data-i="8" aria-pressed="false" aria-label="Mark step B2 done">B2</button><div><h4>Check the flange</h4><p>Check the flange all the way around. If it fails this check, stop and call a plumber.</p><p class="sx"><b>Looks right when:</b> both bolt slots are whole, there are no cracks or deep rust, and it doesn’t move when you pull on it.</p></div></li><li class="step"><button data-i="9" aria-pressed="false" aria-label="Mark step B3 done">B3</button><div><h4>Measure the flange height</h4><p>Lay a straight edge on the floor and measure how far the flange sits above or below it. Choose the seal from the table in section 3.</p></div></li><li class="step"><button data-i="10" aria-pressed="false" aria-label="Mark step B4 done">B4</button><div><h4>Raise a low flange</h4><p>If the flange is low, add the spacer kit. Put 100% silicone under the first ring and follow the kit’s screw instructions.</p></div></li><li class="step"><button data-i="11" aria-pressed="false" aria-label="Mark step B5 done">B5</button><div><h4>Set the new floor bolts</h4><p>Slide the new bolts into the slots, threads up, straight across from each other and the same distance from the wall.</p></div></li><li class="step"><button data-i="12" aria-pressed="false" aria-label="Mark step B6 done">B6</button><div><h4>Try the bowl with no seal</h4><p>Set the bowl over the bolts with no seal, as a trial.</p><p class="sx"><b>Looks right when:</b> it covers the flange, clears the wall and sits flat.</p></div></li><li class="step"><button data-i="13" aria-pressed="false" aria-label="Mark step B7 done">B7</button><div><h4>Shim out any rocking</h4><p>If the bowl rocks, slide in shims until it doesn’t. Mark where they go, then lift the bowl off.</p></div></li><li class="cardc"><b>Check before you go on:</b> the trial fit was steady, and your seal matches the flange height.</li><li class="cardh"><h3>C. Set the bowl</h3><p>Intermediate · About 30 minutes · Two people</p><p><b>Skirted toilet?</b> The order is different. On some models, the wax ring goes in the recess of a plastic adapter, the adapter bolts to the flange and screws to the floor, and the toilet slides over it and fastens from the sides. Follow your manual for this card.</p></li><li class="step"><button data-i="14" aria-pressed="false" aria-label="Mark step C1 done">C1</button><div><h4>Fit the seal</h4><p>Turn the bowl over on the blanket and press the new wax ring around the outlet. If the ring has a plastic cone, point the cone away from the bowl. A wax-free seal usually goes on the flange instead, so follow its instructions.</p></div></li><li class="step"><button data-i="15" aria-pressed="false" aria-label="Mark step C2 done">C2</button><div><h4>Mark the landing spot</h4><p>Put strips of masking tape on the floor to mark where the sides of the base should land. Put the shims in place.</p></div></li><li class="step"><button data-i="16" aria-pressed="false" aria-label="Mark step C3 done">C3</button><div><h4>Pull the rag out</h4><p>Pull the rag out of the drain.</p></div></li><li class="step"><button data-i="17" aria-pressed="false" aria-label="Mark step C4 done">C4</button><div><h4>Lower the bowl</h4><p>Lower the bowl straight down over both bolts, with one person guiding and one watching the bolts.</p><p class="sx"><b>Looks right when:</b> both bolts come up through the holes on the first try.</p></div></li><li class="step"><button data-i="18" aria-pressed="false" aria-label="Mark step C5 done">C5</button><div><h4>Press it down</h4><p>Press down evenly on both sides of the rim until the base meets the floor or the shims. From here on, don’t lift, slide or rock it. If a bowl on a wax ring moves, lift it off and use a new ring.</p></div></li><li class="step"><button data-i="19" aria-pressed="false" aria-label="Mark step C6 done">C6</button><div><h4>Tighten the nuts in turns</h4><p>Add washers and nuts. Tighten one side a little, then the other, and stop when they’re snug. More force can crack the china.</p><p class="sx"><b>Looks right when:</b> the bowl is level and doesn’t move.</p></div></li><li class="step"><button data-i="20" aria-pressed="false" aria-label="Mark step C7 done">C7</button><div><h4>Trim the bolts</h4><p>If the bolts are too tall for their caps, cut them with the hacksaw. Snap the caps on.</p></div></li><li class="cardc"><b>Check before you go on:</b> push on the rim from each side. Nothing should move.</li><li class="cardh"><h3>D. Fit the tank and connect the water</h3><p>Intermediate · About 30 minutes</p><p>For a one-piece toilet, or if you left the tank on, start at D4.</p></li><li class="step"><button data-i="21" aria-pressed="false" aria-label="Mark step D1 done">D1</button><div><h4>Fit the tank gasket</h4><p>Fit the large rubber gasket over the tank’s outlet. Put a rubber washer under the head of each tank bolt, inside the tank.</p></div></li><li class="step"><button data-i="22" aria-pressed="false" aria-label="Mark step D2 done">D2</button><div><h4>Set the tank on the bowl</h4><p>Lower the tank onto the bowl and start the nuts by hand.</p></div></li><li class="step"><button data-i="23" aria-pressed="false" aria-label="Mark step D3 done">D3</button><div><h4>Tighten the tank bolts</h4><p>Tighten the nuts in turns, keeping the tank level. Stop when the tank touches the bowl and feels snug. Some Kohler toilets are different: stop when the tank is snug and level, and leave the gap between tank and bowl.</p></div></li><li class="step"><button data-i="24" aria-pressed="false" aria-label="Mark step D4 done">D4</button><div><h4>Rinse the new supply line</h4><p>Run a cupful of water through the new supply line into a bucket to clear out grit.</p></div></li><li class="step"><button data-i="25" aria-pressed="false" aria-label="Mark step D5 done">D5</button><div><h4>Connect the supply line</h4><p>Connect the supply line to the tank by hand, then to the valve. Don’t use pipe dope or plumber’s putty here.</p><p class="sx"><b>Looks right when:</b> the line curves gently with no kink.</p></div></li><li class="step"><button data-i="26" aria-pressed="false" aria-label="Mark step D6 done">D6</button><div><h4>Turn on the water</h4><p>Open the valve slowly and let the tank fill.</p><p class="sx"><b>Looks right when:</b> the water stops at the mark inside the tank. With no mark, aim for about 1 inch below the top of the overflow tube.</p></div></li><li class="step"><button data-i="27" aria-pressed="false" aria-label="Mark step D7 done">D7</button><div><h4>Fit the seat</h4><p>Fit the seat.</p></div></li><li class="cardc"><b>Check before you go on:</b> the water has stopped, and every joint is dry when you touch it with a tissue.</li></ol>
-  
-  <div class="gx"><h2>7. Final check</h2><p>Each test matches a line under “What a finished job looks like” in section 2.</p><table class="gt"><thead><tr><th scope="col">Test</th><th scope="col">Pass</th><th scope="col">If it fails</th></tr></thead><tbody><tr><td data-h="Test"><b>Sit and shift your weight</b> from side to side.</td><td data-h="Pass">The toilet is level and doesn’t move.</td><td data-h="If it fails">Go back to the shims in card B. If the bowl moved on a wax ring, use a new ring.</td></tr><tr><td data-h="Test"><b>Wrap dry tissue</b> around the base, tank bolts and supply line. Flush five times.</td><td data-h="Pass">Every tissue stays dry.</td><td data-h="If it fails">Base: fit a new seal. Tank bolts: tighten a little, in turns. Supply line: tighten a little by hand. A cold tank can also sweat, so dry it and check again.</td></tr><tr><td data-h="Test"><b>Flush a normal handful of paper.</b></td><td data-h="Pass">It clears in one flush.</td><td data-h="If it fails">Check that the valve is fully open and the tank fills to its mark. Still weak? See <a href="/guides/toiletclog/" data-go="toiletclog">Unclog a toilet</a>.</td></tr><tr><td data-h="Test"><b>Put food coloring in the tank</b> and wait 10 minutes.</td><td data-h="Pass">No color in the bowl. Flush so it doesn’t stain.</td><td data-h="If it fails">The flapper or flush valve isn’t sealing. See <a href="/guides/toilet/" data-go="toilet">Stop a running toilet</a>.</td></tr><tr><td data-h="Test"><b>Check again several days later.</b> Use tissue around the base, look at the ceiling below, and smell.</td><td data-h="Pass">Dry, no stain, no sewer smell.</td><td data-h="If it fails">Stop using it. Lift it and fit a new seal.</td></tr></tbody></table><h3>Then caulk</h3><p>When the several-day check passes, run a bead of caulk where the base meets the floor. If your manual and local code allow it, leave a short gap at the back so a future leak can show itself.</p><h2>8. Completion and follow-up</h2><ul><li><b>Keep</b> the manual, the receipt and a photo of the model number.</li><li><b>Write down</b> the rough-in, the flange height and the seal you used.</li><li><b>Once a year,</b> repeat the food coloring test and feel for any rocking.</li><li><b>Don’t use drop-in chlorine tablets in the tank.</b> They damage the rubber and plastic parts.</li></ul></div>
+  </section></div>
+  <div class="gx"><section class="gs" id="sec-8"><h2>7. Final check</h2><p>Each test matches a line under “What a finished job looks like” in section 2.</p><table class="gt"><thead><tr><th scope="col">Test</th><th scope="col">Pass</th><th scope="col">If it fails</th></tr></thead><tbody><tr><td data-h="Test"><b>Sit and shift your weight</b> from side to side.</td><td data-h="Pass">The toilet is level and doesn’t move.</td><td data-h="If it fails">Go back to the shims in card B. If the bowl moved on a wax ring, use a new ring.</td></tr><tr><td data-h="Test"><b>Wrap dry tissue</b> around the base, tank bolts and supply line. Flush five times.</td><td data-h="Pass">Every tissue stays dry.</td><td data-h="If it fails">Base: fit a new seal. Tank bolts: tighten a little, in turns. Supply line: tighten a little by hand. A cold tank can also sweat, so dry it and check again.</td></tr><tr><td data-h="Test"><b>Flush a normal handful of paper.</b></td><td data-h="Pass">It clears in one flush.</td><td data-h="If it fails">Check that the valve is fully open and the tank fills to its mark. Still weak? See <a href="/guides/toiletclog/" data-go="toiletclog">Unclog a toilet</a>.</td></tr><tr><td data-h="Test"><b>Put food coloring in the tank</b> and wait 10 minutes.</td><td data-h="Pass">No color in the bowl. Flush so it doesn’t stain.</td><td data-h="If it fails">The flapper or flush valve isn’t sealing. See <a href="/guides/toilet/" data-go="toilet">Stop a running toilet</a>.</td></tr><tr><td data-h="Test"><b>Check again several days later.</b> Use tissue around the base, look at the ceiling below, and smell.</td><td data-h="Pass">Dry, no stain, no sewer smell.</td><td data-h="If it fails">Stop using it. Lift it and fit a new seal.</td></tr></tbody></table><h3>Then caulk</h3><p>When the several-day check passes, run a bead of caulk where the base meets the floor. If your manual and local code allow it, leave a short gap at the back so a future leak can show itself.</p></section><section class="gs" id="sec-9"><h2>8. Completion and follow-up</h2><ul><li><b>Keep</b> the manual, the receipt and a photo of the model number.</li><li><b>Write down</b> the rough-in, the flange height and the seal you used.</li><li><b>Once a year,</b> repeat the food coloring test and feel for any rocking.</li><li><b>Don’t use drop-in chlorine tablets in the tank.</b> They damage the rubber and plastic parts.</li></ul></section></div>
   <section class="quote" id="quote" aria-labelledby="qh"><h3 id="qh">Do you need a quote from a pro?</h3><p>We’re currently building our network of trusted local pros and will keep you updated here on Fix-It Bench.</p><div class="qyn"><button type="button" class="findpro" data-qa="yes">Yes</button><button type="button" class="becomepro" data-qa="no">No</button></div></section>
   <div class="pro"><h3>Call a pro if</h3><ul><li>Anything on the stop list in section 1 applies.</li><li>The flange needs replacing, or the drain needs to move.</li><li>You’ve reset the toilet with a new seal and it still leaks or rocks.</li><li>You have a wall-hung or rear-outlet toilet. This guide covers toilets that sit on a floor drain.</li></ul><div class="probtns"><a class="findpro" href="/find-a-pro/?job=toiletreset">Find a pro near you ›</a><a class="becomepro" href="/become-a-pro/">Become a pro with us</a></div></div>
   <section class="faq" aria-label="Common questions"><h3>Common questions</h3><details class="qa"><summary><h4>Can I just tighten the bolts on a toilet that rocks?</h4><span class="arr" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span></summary><p>Try it once, gently. If it’s still loose when snug, the cause is an uneven floor or a bad flange, and more force will crack the china. If it has been rocking for a while, assume the seal is damaged and reset it.</p></details><details class="qa"><summary><h4>Can I reuse the wax ring?</h4><span class="arr" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span></summary><p>No. Once the wax has been squeezed it won’t seal again.</p></details></section>
   <div class="gx"><h2>Sources</h2><ol><li>U.S. Department of Agriculture, Farmers’ Bulletin 2202, <i>Simple Plumbing Repairs for the Home and Farmstead</i>, PDF pages 16 to 18: removing and resetting a bowl, seal, shims, sweating tank.</li><li>U.S. Army, <i>FM 3-34.471, Plumbing, Pipe Fitting, and Sewerage</i>, PDF pages 90 to 95: bowl and tank assembly, tightening in turns, water level.</li><li>Clifford Rutherford, <i>Building Maintenance and Construction</i>, University of Hawaiʻi, CC BY 4.0, PDF pages 277 to 278: rough-in sizes, bowl shape. Facts restated in our words.</li><li><a href="https://www.plumbingsupply.com/toilet-identification-cross-reference.html" target="_blank" rel="noopener">PlumbingSupply.com, toilet identification</a>: where model numbers are stamped.</li></ol></div>
   <p class="disc">This guide is general information, not professional advice. You’re responsible for working safely and following local codes and permit rules. <a href="/disclaimer/">Read the safety and liability disclaimer</a>.</p>
-  <nav class="related" aria-label="Related guides"><h3>More plumbing jobs</h3><ul><li><a href="/guides/faucet/" data-go="faucet">How to fix a leaky faucet</a></li><li><a href="/guides/aerator/" data-go="aerator">How to fix low water pressure at a faucet</a></li><li><a href="/guides/loosefaucet/" data-go="loosefaucet">How to tighten a loose kitchen faucet</a></li><li><a href="/guides/sinkfaucet/" data-go="sinkfaucet">How to replace a kitchen or bathroom faucet</a></li><li><a href="/guides/shower/" data-go="shower">How to replace a showerhead</a></li><li><a href="/guides/showerclean/" data-go="showerclean">How to fix a weak, clogged showerhead</a></li><li><a href="/guides/tubspout/" data-go="tubspout">How to replace a bathtub spout</a></li><li><a href="/guides/showerdoor/" data-go="showerdoor">How to replace a shower door or enclosure</a></li><li><a href="/guides/vanity/" data-go="vanity">How to replace a bathroom vanity</a></li><li><a href="/guides/drain/" data-go="drain">How to unclog a bathroom sink</a></li><li><a href="/guides/popup/" data-go="popup">How to fix a bathroom sink stopper</a></li><li><a href="/guides/kitchendrain/" data-go="kitchendrain">How to unclog a kitchen sink</a></li><li><a href="/guides/ptrap/" data-go="ptrap">How to replace a sink P-trap</a></li><li><a href="/guides/tubdrain/" data-go="tubdrain">How to unclog a bathtub or shower drain</a></li><li><a href="/guides/toilet/" data-go="toilet">How to stop a running toilet</a></li><li><a href="/guides/fillvalve/" data-go="fillvalve">How to replace a toilet fill valve</a></li><li><a href="/guides/toilethandle/" data-go="toilethandle">How to fix a loose or broken toilet handle</a></li><li><a href="/guides/toiletclog/" data-go="toiletclog">How to unclog a toilet</a></li><li><a href="/guides/weakflush/" data-go="weakflush">How to fix a weak toilet flush</a></li><li><a href="/guides/waxring/" data-go="waxring">How to fix a toilet leaking at the base</a></li><li><a href="/guides/loosetoilet/" data-go="loosetoilet">How to fix a wobbly or rocking toilet</a></li><li><a href="/guides/roughin/" data-go="roughin">How to measure a toilet’s rough-in before buying one</a></li><li><a href="/guides/toiletseat/" data-go="toiletseat">How to replace a toilet seat</a></li><li><a href="/guides/supplyline/" data-go="supplyline">How to replace a leaking supply hose</a></li><li><a href="/guides/disposal/" data-go="disposal">How to unjam a garbage disposal</a></li><li><a href="/guides/dishwasher/" data-go="dishwasher">How to fix a dishwasher that won’t drain</a></li><li><a href="/guides/waterheater/" data-go="waterheater">How to flush a water heater</a></li><li><a href="/guides/spigot/" data-go="spigot">How to fix a leaky outdoor faucet</a></li><li><a href="/guides/frozenpipe/" data-go="frozenpipe">How to thaw a frozen pipe</a></li><li><a href="/guides/sumppump/" data-go="sumppump">How to test a sump pump</a></li><li><a href="/guides/shutoffmap/" data-go="shutoffmap">How to find and label your home’s shutoffs</a></li><li><a href="/guides/caulk/" data-go="caulk">How to re-caulk a bathtub</a></li></ul></nav></main>
+  </div></div>
+  <nav class="related" aria-label="Related guides"><h3>More plumbing jobs</h3><ul><li><a href="/guides/faucet/" data-go="faucet">How to fix a leaky faucet</a></li><li><a href="/guides/aerator/" data-go="aerator">How to fix low water pressure at a faucet</a></li><li><a href="/guides/loosefaucet/" data-go="loosefaucet">How to tighten a loose kitchen faucet</a></li><li><a href="/guides/sinkfaucet/" data-go="sinkfaucet">How to replace a kitchen or bathroom faucet</a></li><li><a href="/guides/shower/" data-go="shower">How to replace a showerhead</a></li><li><a href="/guides/showerclean/" data-go="showerclean">How to fix a weak, clogged showerhead</a></li><li><a href="/guides/tubspout/" data-go="tubspout">How to replace a bathtub spout</a></li><li><a href="/guides/showerdoor/" data-go="showerdoor">How to replace a shower door or enclosure</a></li><li><a href="/guides/vanity/" data-go="vanity">How to replace a bathroom vanity</a></li><li><a href="/guides/drain/" data-go="drain">How to unclog a bathroom sink</a></li><li><a href="/guides/popup/" data-go="popup">How to fix a bathroom sink stopper</a></li><li><a href="/guides/kitchendrain/" data-go="kitchendrain">How to unclog a kitchen sink</a></li><li><a href="/guides/ptrap/" data-go="ptrap">How to replace a sink P-trap</a></li><li><a href="/guides/tubdrain/" data-go="tubdrain">How to unclog a bathtub or shower drain</a></li><li><a href="/guides/toilet/" data-go="toilet">How to stop a running toilet</a></li><li><a href="/guides/fillvalve/" data-go="fillvalve">How to replace a toilet fill valve</a></li><li><a href="/guides/toilethandle/" data-go="toilethandle">How to fix a loose or broken toilet handle</a></li><li><a href="/guides/toiletclog/" data-go="toiletclog">How to unclog a toilet</a></li><li><a href="/guides/weakflush/" data-go="weakflush">How to fix a weak toilet flush</a></li><li><a href="/guides/waxring/" data-go="waxring">How to fix a toilet leaking at the base</a></li><li><a href="/guides/loosetoilet/" data-go="loosetoilet">How to fix a wobbly or rocking toilet</a></li><li><a href="/guides/roughin/" data-go="roughin">How to measure a toilet’s rough-in before buying one</a></li><li><a href="/guides/toiletseat/" data-go="toiletseat">How to replace a toilet seat</a></li><li><a href="/guides/supplyline/" data-go="supplyline">How to replace a leaking supply hose</a></li><li><a href="/guides/disposal/" data-go="disposal">How to unjam a garbage disposal</a></li><li><a href="/guides/dishwasher/" data-go="dishwasher">How to fix a dishwasher that won’t drain</a></li><li><a href="/guides/waterheater/" data-go="waterheater">How to flush a water heater</a></li><li><a href="/guides/spigot/" data-go="spigot">How to fix a leaky outdoor faucet</a></li><li><a href="/guides/frozenpipe/" data-go="frozenpipe">How to thaw a frozen pipe</a></li><li><a href="/guides/sumppump/" data-go="sumppump">How to test a sump pump</a></li><li><a href="/guides/shutoffmap/" data-go="shutoffmap">How to find and label your home’s shutoffs</a></li><li><a href="/guides/caulk/" data-go="caulk">How to re-caulk a bathtub</a></li></ul></nav></div></main>
 </div>
 <button class="chatfab" id="chatfab" type="button" aria-controls="chat" aria-expanded="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-5 4v-4H4z"/><path d="M8 9.5h8M8 12.5h5"/></svg><span>Ask Fix-it Faisal</span></button>
 <section class="chat" id="chat" role="dialog" aria-labelledby="chath" hidden>
@@ -2673,7 +2708,7 @@ function catsHTML(act){return [ALL,...CATS].map(c=>`<button class="cat" data-c="
 
 function renderGuide(){
   const g=cur,s=st(g.id);
-  $('#main').innerHTML=guideHTML(g,s);chatSync();
+  $('#main').innerHTML=guideHTML(g,s);chatSync();tocMark();
   if(g.id==='measure'){calc();planObs.disconnect();planObs.observe($('#plan'));requestAnimationFrame(drawPlan)}
 }
 let qdraft={},qsent={},qans={}; // qans: Yes/No answers for this page view only, so the question is asked fresh on every visit
@@ -2714,6 +2749,19 @@ function blockHTML(b,g,s){
   return '';
 }
 const blocks=(a,g,s)=>a?`<div class="gx">${a.map(b=>blockHTML(b,g,s)).join('')}</div>`:'';
+// Each heading in g.pre and g.post starts a section. The steps go at the end of the last g.pre section.
+const secHeads=g=>[...g.pre,...(g.post||[])].filter(b=>b.h).map(b=>b.h);
+function sections(a,g,s,n,tail=''){
+  const out=[];
+  for(const b of a||[]){if(b.h||!out.length)out.push([]);out[out.length-1].push(b)}
+  return out.length?`<div class="gx">${out.map((x,i)=>`<section class="gs${x[0].h==='At a glance'?' glance':''}" id="sec-${n+i}">${x.map(b=>blockHTML(b,g,s)).join('')}${i===out.length-1?tail:''}</section>`).join('')}</div>`:tail;
+}
+const tocHTML=g=>`<nav class="toc" aria-label="On this page"><b>On this page</b>${secHeads(g).map((h,i)=>{const m=h.match(/^(?:(\d+)\. )?(.*)$/);return `<a href="#sec-${i}" data-sec="${i}"><span>${m[1]||''}</span>${esc(m[2])}</a>`}).join('')}</nav>`;
+function tocMark(){
+  const a=document.querySelectorAll('.toc a');if(!a.length)return;
+  let c=0;a.forEach((_,i)=>{const x=$('#sec-'+i);if(x&&x.getBoundingClientRect().top<160)c=i});
+  a.forEach((x,i)=>i===c?x.setAttribute('aria-current','true'):x.removeAttribute('aria-current'));
+}
 // Steps can be grouped into cards. Inside cards they are numbered A1, A2, B1...
 function stepNos(g){let c='',n=0;return g.steps.map(x=>{if(x.card){c=x.card.h[0];n=0}return c+(++n)})}
 function guideHTML(g,s){
@@ -2722,25 +2770,27 @@ function guideHTML(g,s){
   const pic=g.id==='measure'?`<div class="fig" id="plan"><svg aria-label="Floor plan of your room"></svg></div>`:`<div class="fig"><svg viewBox="0 0 320 228" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Drawing: ${esc(howTo(g.name))}">${ART[g.id]}</svg></div>`;
   const side=g.id==='measure'?calcHTML():toolsHTML(g,s);
   const cats=CATS.filter(c=>c.ids.includes(g.id)),cat=cats.find(c=>c.id===HOME_CAT[g.id])||cats[0],rel=cat?cat.ids.filter(i=>i!==g.id):[],also=cats.filter(c=>c!==cat);
-  return `
+  const long=!!g.pre,steps=`<div class="tape"><div class="blade" aria-hidden="true"><i style="width:${pct}%"></i></div><output>${done.size} of ${g.steps.length} steps</output>${done.size?'<button class="reset" id="rs">Start over</button>':''}</div>
+  <ol class="steps">${g.steps.map((x,i)=>`${x.card?`<li class="cardh"><h3>${esc(x.card.h)}</h3><p>${esc(x.card.m)}</p>${x.card.p?`<p>${rich(x.card.p)}</p>`:''}</li>`:''}<li class="step${done.has(i)?' done':''}${i===next?' now':''}"><button data-i="${i}" aria-pressed="${done.has(i)}" aria-label="Mark step ${nos[i]} ${done.has(i)?'not done':'done'}">${done.has(i)?'✓':nos[i]}</button><div><h4>${esc(x.t)}</h4><p>${esc(x.d)}</p>${x.tip?`<div class="note"><b>Tip:</b> ${esc(x.tip)}</div>`:''}${x.w?`<div class="note w"><b>Safety:</b> ${esc(x.w)}</div>`:''}${x.why?`<p class="sx"><b>Why:</b> ${esc(x.why)}</p>`:''}${x.ok?`<p class="sx"><b>Looks right when:</b> ${esc(x.ok)}</p>`:''}${stepPic(g,i)}</div></li>${x.check?`<li class="cardc"><b>Check before you go on:</b> ${esc(x.check)}</li>`:''}`).join('')}</ol>
+  ${next===-1?'<p class="note"><b>All done.</b> Clean up, put the tools away, and enjoy the fix.</p>':''}`;
+  return `${long?'<div class="long">':''}
   <button class="back" data-back>‹ Back to search</button>
   <div class="top"><div><h1>${esc(howTo(g.name))}</h1><p>${esc(g.sum)}</p></div>
   ${g.pre?'':`<div class="facts"><div class="fact"><small>Time</small><b>${esc(g.time)}</b></div><div class="fact"><small>Skill</small><b>${esc(g.lvl)}</b></div><div class="fact"><small>Cost</small><b>${esc(g.cost)}</b></div></div>`}</div>
   <div class="sharerow"><button type="button" class="share" data-share><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7.5 7.5L12 3l4.5 4.5M5 12v8h14v-8"/></svg><span>Share this guide</span></button></div>
   <p class="aff">We may earn a commission from links on this page.</p>
   ${BUY[g.id]?buyHTML(BUY[g.id]):''}
-  ${g.pre?blocks(g.pre,g,s):`<div class="hero">${pic}${side}</div>`}
+  ${long?`<div class="glay">${tocHTML(g)}<div>${sections(g.pre,g,s,0,steps)}`:`<div class="hero">${pic}${side}</div>
   ${g.id==='measure'?toolsHTML(g,s):''}
-  <div class="tape"><div class="blade" aria-hidden="true"><i style="width:${pct}%"></i></div><output>${done.size} of ${g.steps.length} steps</output>${done.size?'<button class="reset" id="rs">Start over</button>':''}</div>
-  <ol class="steps">${g.steps.map((x,i)=>`${x.card?`<li class="cardh"><h3>${esc(x.card.h)}</h3><p>${esc(x.card.m)}</p>${x.card.p?`<p>${rich(x.card.p)}</p>`:''}</li>`:''}<li class="step${done.has(i)?' done':''}${i===next?' now':''}"><button data-i="${i}" aria-pressed="${done.has(i)}" aria-label="Mark step ${nos[i]} ${done.has(i)?'not done':'done'}">${done.has(i)?'✓':nos[i]}</button><div><h4>${esc(x.t)}</h4><p>${esc(x.d)}</p>${x.tip?`<div class="note"><b>Tip:</b> ${esc(x.tip)}</div>`:''}${x.w?`<div class="note w"><b>Safety:</b> ${esc(x.w)}</div>`:''}${x.why?`<p class="sx"><b>Why:</b> ${esc(x.why)}</p>`:''}${x.ok?`<p class="sx"><b>Looks right when:</b> ${esc(x.ok)}</p>`:''}${stepPic(g,i)}</div></li>${x.check?`<li class="cardc"><b>Check before you go on:</b> ${esc(x.check)}</li>`:''}`).join('')}</ol>
-  ${next===-1?'<p class="note"><b>All done.</b> Clean up, put the tools away, and enjoy the fix.</p>':''}
-  ${blocks(g.post,g,s)}
+  ${steps}`}
+  ${long?sections(g.post,g,s,g.pre.filter(b=>b.h).length):''}
   ${quoteHTML(g)}
   <div class="pro"><h3>Call a pro if</h3><ul>${g.pro.map(p=>`<li>${esc(p)}</li>`).join('')}</ul><div class="probtns">${QUOTE_FORM?`<button type="button" class="findpro" data-quote>Get a free quote ›</button><a class="becomepro" href="${prourl(g.id)}">Find a pro near you</a>`:`<a class="findpro" href="${prourl(g.id)}">Find a pro near you ›</a>`}<a class="becomepro" href="${partnerurl}">Become a pro with us</a></div></div>
   ${FAQ[g.id]?faqHTML(FAQ[g.id]):''}
   ${blocks(g.end,g,s)}
   <p class="disc">This guide is general information, not professional advice. You’re responsible for working safely and following local codes and permit rules. <a href="${PATHS?'/disclaimer/':'#disclaimer'}">Read the safety and liability disclaimer</a>.</p>
-  ${rel.length?`<nav class="related" aria-label="Related guides"><h3>More ${esc(cat.name.toLowerCase())} jobs</h3><ul>${rel.map(i=>{const r=G.find(x=>x.id===i);return `<li><a href="${gurl(i)}" data-go="${i}">${esc(howTo(r.name))}</a></li>`}).join('')}</ul>${also.length?`<p class="also">Also in: ${also.map(c=>`<a href="${PATHS?'/':''}#cat-${c.id}">${esc(c.name)}</a>`).join(', ')}</p>`:''}</nav>`:''}`;
+  ${long?'</div></div>':''}
+  ${rel.length?`<nav class="related" aria-label="Related guides"><h3>More ${esc(cat.name.toLowerCase())} jobs</h3><ul>${rel.map(i=>{const r=G.find(x=>x.id===i);return `<li><a href="${gurl(i)}" data-go="${i}">${esc(howTo(r.name))}</a></li>`}).join('')}</ul>${also.length?`<p class="also">Also in: ${also.map(c=>`<a href="${PATHS?'/':''}#cat-${c.id}">${esc(c.name)}</a>`).join(', ')}</p>`:''}</nav>`:''}${long?'</div>':''}`;
 }
 
 // A guide's main category, where it's listed in more than one and the main one isn't the first
@@ -2785,6 +2835,7 @@ function drawPlan(){
   <text x="${x+10}" y="${y+22}">Bedroom</text>`;
 }
 const planObs=new ResizeObserver(drawPlan);
+addEventListener('scroll',tocMark,{passive:true});
 
 function go(id){cur=G.find(g=>g.id===id)||G[0];view='guide';renderGuide();memCheck(cur)}
 const MEM_FREE=2,DAY=864e5;
@@ -3182,6 +3233,8 @@ window.addEventListener('hashchange',route);
 $('#main').addEventListener('click',e=>{
   const c=e.target.closest('.cat');if(c){home(c.dataset.c);const nb=document.querySelector(`.cat[data-c="${c.dataset.c}"]`);nb&&nb.focus({preventScroll:true});return}
   if(e.target.closest('[data-back]')&&PATHS){let c='all';try{c=sessionStorage.getItem('fixit-cat')||'all'}catch(err){}location.href='/'+(c!=='all'?'#cat-'+c:'');return}
+  const sec=e.target.closest('[data-sec]');
+  if(sec){e.preventDefault();$('#sec-'+sec.dataset.sec).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});return}
   if(e.target.closest('[data-back]')){home(askCat||'all');try{history.replaceState(null,'',location.pathname+location.search)}catch(err){}scrollTo({top:0});return}
   if(e.target.closest('[data-chat]')){chatOpen();return}
   const ex=e.target.closest('[data-ex]');if(ex){$('#ask').value=ex.dataset.ex;showHits();return}

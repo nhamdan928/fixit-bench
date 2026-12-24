@@ -200,6 +200,13 @@ main{padding:26px max(4vw,16px) 60px}
 .cardh h3+p{color:var(--mut);font-weight:650}
 .cardc{border-block:1px solid var(--line);padding:12px 0;margin:0 0 8px}
 .step .sx{margin-top:6px}
+.carda{padding:0 0 14px 66px}
+.carda p{margin:0 0 10px;max-width:68ch}
+.now{list-style:none;margin:0 0 18px;padding:0;counter-reset:n}
+.now li{counter-increment:n;display:grid;grid-template-columns:48px minmax(0,1fr);gap:0 14px;padding:14px 0;border-top:1px solid var(--line)}
+.now li::before{content:counter(n);width:44px;height:44px;display:grid;place-items:center;border-radius:50%;background:var(--red);color:var(--bg);font:600 21px/1 var(--serif)}
+.long .now p{margin:8px 0 0;font-size:19px;line-height:1.45;max-width:58ch}
+.long .gx>h2{margin-top:34px}
 @media(max-width:600px){.panel.two{grid-template-columns:minmax(0,1fr)}
 .gt:not(.gl) thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .gt:not(.gl),.gt:not(.gl) tbody,.gt:not(.gl) tr,.gt:not(.gl) td{display:block}
@@ -455,7 +462,7 @@ button.req{font:600 16px var(--sans);cursor:pointer}button.req:disabled{opacity:
   
   <p class="disc">This guide is general information, not professional advice. You’re responsible for working safely and following local codes and permit rules. <a href="/disclaimer/">Read the safety and liability disclaimer</a>.</p>
   
-  <nav class="related" aria-label="Related guides"><h3>More plumbing jobs</h3><ul><li><a href="/guides/faucet/" data-go="faucet">How to fix a leaky faucet</a></li><li><a href="/guides/aerator/" data-go="aerator">How to fix low water pressure at a faucet</a></li><li><a href="/guides/loosefaucet/" data-go="loosefaucet">How to tighten a loose kitchen faucet</a></li><li><a href="/guides/sinkfaucet/" data-go="sinkfaucet">How to replace a kitchen or bathroom faucet</a></li><li><a href="/guides/shower/" data-go="shower">How to replace a showerhead</a></li><li><a href="/guides/showerclean/" data-go="showerclean">How to fix a weak, clogged showerhead</a></li><li><a href="/guides/tubspout/" data-go="tubspout">How to replace a bathtub spout</a></li><li><a href="/guides/showerdoor/" data-go="showerdoor">How to replace a shower door or enclosure</a></li><li><a href="/guides/drain/" data-go="drain">How to unclog a bathroom sink</a></li><li><a href="/guides/popup/" data-go="popup">How to fix a bathroom sink stopper</a></li><li><a href="/guides/kitchendrain/" data-go="kitchendrain">How to unclog a kitchen sink</a></li><li><a href="/guides/ptrap/" data-go="ptrap">How to replace a sink P-trap</a></li><li><a href="/guides/tubdrain/" data-go="tubdrain">How to unclog a bathtub or shower drain</a></li><li><a href="/guides/toilet/" data-go="toilet">How to stop a running toilet</a></li><li><a href="/guides/fillvalve/" data-go="fillvalve">How to replace a toilet fill valve</a></li><li><a href="/guides/toilethandle/" data-go="toilethandle">How to fix a loose or broken toilet handle</a></li><li><a href="/guides/toiletclog/" data-go="toiletclog">How to unclog a toilet</a></li><li><a href="/guides/weakflush/" data-go="weakflush">How to fix a weak toilet flush</a></li><li><a href="/guides/waxring/" data-go="waxring">How to fix a toilet leaking at the base</a></li><li><a href="/guides/loosetoilet/" data-go="loosetoilet">How to fix a wobbly or rocking toilet</a></li><li><a href="/guides/toiletreset/" data-go="toiletreset">How to reset or replace a toilet</a></li><li><a href="/guides/roughin/" data-go="roughin">How to measure a toilet’s rough-in before buying one</a></li><li><a href="/guides/toiletseat/" data-go="toiletseat">How to replace a toilet seat</a></li><li><a href="/guides/supplyline/" data-go="supplyline">How to replace a leaking supply hose</a></li><li><a href="/guides/disposal/" data-go="disposal">How to unjam a garbage disposal</a></li><li><a href="/guides/dishwasher/" data-go="dishwasher">How to fix a dishwasher that won’t drain</a></li><li><a href="/guides/waterheater/" data-go="waterheater">How to flush a water heater</a></li><li><a href="/guides/spigot/" data-go="spigot">How to fix a leaky outdoor faucet</a></li><li><a href="/guides/frozenpipe/" data-go="frozenpipe">How to thaw a frozen pipe</a></li><li><a href="/guides/sumppump/" data-go="sumppump">How to test a sump pump</a></li><li><a href="/guides/shutoffmap/" data-go="shutoffmap">How to find and label your home’s shutoffs</a></li><li><a href="/guides/caulk/" data-go="caulk">How to re-caulk a bathtub</a></li></ul><p class="also">Also in: <a href="/#cat-construction">Walls, cabinets and carpentry</a></p></nav></main>
+  <nav class="related" aria-label="Related guides"><h3>More plumbing jobs</h3><ul><li><a href="/guides/faucet/" data-go="faucet">How to fix a leaky faucet</a></li><li><a href="/guides/aerator/" data-go="aerator">How to fix low water pressure at a faucet</a></li><li><a href="/guides/loosefaucet/" data-go="loosefaucet">How to tighten a loose kitchen faucet</a></li><li><a href="/guides/sinkfaucet/" data-go="sinkfaucet">How to replace a kitchen or bathroom faucet</a></li><li><a href="/guides/shower/" data-go="shower">How to replace a showerhead</a></li><li><a href="/guides/showerclean/" data-go="showerclean">How to fix a weak, clogged showerhead</a></li><li><a href="/guides/tubspout/" data-go="tubspout">How to replace a bathtub spout</a></li><li><a href="/guides/showerdoor/" data-go="showerdoor">How to replace a shower door or enclosure</a></li><li><a href="/guides/drain/" data-go="drain">How to unclog a bathroom sink</a></li><li><a href="/guides/popup/" data-go="popup">How to fix a bathroom sink stopper</a></li><li><a href="/guides/kitchendrain/" data-go="kitchendrain">How to unclog a kitchen sink</a></li><li><a href="/guides/ptrap/" data-go="ptrap">How to replace a sink P-trap</a></li><li><a href="/guides/tubdrain/" data-go="tubdrain">How to unclog a bathtub or shower drain</a></li><li><a href="/guides/toilet/" data-go="toilet">How to stop a running toilet</a></li><li><a href="/guides/fillvalve/" data-go="fillvalve">How to replace a toilet fill valve</a></li><li><a href="/guides/toilethandle/" data-go="toilethandle">How to fix a loose or broken toilet handle</a></li><li><a href="/guides/toiletclog/" data-go="toiletclog">How to unclog a toilet</a></li><li><a href="/guides/weakflush/" data-go="weakflush">How to fix a weak toilet flush</a></li><li><a href="/guides/waxring/" data-go="waxring">How to fix a toilet leaking at the base</a></li><li><a href="/guides/loosetoilet/" data-go="loosetoilet">How to fix a wobbly or rocking toilet</a></li><li><a href="/guides/toiletreset/" data-go="toiletreset">How to reset or replace a toilet</a></li><li><a href="/guides/roughin/" data-go="roughin">How to measure a toilet’s rough-in before buying one</a></li><li><a href="/guides/toiletseat/" data-go="toiletseat">How to replace a toilet seat</a></li><li><a href="/guides/supplyline/" data-go="supplyline">How to replace a leaking supply hose</a></li><li><a href="/guides/disposal/" data-go="disposal">How to unjam a garbage disposal</a></li><li><a href="/guides/dishwasher/" data-go="dishwasher">How to fix a dishwasher that won’t drain</a></li><li><a href="/guides/waterheater/" data-go="waterheater">How to flush a water heater</a></li><li><a href="/guides/spigot/" data-go="spigot">How to fix a leaky outdoor faucet</a></li><li><a href="/guides/frozenpipe/" data-go="frozenpipe">How to thaw a frozen pipe</a></li><li><a href="/guides/sumppump/" data-go="sumppump">How to test a sump pump</a></li><li><a href="/guides/shutoffmap/" data-go="shutoffmap">How to find and label your home’s shutoffs</a></li><li><a href="/guides/caulk/" data-go="caulk">How to re-caulk a bathtub</a></li><li><a href="/guides/acleak/" data-go="acleak">How to fix an AC that leaks water indoors</a></li><li><a href="/guides/gasheater/" data-go="gasheater">How to fix a gas water heater with no hot water</a></li><li><a href="/guides/electricheater/" data-go="electricheater">How to fix an electric water heater with no hot water</a></li><li><a href="/guides/heaterleak/" data-go="heaterleak">How to fix a leaking water heater</a></li><li><a href="/guides/dishleak/" data-go="dishleak">How to fix a leaking dishwasher</a></li><li><a href="/guides/washerdrain/" data-go="washerdrain">How to fix a washer that won’t drain or spin</a></li><li><a href="/guides/washerleak/" data-go="washerleak">How to fix a leaking washing machine</a></li></ul><p class="also">Also in: <a href="/#cat-construction">Walls, cabinets and carpentry</a></p></nav></main>
 </div>
 <button class="chatfab" id="chatfab" type="button" aria-controls="chat" aria-expanded="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-5 4v-4H4z"/><path d="M8 9.5h8M8 12.5h5"/></svg><span>Ask Fix-it Faisal</span></button>
 <section class="chat" id="chat" role="dialog" aria-labelledby="chath" hidden>
@@ -491,7 +498,7 @@ button.req{font:600 16px var(--sans);cursor:pointer}button.req:disabled{opacity:
         <label class="pick" for="memguidesel">Choose your guide</label><select id="memguidesel" class="pick"></select>
         <ul class="pinc"><li>Every step, drawing and checklist in that guide</li><li>Tools and parts list</li><li>7 days of access</li></ul></div><button class="mbtn" type="button" data-plan="week">Choose</button></li>
       <li class="plan"><div><b>$5.99 <small>/ month</small></b><span>All guides for one month</span>
-        <ul class="pinc"><li>All 125 repair guides</li><li>Every step drawing and checklist</li><li class="faisli">Fix-it Faisal answers your repair questions</li></ul></div><button class="mbtn" type="button" data-plan="month">Choose</button></li>
+        <ul class="pinc"><li>All 141 repair guides</li><li>Every step drawing and checklist</li><li class="faisli">Fix-it Faisal answers your repair questions</li></ul></div><button class="mbtn" type="button" data-plan="month">Choose</button></li>
       <li class="plan best"><div><b>$49.99 <small>/ year</small><em>Best value</em></b><span>All guides for one year</span>
         <ul class="pinc"><li>Everything in the monthly plan, for 12 months</li><li>Works out to about $4.17 a month</li><li>Saves about 30% vs. 12 monthly payments</li></ul></div><button class="mbtn y" type="button" data-plan="year">Choose</button></li>
     </ul>
@@ -2104,7 +2111,779 @@ steps:[
 {t:'Attach to the furniture',d:'Screw one bracket into the solid top rail or side panel at the back, not the thin back panel.'},
 {t:'Attach to the wall',d:'Screw the other bracket into the stud with the kit’s wood screw. Use a heavy-duty toggle anchor only if no stud is in reach.'},
 {t:'Connect and test',d:'Join the strap with little slack and push the furniture back to the wall. Pull gently at the top: it shouldn’t tip. Keep heavy things in the lowest drawers.'}],
-pro:['Furniture against brick, concrete or plaster walls where screws won’t hold.']}
+pro:['Furniture against brick, concrete or plaster walls where screws won’t hold.']},
+
+{id:'furnacenoheat',name:'Fix a furnace that won’t heat',kw:'furnace not working no heat furnace blowing cold air furnace won’t turn on furnace keeps shutting off heater not working house cold',time:'15 to 30 minutes',lvl:'Beginner',
+sum:'Work through the safe checks for a furnace that won’t start or blows cold air, then know what to tell a technician.',
+tools:["Flashlight", "Gloves", "Fresh thermostat batteries", "New filter, in the size printed on the old one"],
+steps:[
+{"t": "Set the thermostat", "d": "Set the thermostat to Heat, 5 degrees above the room temperature. If the screen is blank or weak, change its batteries.", "card": {"h": "A. Check the settings, power, doors and vents", "m": "Level 1, Beginner · 15 to 30 minutes"}},
+{"t": "Check the power switch", "d": "Check that the furnace’s power switch is on."},
+{"t": "Reset the breaker once", "d": "Open the breaker panel’s door with dry hands. If the furnace’s breaker has tripped, push it fully off, then on, once."},
+{"t": "Close the furnace doors", "d": "Push both furnace doors firmly into place."},
+{"t": "Open the vents", "d": "Open the vents in the cold rooms and move furniture off the return grilles."},
+{"t": "Wait for warm air", "d": "Wait a few minutes.", "ok": "warm air comes from the vents and the furnace runs a full cycle."},
+{"t": "Turn the furnace off", "d": "Turn the furnace off at its power switch.", "card": {"h": "B. Change the filter", "m": "Level 1, Beginner · 10 minutes"}},
+{"t": "Find the filter", "d": "Find the filter: in a slot by the blower, behind a door, or in a return grille."},
+{"t": "Slide out the old filter", "d": "Look at the arrow on the old filter, then slide it out."},
+{"t": "Slide in the new one", "d": "Slide in a new one of the same size, with the arrow pointing toward the furnace.", "ok": "it lies flat and fills the slot."},
+{"t": "Date it and restart", "d": "Write the date on its frame. Put the doors back on firmly and turn the power on.", "after": [{"p": "Never run the furnace without a filter. [[filter]] has more detail."}]},
+{"t": "Find the pipe ends", "d": "Find where the furnace’s pipes end outside. They’re usually two plastic pipes through a wall or the roof.", "card": {"h": "C. Clear the outside pipes", "m": "Level 1, Beginner · 15 minutes"}},
+{"t": "Clear the openings", "d": "If you can reach them from the ground, clear the snow, ice or leaves by hand. Don’t push anything into the pipes. If they’re on the roof, call a technician."},
+{"t": "Try the heat", "d": "Turn the thermostat up and wait.", "ok": "the furnace starts and stays on."},
+{"t": "Check your CO alarms", "d": "Check again that your CO alarms work. A blocked exhaust can push fumes indoors."},
+{"t": "Write down what you know", "d": "Write down the brand, the model, any error code or blinking light, and what you’ve checked.", "card": {"h": "D. Call a technician", "m": "Pro only · Often the same day or the next"}},
+{"t": "Ask about the price", "d": "Ask the price of the visit, and for a quote before any work starts."},
+{"t": "Ask for a safety check", "d": "Ask them to check the venting and test for carbon monoxide while they’re there."}],
+pre:[
+{"h": "Before you start"},
+{"p": "Use this guide if the furnace won’t start, blows cold air or keeps shutting off. If the thermostat screen is blank, start with card A. If there’s water by the furnace, see [[acleak]]."},
+{"p": "**Do you smell gas?** Leave now. Don’t touch a switch or use a phone inside. Call 911 or the gas utility from outside."},
+{"p": "**Is a carbon monoxide (CO) alarm sounding?** Get everyone outside and call 911."},
+{"p": "**Is it freezing, with someone very young, old or ill at home?** Call a technician now and do these checks while you wait. Close off one room and keep it as warm as you safely can."},
+{"h": "At a glance"},
+{"table": [["**Risk**", "Medium. Gas and carbon monoxide"], ["**Skill**", "Level 1 of 3, Beginner. No tool experience needed. The burner, gas valve and controls are for a licensed technician."], ["**Time**", "15 to 30 minutes"]]},
+{"note": "**Need help with your specific model or project?** Share your model number, manual, a photo or a short description with our helper, and get guidance matched to what you have."},
+{"h": "1. Safety check"},
+{"stop": ["You hear loud banging or hissing, or smell burning.", "The breaker trips again after one reset, or a fuse blows.", "The flames you can see are yellow or uneven instead of steady blue.", "You see soot, scorch marks, or flames reaching out of the front. Exhaust may be spilling into the house. Turn the furnace off at the thermostat and check that a CO alarm is working."], "sh": "Stop and call a pro if"},
+{"sh": "Protect yourself"},
+{"ul": ["**Don’t open the burner area or touch the gas valve or gas pipe.**", "Turn the furnace off at its power switch before you open the filter door, and put every door back on.", "Keep portable heaters away from anything that can burn. Never run a generator indoors. Keep it more than 20 feet from windows, doors and vents."]},
+{"h": "2. Preparation"},
+{"ol": ["Check that your CO alarms work.", "Find the furnace’s power switch. It looks like a light switch, on or near the furnace.", "Change one thing at a time. Give the furnace a few minutes to start before the next check."]},
+{"tools": true},
+{"fig": "furnacenoheat.webp", "alt": "Furnace with the filter, two doors, power switch, drain tube and the two pipes to the outside labeled", "cap": "The parts to check. The filter is shown partly pulled out. Your switch may be on a wall nearby, and older furnaces have one metal vent pipe and no drain tube.", "w": 1200, "ht": 809},
+{"h": "3. Diagnosis"},
+{"p": "Start at the top. Use the first row that matches."},
+{"table": [["The thermostat is blank, on Cool or Off, or set below the room temperature", "The furnace never gets the signal", "Card A"], ["The furnace switch is off, or its breaker has tripped", "Even gas furnaces need electricity", "Card A"], ["A furnace door is loose, often after a filter change", "A safety switch keeps the furnace off", "Card A"], ["The filter is gray, or you can’t see light through it", "The furnace overheats and shuts itself off", "Card B"], ["Vents are closed, or furniture covers a return grille", "Warm air can’t reach the rooms", "Card A"], ["Other gas appliances are out too, or the gas valve by the furnace is off", "No gas reaches the furnace", "Call the gas utility. Have them or a technician turn it on and light the furnace"], ["The furnace’s pipes outside are blocked by snow, ice or leaves", "It shuts down to protect you", "Card C"], ["The small drain tube from the furnace is kinked or frozen, or water is backing up", "A safety switch shuts it down", "Call a technician to clear the drain and reset it"], ["None of these, or it shows an error code", "A fault inside", "Card D"]], "head": ["What you find", "Why it stops the heat", "What to do"]},
+{"h": "4. Step-by-step instructions"}],
+post:[
+{"h": "5. Final check"},
+{"table": [["Hold your hand at a vent after a few minutes.", "The air is warm.", "Go back to section 3."], ["Listen for a full cycle.", "It runs, reaches the temperature and stops by itself.", "If it keeps starting and stopping, use card D."], ["Check the rooms that were cold.", "They warm up.", "Look for closed vents and a dirty filter again."]], "head": ["Test", "Pass", "If it fails"]},
+{"h": "6. Completion and follow-up"},
+{"ul": ["**Look at the filter every month.** Change it when it’s dirty, usually every 30 to 90 days for a 1-inch filter.", "**Once a year,** have a technician service the furnace, chimney and flues.", "**Keep the outside pipes clear** all year.", "**Keep a CO alarm** on every level and outside where people sleep.", "**Write down** the date, the cause and what fixed it."]}],
+end:[
+{"h": "Related guides"},
+{"ul": ["[[filter]]", "[[gassmell]]", "[[coalarm]]", "[[frozenpipe]]"]},
+{"h": "Sources"},
+{"ol": ["[Carrier, Troubleshooting a Furnace](https://www.carrier.com/us/en/residential/hvac-resources/furnaces/troubleshooting-a-furnace/): thermostat, power, filter, vents and warning signs.", "[Carrier, Changing Furnace Filters](https://www.carrier.com/us/en/residential/hvac-resources/furnaces/changing-furnace-filters/): how often to change the filter.", "[U.S. DOE Building America, Look for Signs of a Gas Furnace Backdrafting](https://basc.pnnl.gov/diy-guides/look-signs-gas-furnace-backdrafting): soot, scorch marks and flames reaching out.", "[U.S. DOE Building America, Replace Air Filter (furnace slot and return grille)](https://basc.pnnl.gov/diy-guides/browse): fitting and dating a filter.", "[CDC, Carbon Monoxide Poisoning Basics](https://www.cdc.gov/carbon-monoxide/about/index.html): yearly service, generators, CO alarms.", "[U.S. DOT PHMSA, Recognizing and Responding to Pipeline Emergencies](https://primis.phmsa.dot.gov/stakeholder-comms/emergencyresponse): leaving and calling from outside."]}],
+pro:["Anything on the stop list in section 1 applies.", "The checks all pass and there’s still no heat.", "It shows an error code or keeps shutting off."]},
+
+{id:'acnotcooling',name:'Fix an AC that runs but won’t cool',kw:'AC not cooling AC blowing warm air air conditioner not cold AC running but house hot ice on AC frozen coil outdoor unit not running',time:'10 to 30 minutes, longer if ice has to melt',lvl:'Beginner',
+sum:'Check the thermostat, filter, vents, breaker and outdoor unit when central air runs but the house stays warm.',
+tools:["Gloves", "Pruners", "Towels", "New filter, in the size printed on the old one"],
+steps:[
+{"t": "Turn the system off", "d": "Turn the system off at the thermostat.", "card": {"h": "A. Change the filter", "m": "Level 1, Beginner · 10 minutes"}},
+{"t": "Find the filter", "d": "Find the filter in a return grille on a wall or ceiling, or in a slot at the furnace or air handler."},
+{"t": "Note the size and arrow", "d": "Note its size and which way its arrow points, then slide it out."},
+{"t": "Fit the new filter", "d": "Put the new one in the same way.", "ok": "it’s snug, with no gaps."},
+{"t": "Turn it back on", "d": "Turn the system back on."},
+{"t": "Turn the thermostat off", "d": "Turn the thermostat off.", "card": {"h": "B. Reset the breaker once", "m": "Level 1, Beginner · 10 minutes"}},
+{"t": "Open the panel door", "d": "Open the breaker panel’s door with dry hands. Never take off its cover."},
+{"t": "Look for scorch marks", "d": "Look for scorch marks. If you see any, stop and call an electrician."},
+{"t": "Reset the AC breaker", "d": "Push the tripped AC breaker fully off, then on."},
+{"t": "Set it to Cool", "d": "Set the thermostat to Cool.", "ok": "the outdoor unit starts and the breaker stays on."},
+{"t": "Turn the system off", "d": "Turn the system off at the thermostat and take off any cover.", "card": {"h": "C. Clear the outdoor unit", "m": "Level 1, Beginner · 20 minutes"}},
+{"t": "Clear leaves and debris", "d": "Pull leaves, grass and debris away by hand. Don’t bend the thin metal fins."},
+{"t": "Trim the plants", "d": "Trim plants back 2 feet on every side."},
+{"t": "Turn it back on", "d": "Turn the system back on.", "ok": "air blows freely out of the unit.", "after": [{"p": "Leave heavy dirt on the fins to a technician."}, {"fig": "acnotcooling.webp", "alt": "Outdoor air conditioner unit with 2 feet of clear space between it and the shrubs", "cap": "Keep 2 feet clear on every side so the unit can get rid of heat.", "w": 1200, "ht": 900}]},
+{"t": "Turn cooling off", "d": "Turn cooling off at the thermostat. Let the ice melt by itself, and don’t chip or scrape it.", "card": {"h": "D. Thaw the ice", "m": "Level 1, Beginner · Until the ice is gone"}},
+{"t": "Catch the water", "d": "Put towels down for the water, and keep it away from wiring."},
+{"t": "Change a dirty filter", "d": "Change the filter if it’s dirty."},
+{"t": "Turn cooling back on", "d": "When all the ice is gone, turn cooling back on.", "ok": "no new ice forms.", "after": [{"p": "If the ice comes back, turn cooling off and call a technician. Thawing doesn’t fix the cause."}]}],
+pre:[
+{"h": "Before you start"},
+{"p": "Use this guide if central air is on but the vents blow warm or weak air, or the house never reaches the set temperature. If there’s water near the indoor unit, see [[acleak]]."},
+{"p": "**Is there ice on the indoor unit or the copper pipes?** Turn cooling off now and use card D."},
+{"p": "**Do you smell burning, or hear loud grinding or banging?** Turn the system off at the thermostat, leave it off and call a technician."},
+{"h": "At a glance"},
+{"table": [["**Risk**", "Low if you stay out of the cabinets"], ["**Skill**", "Level 1 of 3, Beginner. No tool experience needed. Anything inside the cabinets is for a technician."], ["**Time**", "10 to 30 minutes, longer if ice has to melt"]]},
+{"note": "**Need help with your specific model or project?** Share your model number, manual, a photo or a short description with our helper, and get guidance matched to what you have."},
+{"h": "1. Safety check"},
+{"stop": ["The AC’s breaker trips again after one reset. Leave it off.", "There’s water near the furnace’s or indoor unit’s wiring. Turn the system off at the thermostat.", "The breaker looks scorched or smells burnt."], "sh": "Stop and call a pro if"},
+{"sh": "Protect yourself"},
+{"ul": ["**Don’t open the outdoor unit or the indoor unit’s panels.** The parts inside and the refrigerant are for a technician.", "Turn the system off at the thermostat before you change the filter or clear around the outdoor unit."]},
+{"h": "2. Preparation"},
+{"ol": ["Let the system run for a while, then hold your hand at a vent.", "Go outside. Look and listen to see if the fan on the outdoor unit is turning."]},
+{"tools": true},
+{"h": "3. Diagnosis"},
+{"p": "Start at the top. Use the first row that matches."},
+{"table": [["Ice on the copper pipes or the indoor unit", "A dirty filter, or low refrigerant", "Card D"], ["The thermostat isn’t on Cool, or it’s set above the room temperature", "A setting", "Set it to Cool, below the room temperature"], ["The air is cool, then warm, then cool again", "The fan is set to On", "Set the fan to Auto"], ["Vents are closed or covered", "Cool air can’t reach the rooms", "Open and clear them"], ["The filter is gray or clogged", "Weak airflow", "Card A"], ["The outdoor unit is silent and an AC breaker has tripped", "No power to the outdoor unit", "Card B"], ["Leaves, plants or a cover block the outdoor unit", "It can’t get rid of heat", "Card C"], ["None of these", "Low refrigerant or a failed part", "Call a technician"]], "head": ["What you find", "Likely cause", "What to do"]},
+{"h": "4. Step-by-step instructions"}],
+post:[
+{"h": "5. Final check"},
+{"table": [["Hold your hand at a vent after it’s run a while.", "The air is cool and strong.", "Go back to section 3."], ["Watch the thermostat over a few hours.", "The house gets down to the set temperature.", "Call a technician."], ["Look at the copper pipes the next day.", "No ice.", "Turn cooling off and call a technician."]], "head": ["Test", "Pass", "If it fails"]},
+{"h": "6. Completion and follow-up"},
+{"ul": ["**Change the filter every month or two** in the cooling season, and more often with pets or dust.", "**Keep 2 feet clear** around the outdoor unit.", "**Have the system serviced regularly,** including the refrigerant level and electrical connections.", "**Write down** the date and what fixed it."]}],
+end:[
+{"h": "Related guides"},
+{"ul": ["[[acleak]]", "[[filter]]"]},
+{"h": "Sources"},
+{"ol": ["[Carrier, AC Not Blowing Cold Air](https://www.carrier.com/us/en/residential/hvac-resources/air-conditioners/ac-not-blowing-cold-air/): thermostat, fan, filter, vents, breaker, outdoor unit, ice.", "[Carrier, Why Is My AC Leaking Water?](https://www.carrier.com/us/en/residential/hvac-resources/air-conditioners/why-is-my-ac-leaking-water/): why indoor units ice up.", "U.S. DOE Energy Saver, Maintaining Your Air Conditioner: how often to change the filter, 2 feet of clearance, what a technician checks."]}],
+pro:["Anything on the stop list in section 1 applies.", "Ice comes back, or the outdoor unit won’t start.", "Everything checks out and it still won’t cool. Ask them to check the refrigerant and test for leaks."]},
+
+{id:'acleak',name:'Fix an AC that leaks water indoors',kw:'AC leaking water water around furnace in summer condensate drain clogged AC drain line water in AC pan AC shut off water in pan ceiling leak AC',time:'30 minutes, longer if ice has to melt',lvl:'Intermediate',
+sum:'Stop water from the indoor part of a central AC. Clear the drain line, thaw ice or change the filter, and know when to call.',
+tools:["Wet/dry vacuum", "Bucket", "Towels", "Flashlight", "New filter, in the size printed on the old one"],
+steps:[
+{"t": "Turn the AC off", "d": "Turn the AC off at the thermostat.", "card": {"h": "A. Clear the drain", "m": "Level 2, Intermediate · 30 minutes"}},
+{"t": "Clear the pipe’s open end", "d": "Clear dirt or slime from the open end of the drain pipe. Go on only if you’re sure which pipe it is."},
+{"t": "Vacuum the drain", "d": "Hold the wet/dry vacuum hose tightly over the end and run it.", "ok": "water and slime come out."},
+{"t": "Check the slope", "d": "Check that the pipe slopes down all the way, and that its end isn’t buried."},
+{"t": "Test it", "d": "Turn the AC on and let it run.", "ok": "water flows from the end of the drain, and none collects indoors."},
+{"t": "Turn cooling off", "d": "Turn cooling off at the thermostat. Let the ice melt by itself, and don’t chip at it.", "card": {"h": "B. Thaw the ice and change the filter", "m": "Level 1, Beginner · Until the ice is gone"}},
+{"t": "Catch the water", "d": "Catch the water with towels or a bucket."},
+{"t": "Change the filter", "d": "Change the filter."},
+{"t": "Turn cooling back on", "d": "When all the ice is gone, turn cooling back on.", "ok": "there’s no new ice and no water after a day.", "after": [{"p": "If the ice comes back, turn cooling off and call a technician."}]}],
+pre:[
+{"h": "Before you start"},
+{"p": "Use this guide if there’s water around the indoor part of your central AC while it cools. An AC pulls water out of the air and sends it down a small drain pipe. When that pipe clogs, the water spills."},
+{"p": "**Turn cooling off at the thermostat** so it stops making water. Then soak up the water and put a bucket or towels under the drip."},
+{"p": "**Is the heat on, not the AC?** This guide doesn’t cover that. Turn the furnace off and call a technician."},
+{"h": "At a glance"},
+{"table": [["**Risk**", "Medium. Water near wiring, and ceiling damage"], ["**Skill**", "Level 2 of 3, Intermediate. You’ve used a wet/dry vacuum."], ["**Time**", "30 minutes, longer if ice has to melt"]]},
+{"note": "**Need help with your specific model or project?** Share your model number, manual, a photo or a short description with our helper, and get guidance matched to what you have."},
+{"h": "1. Safety check"},
+{"stop": ["Water is on or near wiring, an outlet or the unit’s electrical parts. Turn the system off at the thermostat and its breaker, and don’t touch anything wet.", "Water is coming through a ceiling, or the ceiling is sagging. Stay out from under it.", "The system shut itself off because the pan filled. Don’t restart it. A technician needs to clear the drain and check the safety switch."], "sh": "Stop and call a pro if"},
+{"sh": "Protect yourself"},
+{"ul": ["Don’t open the indoor unit’s panels.", "Don’t pour bleach, cleaner or hot water down the drain unless the unit’s maker or a technician says it’s safe for your system."]},
+{"h": "2. Preparation"},
+{"ol": ["Move stored things away from the unit and dry the area.", "Find where the drain pipe ends. It’s often outside near the outdoor unit, or at a floor drain."]},
+{"tools": true},
+{"fig": "acleak.webp", "alt": "Cutaway of an indoor unit with its coil and drain pan, and a drain pipe that runs outside to a wet/dry vacuum", "cap": "Water drips off the coil into the pan and runs out through the drain pipe. The vacuum pulls a clog out from the far end. The unit is cut open here only to show the inside. Don’t open yours.", "w": 1200, "ht": 926},
+{"h": "3. Diagnosis"},
+{"p": "Use the first row that matches. To check the end of the drain, run the AC for a while with a bucket under the leak."},
+{"table": [["Ice on the copper pipes or the indoor unit", "A dirty filter, or low refrigerant", "Card B"], ["You can’t tell which pipe is the drain", "Can’t be checked safely", "Call a technician. Don’t guess"], ["The end of the drain is dry, or clogged with dirt or slime", "A clogged drain", "Card A"], ["Water drips from the end of the drain, and the filter is dirty", "Weak airflow, which can let ice form", "Change the filter with card B, then watch for a day"], ["Water drips from the end of the drain, and the filter is clean", "A cracked or rusted pan, or a partial clog", "Call a technician"]], "head": ["What you find", "Likely cause", "What to do"]},
+{"h": "4. Step-by-step instructions"}],
+post:[
+{"h": "5. Final check"},
+{"table": [["Look at the end of the drain while the AC runs.", "Water drips or flows out.", "Repeat card A once, then call a technician."], ["Check the floor by the indoor unit the next day.", "It’s dry.", "The pan may be leaking. Call a technician."]], "head": ["Test", "Pass", "If it fails"]},
+{"h": "6. Completion and follow-up"},
+{"ul": ["**Check the drain once a year,** before the cooling season. Check it more often in a humid climate or if it has clogged before.", "**Change the filter every month or two** in the cooling season.", "**Once a year,** have a technician look at the drain pan and coil.", "**If the drain pipe runs through an attic,** look for drops or stains under it. Pipe insulation stops the sweating.", "**Write down** the date and what you cleared."]}],
+end:[
+{"h": "Related guides"},
+{"ul": ["[[acnotcooling]]", "[[filter]]"]},
+{"h": "Sources"},
+{"ol": ["[Carrier, Why Is My AC Leaking Water?](https://www.carrier.com/us/en/residential/hvac-resources/air-conditioners/why-is-my-ac-leaking-water/): clogged drain, clearing it with a vacuum, slope, ice, damaged pan, yearly check.", "U.S. DOE Energy Saver, Maintaining Your Air Conditioner: clogged drains, how often to change the filter.", "[U.S. DOE Building America, Look for Condensate Drain Line Insulation](https://basc.pnnl.gov/diy-guides/browse): sweating drain pipes in attics."]}],
+pro:["Anything on the stop list in section 1 applies.", "Clearing the drain doesn’t stop the leak.", "Ice comes back.", "Water drips from a second, emergency drain pipe.", "Water has damaged a ceiling, floor or wall."]},
+
+{id:'gasheater',name:'Fix a gas water heater with no hot water',kw:'no hot water gas water heater not working pilot light out relight pilot lukewarm water runs out of hot water water heater rumbling vacation setting',time:'15 to 30 minutes, plus reheating',lvl:'Intermediate',
+sum:'Find out why a gas tank water heater runs cold or lukewarm. Check the setting, the gas and the pilot safely, and know when to stop.',
+tools:["Flashlight", "Cup and cooking thermometer", "Long lighter, if your label calls for one", "Garden hose and bucket, for a flush"],
+steps:[
+{"t": "Read the label", "d": "Find the lighting instructions on the front of the heater. Read them all before you start.", "card": {"h": "A. Relight the pilot", "m": "Level 2, Intermediate · 15 to 30 minutes", "p": "The label on your heater comes first. Follow it wherever it differs from these steps."}},
+{"t": "Turn it off and wait", "d": "Turn the control to OFF and wait at least 10 minutes for any gas to clear. If you smell gas at any point, stop, leave, and call from outside."},
+{"t": "Hold the knob on PILOT", "d": "Turn the control to PILOT and hold the knob in."},
+{"t": "Use the igniter", "d": "With a push-button igniter, press it about once a second for up to 90 seconds. If the status light doesn’t flash after three tries, stop and call a technician."},
+{"t": "Or use a long lighter", "d": "Without one, light the pilot with a long lighter, only as the label shows."},
+{"t": "Release the knob slowly", "d": "Keep holding for as long as the label says, then release the knob slowly.", "ok": "the pilot stays lit."},
+{"t": "Turn it to ON", "d": "Turn the control to ON and set the temperature to about 120°F.", "ok": "the burner lights behind the window.", "after": [{"p": "**If the pilot won’t light or goes out again, stop.** The cause may be a worn sensor, the gas pressure or too little air. All of them need a technician."}]},
+{"t": "Check for a flame", "d": "Look through the window first. If there’s no flame at all, do card A.", "card": {"h": "B. Set the temperature", "m": "Level 1, Beginner · 15 minutes, plus reheating"}},
+{"t": "Turn the dial", "d": "Turn the dial to the mark for about 120°F. If yours has letters, the manual says which one to use."},
+{"t": "Measure the water", "d": "After the tank reheats, run the nearest hot tap for 3 minutes. Fill a cup and measure it.", "ok": "it’s about 120°F. Hotter water can scald, especially children and older adults."},
+{"t": "Turn the gas control down", "d": "Turn the gas control to OFF or PILOT, whichever your manual says, so the burner can’t light.", "card": {"h": "C. Flush the tank", "m": "Level 2, Intermediate · 1 to 2 hours, plus reheating", "p": "Check your manual first. If it says not to flush, or gives different steps, follow it."}},
+{"t": "Close the cold water", "d": "Close the cold water valve above the tank, and open a hot tap in the house to let air in."},
+{"t": "Connect a hose", "d": "Screw a garden hose onto the drain valve near the bottom. Run it to a floor drain or outdoors, with its end lower than the bottom of the tank and away from people and pets. The water will be hot."},
+{"t": "Empty the tank", "d": "Open the drain valve and let the tank empty."},
+{"t": "Rinse out the sediment", "d": "Open the cold water for about 10 seconds to stir up the sediment, then close it. Repeat until the water runs clear."},
+{"t": "Refill the tank", "d": "Close the drain valve and open the cold water. When the open hot tap flows without spurting, the tank is full. Close the tap."},
+{"t": "Turn the gas back on", "d": "Turn the gas control back on as the label says. If the pilot went out, use card A.", "ok": "the drain valve is dry and the water gets hot.", "after": [{"p": "If the drain valve drips or won’t close, call a plumber."}]}],
+pre:[
+{"h": "Before you start"},
+{"p": "Use this guide if a gas tank water heater gives cold or lukewarm water, or runs out quickly. If only one tap is cold, the fault is in that faucet or shower valve, not the heater. If the heater is electric, see [[electricheater]]."},
+{"p": "**Do you smell gas?** Leave now. Don’t relight anything or touch any switch. Call 911 or the gas utility from outside."},
+{"p": "**Is a carbon monoxide (CO) alarm sounding?** Get everyone outside and call 911."},
+{"p": "**Has a lot of hot water just been used?** Wait first. A gas tank needs 30 to 40 minutes to reheat after it runs out."},
+{"h": "At a glance"},
+{"table": [["**Risk**", "Medium. Gas, carbon monoxide and scalding water"], ["**Skill**", "Level 2 of 3, Intermediate. You can follow the lighting label on the heater exactly."], ["**Time**", "15 to 30 minutes, plus reheating"]]},
+{"note": "**Need help with your specific model or project?** Share your model number, manual, a photo or a short description with our helper, and get guidance matched to what you have."},
+{"h": "1. Safety check"},
+{"stop": ["You see soot on top of the tank, melted plastic on the pipes near the top, or a vent pipe that’s loose, disconnected or sloping down. Exhaust may be spilling into the house. Turn the heater off at its control and check that a CO alarm is working.", "The tank itself leaks, or the relief valve is spraying. Keep clear, because the water may scald you.", "You can’t find the lighting instructions on the heater or in its manual."], "sh": "Stop and call a pro if"},
+{"sh": "Protect yourself"},
+{"ul": ["Check that you have a working CO alarm near where people sleep.", "**Don’t work on the gas valve, gas pipe, burner or vent pipe.** Those are for a licensed plumber or gas technician."]},
+{"h": "2. Preparation"},
+{"ol": ["Check two or three hot taps, so you know if the water is cold, lukewarm or just runs out.", "Look through the small window near the bottom of the heater with a flashlight. Don’t open anything. A tiny steady flame is the pilot. A larger flame is the burner."]},
+{"tools": true},
+{"fig": "gasheater.webp", "alt": "Lower part of a gas water heater with the control knob, igniter button, status light, flame window and gas valve labeled", "cap": "The parts you use from the outside. Your control may look different, and older ones have no status light or igniter button. If the gas valve’s handle sits across the pipe, don’t open it.", "w": 1200, "ht": 679},
+{"h": "3. Diagnosis"},
+{"p": "Use the first row that matches."},
+{"table": [["Other gas appliances don’t work either", "The gas is off", "Call the gas utility"], ["The valve handle on the heater’s gas pipe sits across the pipe", "Someone closed the gas", "Don’t open it. It may have been shut for a reason. Have the utility or a technician turn it on and relight the heater"], ["The control knob points to Vacation or a low setting", "The temperature is turned down", "Card B"], ["The knob points to Pilot, or you see no flame at all", "The pilot is out", "Card A"], ["The water comes back after a long break from showers or laundry", "More hot water used than the tank holds", "Spread out heavy use"], ["It rumbles or pops, and the hot water has been running out sooner for months", "Sediment in the tank", "Card C"], ["The pilot is lit but the burner never comes on, or a fault light shows", "A failed part or a safety shutoff", "Call a plumber"]], "head": ["What you notice", "Likely cause", "What to do"]},
+{"h": "4. Step-by-step instructions"}],
+post:[
+{"h": "5. Final check"},
+{"table": [["Look through the window while a hot tap runs.", "The burner comes on.", "Call a plumber."], ["Measure the nearest hot tap after reheating.", "About 120°F.", "Use card B again. If it won’t reach 120°F, call a plumber."], ["Look at the pilot the next day.", "It’s still lit.", "Don’t keep relighting it. Call a technician."]], "head": ["Test", "Pass", "If it fails"]},
+{"h": "6. Completion and follow-up"},
+{"ul": ["**Flush the tank once a year,** or every 6 months with hard water, unless your manual says otherwise.", "**Have it serviced once a year,** along with your other fuel-burning appliances.", "**Look at the vent pipe now and then.** It should be connected and slope up toward the outside.", "**Keep gasoline, solvents and other flammable liquids away from the heater.** Don’t block the air around it.", "**Write down** the date, the cause and what you did."]}],
+end:[
+{"h": "Related guides"},
+{"ul": ["[[gassmell]]", "[[coalarm]]", "[[heaterleak]]", "[[electricheater]]"]},
+{"h": "Sources"},
+{"ol": ["[A. O. Smith, How to Light a Pilot Light](https://www.hotwater.com/info-center/how-to-light-a-pilot-light.html): waiting 10 minutes, igniter steps, why pilots go out.", "[A. O. Smith, Water Heater Not Working](https://www.hotwater.com/info-center/water-heater-not-working.html): 30 to 40 minutes to reheat.", "[Rheem, How Often to Flush Your Water Heater](https://www.rheem.com/water-heating/articles/how-often-to-flush-your-water-heater-and-how-to-do-it/): signs of sediment, how often to flush.", "[U.S. DOE Building America, Look for Signs of Gas Water Heater Backdrafting](https://basc.pnnl.gov/diy-guides/look-signs-gas-water-heater-backdrafting): signs that exhaust is spilling back.", "[U.S. DOE Building America, Check Water Heater Temperature](https://basc.pnnl.gov/diy-guides/browse): measuring at the tap, 120°F.", "[U.S. DOE Building America, Flush Water Heater Tank](https://basc.pnnl.gov/diy-guides/flush-water-heater-tank): flushing steps.", "[CDC, Carbon Monoxide Poisoning Basics](https://www.cdc.gov/carbon-monoxide/about/index.html): yearly service, vent slope, CO alarms.", "[U.S. DOT PHMSA, Recognizing and Responding to Pipeline Emergencies](https://primis.phmsa.dot.gov/stakeholder-comms/emergencyresponse): leaving and calling from outside."]}],
+pro:["Anything on the stop list in section 1 applies.", "The pilot won’t light or won’t stay lit.", "A fault light shows, or the controls don’t respond."]},
+
+{id:'electricheater',name:'Fix an electric water heater with no hot water',kw:'no hot water electric water heater not working lukewarm water runs out of hot water fast reset button breaker tripped water heater popping',time:'5 to 20 minutes for the checks, 1 to 2 hours for reheating',lvl:'Intermediate',
+sum:'Get hot water back from an electric tank heater. Check the breaker, the reset button, the temperature and sediment before you pay for a repair.',
+tools:["Flashlight", "Screwdriver", "Cup and cooking thermometer", "Garden hose and bucket, for a flush"],
+steps:[
+{"t": "Open the panel door", "d": "Stand on a dry floor with dry hands. Open the panel’s door, but never take off its cover.", "card": {"h": "A. Reset the breaker once", "m": "Level 1, Beginner · 5 minutes"}},
+{"t": "Reset the breaker", "d": "Push the breaker fully to OFF, then to ON."},
+{"t": "Wait for hot water", "d": "Wait 60 to 90 minutes and try a hot tap.", "ok": "the breaker stays on and the water is hot.", "after": [{"p": "If it trips again, leave it off and call an electrician or plumber."}]},
+{"t": "Switch off the breaker", "d": "Switch off the heater’s breaker. Parts stay live until you do, even if the water is cold.", "card": {"h": "B. Press the reset button", "m": "Level 2, Intermediate · 15 minutes, plus reheating"}},
+{"t": "Open the upper panel", "d": "Unscrew the upper panel on the side of the tank and fold back the insulation."},
+{"t": "Find the reset button", "d": "Find the red reset button. If it has a plastic cover, press through the opening and leave the cover on. Don’t touch any wires."},
+{"t": "Press the button", "d": "Press firmly.", "ok": "it clicks. That means it had tripped."},
+{"t": "Close up and switch on", "d": "Put the insulation and the panel back, then switch the breaker on."},
+{"t": "Check the water", "d": "Check the water after 60 to 90 minutes.", "after": [{"p": "If the button trips again, switch the breaker off and call a plumber."}, {"fig": "electricheater.webp", "alt": "Upper panel of an electric water heater taken off, with the red reset button, temperature dial and wires labeled", "cap": "Behind the upper panel, with the breaker off. Don’t touch any wire. A plastic cover may sit over these parts. Leave it on.", "w": 1200, "ht": 567}]},
+{"t": "Measure the water", "d": "Run the hot tap nearest the heater for 3 minutes. Fill a cup and measure it.", "card": {"h": "C. Set the temperature", "m": "Level 2, Intermediate · 20 minutes, then a few hours"}},
+{"t": "Switch off the breaker", "d": "If it’s well under 120°F, switch off the heater’s breaker."},
+{"t": "Take off the panels", "d": "Take off the side panel, or both if there are two. There’s a dial behind each one."},
+{"t": "Set the dials to 120°F", "d": "Set each dial to 120°F without touching any wires. If yours has letters, the manual says which one to use."},
+{"t": "Close up and switch on", "d": "Close the panels and switch the breaker on."},
+{"t": "Measure again", "d": "Measure again after a few hours.", "ok": "it’s about 120°F. Hotter water can scald."},
+{"t": "Cut the power and water", "d": "Switch off the heater’s breaker and close the cold water valve above the tank.", "card": {"h": "D. Flush the tank", "m": "Level 2, Intermediate · 1 to 2 hours, plus reheating", "p": "Check your manual first. If it says not to flush, or gives different steps, follow it."}},
+{"t": "Open a hot tap", "d": "Open a hot tap in the house to let air in."},
+{"t": "Connect a hose", "d": "Screw a garden hose onto the drain valve near the bottom. Run it to a floor drain or outdoors, with its end lower than the bottom of the tank and away from people and pets. The water will be hot."},
+{"t": "Empty the tank", "d": "Open the drain valve and let the tank empty."},
+{"t": "Rinse out the sediment", "d": "Open the cold water for about 10 seconds to stir up the sediment, then close it. Repeat until the water runs clear."},
+{"t": "Start the refill", "d": "Close the drain valve and open the cold water."},
+{"t": "Wait until it’s full", "d": "When the open hot tap flows without spurting, the tank is full. Close the tap."},
+{"t": "Switch the breaker on", "d": "Only now, switch the breaker on.", "ok": "the drain valve is dry and the water is hot after 60 to 90 minutes or more. It may be cloudy for a while.", "after": [{"p": "If the drain valve drips or won’t close, call a plumber."}]}],
+pre:[
+{"h": "Before you start"},
+{"p": "Use this guide if an electric tank water heater gives cold or lukewarm water, or runs out quickly. If only one tap is cold, the fault is in that faucet, not the heater. If there’s water on the floor, see [[heaterleak]]."},
+{"p": "**Has a lot of hot water just been used?** Wait first. An electric tank needs 60 to 90 minutes to reheat after it runs out."},
+{"h": "At a glance"},
+{"table": [["**Risk**", "Medium. High voltage behind the panels, and scalding water"], ["**Skill**", "Level 2 of 3, Intermediate. You’ve used a screwdriver and can find the right breaker."], ["**Time**", "5 to 20 minutes for the checks, 1 to 2 hours for reheating"]]},
+{"note": "**Need help with your specific model or project?** Share your model number, manual, a photo or a short description with our helper, and get guidance matched to what you have."},
+{"h": "1. Safety check"},
+{"stop": ["You see scorch marks or melted insulation, or smell burning, at the heater, its cable or the breaker. Turn the breaker off only if you can do it from a dry spot, then call an electrician.", "The breaker or the heater’s reset button trips again after one reset. Leave it off. That points to a failed part.", "Water is leaking from the tank or a side panel. Turn the breaker off.", "The relief valve is blowing steam or a steady stream of hot water. Turn the breaker off and keep away from the pipe."], "sh": "Stop and call a pro if"},
+{"sh": "Protect yourself"},
+{"ul": ["**This heater’s voltage can kill.** Switch off its breaker before you open a panel. Even then, don’t touch any wire or terminal.", "**Never switch it on unless the tank is full.** An empty heater can be ruined in moments.", "Leave testing and replacing the heating elements and thermostats to a pro."]},
+{"h": "2. Preparation"},
+{"ol": ["Check two or three hot taps, so you know if the water is cold, lukewarm or just runs out.", "Find the breaker labeled for the water heater. It’s often a double one."]},
+{"tools": true},
+{"h": "3. Diagnosis"},
+{"p": "Use the first row that matches."},
+{"table": [["The breaker is off or sits between on and off", "It tripped", "Card A"], ["The breaker is on, but the water is cold at every tap", "The heater overheated and shut itself off, or the upper heating element or thermostat failed", "Card B. If the button doesn’t click, or the water stays cold, call a plumber"], ["It comes back after a long break from showers or laundry", "More hot water used than the tank holds", "Spread out heavy use"], ["The water is always lukewarm", "The temperature is set too low", "Card C. If it’s still well under 120°F, call a plumber to test the thermostat and elements"], ["The heater pops, crackles or rumbles", "Sediment in the tank", "Card D"], ["It runs out much sooner than it used to, with normal use", "The lower heating element or thermostat failed", "Call a plumber"]], "head": ["What you notice", "Likely cause", "What to do"]},
+{"h": "4. Step-by-step instructions"}],
+post:[
+{"h": "5. Final check"},
+{"table": [["Measure the nearest hot tap after reheating.", "About 120°F.", "Go back to section 3."], ["Look at the breaker the next day.", "It’s still on.", "Leave it off and call an electrician or plumber."], ["Use hot water as you normally would for a few days.", "It lasts as long as it used to.", "A heating element has probably failed. Call a plumber."]], "head": ["Test", "Pass", "If it fails"]},
+{"h": "6. Completion and follow-up"},
+{"ul": ["**Drain a few gallons once a year,** and flush the whole tank more often if you have hard water.", "**Keep it at about 120°F.** It’s safer and costs less than a higher setting.", "**Write down** the date, the cause and any reset. A second trip means a repair, even months later."]}],
+end:[
+{"h": "Related guides"},
+{"ul": ["[[heaterleak]]", "[[gasheater]]"]},
+{"h": "Sources"},
+{"ol": ["[A. O. Smith, Water Heater Not Working](https://www.hotwater.com/info-center/water-heater-not-working.html): breaker, reset button, repeated trips, live parts, 60 to 90 minutes to reheat, sediment, 120°F.", "[U.S. DOE Building America, Check Water Heater Temperature](https://basc.pnnl.gov/diy-guides/browse): measuring at the tap, the dials behind the panels.", "[U.S. DOE Building America, Flush Water Heater Tank](https://basc.pnnl.gov/diy-guides/flush-water-heater-tank): flushing steps, never powering an empty tank.", "[CDC and U.S. HUD, Healthy Housing Reference Manual](https://stacks.cdc.gov/view/cdc/21748): pages 9-6, 11-11 and 11-16: separate circuit, resetting a breaker, 120°F."]}],
+pro:["Anything on the stop list in section 1 applies.", "The power is on and the button is set, but the tank won’t heat.", "You’d rather not open the side panels."]},
+
+{id:'heaterleak',name:'Fix a leaking water heater',kw:'water heater leaking water under water heater relief valve dripping T&P valve drain valve drip rusty tank water in pan',time:'10 minutes to shut it off, then a few hours to find the leak',lvl:'Intermediate',
+sum:'Make a leaking tank water heater safe, find where the water comes from, and learn which leaks you can fix and which need a plumber.',
+tools:["Flashlight", "Towels and paper towels", "Cooking thermometer", "Two adjustable wrenches, for a top fitting", "Garden hose, to drain the tank", "Gloves"],
+steps:[
+{"t": "Electric: switch off the breaker", "d": "Electric: from a dry floor, switch off the breaker labeled for the water heater. If you can’t tell which it is, switch off the main breaker.", "card": {"h": "A. Shut the heater off", "m": "Level 1, Beginner · 5 to 10 minutes"}},
+{"t": "Gas: turn it off", "d": "Gas: turn the control knob on the heater to OFF, or turn the gas valve on its pipe until the handle sits across the pipe. If you smell gas, don’t touch anything. Leave and call from outside."},
+{"t": "Close the cold water", "d": "Turn the cold water valve on the pipe into the top of the heater clockwise until it stops. If there isn’t one, close the main water shutoff.", "ok": "the leak slows."},
+{"t": "Measure the water", "d": "Run the hot tap nearest the heater for 3 minutes. Fill a cup and measure it. The usual target is about 120°F.", "card": {"h": "B. Lower the temperature", "m": "Level 1, Beginner for gas. Level 2, Intermediate for electric · 15 minutes, then a day of watching"}},
+{"t": "Gas: turn the dial down", "d": "Gas: if it’s hotter than 120°F, turn the dial on the control down a little."},
+{"t": "Electric: set the dials", "d": "Electric: switch off the heater’s breaker first. The dials are behind one or two side panels. Set each to 120°F without touching any wires, close the panels, then switch the breaker on. If you don’t want to open a panel, call a pro."},
+{"t": "Measure and watch", "d": "Measure again after a few hours and watch the pipe for a day.", "ok": "the water is about 120°F and the pipe is dry.", "after": [{"p": "**If it still drips at 120°F,** have a plumber replace the relief valve and check the water pressure and the expansion tank."}]},
+{"t": "Turn the valve snug", "d": "Turn the drain valve clockwise until it’s snug. Don’t force it.", "card": {"h": "C. Close the drain valve", "m": "Level 1, Beginner · 10 minutes"}},
+{"t": "Add a hose cap", "d": "If the spout still drips, screw on a garden hose cap with a rubber washer by hand."},
+{"t": "Look again in an hour", "d": "Dry it and look again in an hour.", "ok": "it’s dry."},
+{"t": "Replace it if it drips", "d": "If it still drips, have the valve replaced. The tank has to be drained first."},
+{"t": "Shut the heater off", "d": "Do card A.", "card": {"h": "D. Tighten a top fitting", "m": "Level 2, Intermediate · 15 to 30 minutes"}},
+{"t": "Tighten the fitting", "d": "Hold the pipe still with one wrench and tighten the wet fitting a little with the other. Don’t overtighten."},
+{"t": "Refill the tank", "d": "Open the cold water, then run a hot tap until it flows without spurting.", "why": "an electric heater can be ruined in moments if it’s switched on before the tank is full."},
+{"t": "Turn the heat back on", "d": "Switch the breaker on. For gas, relight it as the label on the heater shows."},
+{"t": "Watch the fitting", "d": "Check for an hour.", "ok": "the fitting stays dry.", "after": [{"p": "If the fitting is corroded or keeps leaking, have a plumber replace it."}]},
+{"t": "Shut the heater off", "d": "Do card A. If you can, wait a few hours for the water to cool.", "card": {"h": "E. Drain a leaking tank", "m": "Level 2, Intermediate · 30 to 60 minutes"}},
+{"t": "Connect a hose", "d": "Screw a garden hose onto the drain valve. Run it to a floor drain or outdoors, with its end lower than the bottom of the tank."},
+{"t": "Open the drain valve", "d": "Open the drain valve. Most tanks empty in 20 to 30 minutes."},
+{"t": "Let air in", "d": "If the flow stops early, open a hot tap in the house to let air in."},
+{"t": "Close the valve", "d": "Close the drain valve. Leave the power or gas off until the heater is replaced."}],
+pre:[
+{"h": "Before you start"},
+{"p": "Use this guide if there’s water under or on a tank water heater, or a valve or pipe on it drips. If it isn’t leaking but the water is cold, see [[electricheater]] or [[gasheater]]."},
+{"p": "**Do you smell gas?** Leave now. Don’t touch any switch. Call 911 or the gas utility from outside."},
+{"p": "**Is water spraying, gushing or hissing?** Do card A now, then call a plumber."},
+{"p": "**Is it only a drip?** Put a pan or towels under it and move boxes and anything electrical off the floor. You’ll have no hot water while the heater is off."},
+{"h": "At a glance"},
+{"table": [["**Risk**", "Medium. Scalding water, electricity and gas"], ["**Skill**", "Level 2 of 3, Intermediate. Shutting it off takes no experience. Tightening a fitting takes a wrench."], ["**Time**", "10 minutes to shut it off, then a few hours to find the leak"]]},
+{"note": "**Need help with your specific model or project?** Share your model number, manual, a photo or a short description with our helper, and get guidance matched to what you have."},
+{"h": "1. Safety check"},
+{"stop": ["The relief valve is blowing steam or a steady stream of hot water. Turn off the heater’s power or gas and keep everyone away from the pipe.", "Water is near the burner or gas pipe of a gas heater. Turn its control to OFF only if you can do it safely.", "Water is near an electric heater’s wiring or side panels, an outlet, or the breaker panel. Stay out of the water. Switch off the breaker only from a dry spot."], "sh": "Stop and call a pro if"},
+{"sh": "Protect yourself"},
+{"ul": ["The water stays hot enough to burn you for hours. Let it cool, and keep drain hoses pointed away from people and pets.", "Turn off the power or gas **and** the cold water before you touch any valve or fitting.", "**Never plug, cap or remove the relief valve or its pipe.** It keeps the tank from bursting if it overheats."]},
+{"h": "2. Preparation"},
+{"ol": ["Take photos of the leak and any damage for your insurer.", "Wipe the tank, valves, pipes and floor dry.", "Lay dry paper towels around the base and under each valve and fitting.", "Check again after a few hours. A wet towel shows where the leak is."]},
+{"tools": true},
+{"fig": "heaterleak.webp", "alt": "Tank water heater with the cold water valve, pipe connections, relief valve, relief pipe and drain valve labeled", "cap": "Check these spots for water, from the top down. This is an electric heater. A gas one also has a vent pipe on top. Your relief valve may be on top of the tank.", "w": 1200, "ht": 931},
+{"h": "3. Diagnosis"},
+{"p": "Use the first row that matches."},
+{"table": [["The towels stay dry", "Condensation, common after heavy hot water use", "Nothing to fix. Check again for a few days"], ["The trail leads to a furnace or AC drain, water softener, floor drain or another pipe", "The water heater isn’t leaking", "Fix that source"], ["The end of the pipe that runs down from the relief valve, near the top of the tank", "The water is too hot, the pressure is too high, or the valve is worn", "Card B"], ["The drain valve near the bottom", "A loose or worn valve", "Card C"], ["The pipe connections on top, wet or crusted", "A loose or corroded fitting", "Card D"], ["Behind a side panel of an electric heater", "A failed seal around a heating element", "Card A, then call a plumber. Don’t open the panel. The wiring is behind it"], ["Under the tank or from its bottom edge, often with rust", "The tank has rusted through", "Cards A and E, then replace the heater"]], "head": ["Where the water is", "Likely cause", "What to do"]},
+{"h": "4. Step-by-step instructions"}],
+post:[
+{"h": "5. Final check"},
+{"table": [["Lay dry paper towels under the part you fixed.", "They’re dry the next day.", "Go back to section 3."], ["Measure the hot water at the nearest tap.", "About 120°F.", "Adjust the dial and measure again after a few hours."], ["Look at the relief valve pipe.", "It’s dry, open at the end, and stops within 6 inches of the floor.", "Call a plumber."]], "head": ["Test", "Pass", "If it fails"]},
+{"h": "6. Completion and follow-up"},
+{"ul": ["**Once a year,** look at the relief valve and its pipe.", "**Flush the tank regularly.** Sediment helps corrode the bottom. Both “no hot water” guides have the steps.", "**If the heater sits on a wood floor,** have a drain pan fitted that empties into a proper drain.", "**Plan its replacement at about 10 years.** Tank heaters usually last 10 to 15.", "**Write down** the date, the cause and what was done."]}],
+end:[
+{"h": "Related guides"},
+{"ul": ["[[electricheater]]", "[[gasheater]]", "[[gassmell]]", "[[acleak]]"]},
+{"h": "Sources"},
+{"ol": ["[A. O. Smith, What to Do When Your Hot Water Heater Is Leaking](https://www.hotwater.com/info-center/what-to-do-when-your-hot-water-heater-is-leaking.html): where leaks start, shutting off power, gas and water, draining time.", "[CDC and U.S. HUD, Healthy Housing Reference Manual](https://stacks.cdc.gov/view/cdc/21748): pages 9-6 to 9-8 and 12-16: relief valve and its pipe, drain pan, tank life, 120°F, blocked condensate drains.", "[U.S. DOE Building America, Check Water Heater Temperature](https://basc.pnnl.gov/diy-guides/browse): measuring at the tap, 120°F, where the dials are.", "[U.S. DOE Building America, Flush Water Heater Tank](https://basc.pnnl.gov/diy-guides/flush-water-heater-tank): hose position, never powering an empty tank.", "[U.S. DOT PHMSA, Recognizing and Responding to Pipeline Emergencies](https://primis.phmsa.dot.gov/stakeholder-comms/emergencyresponse): leaving and calling from outside."]}],
+pro:["Anything on the stop list in section 1 applies.", "The tank itself leaks. It can’t be repaired.", "The relief valve drips at 120°F, or the drain valve won’t seal.", "A fitting is corroded or still leaks after you’ve tightened it."]},
+
+{id:'fridgewarm',name:'Fix a refrigerator that isn’t cooling',kw:'fridge not cooling refrigerator warm freezer cold but fridge warm milk not cold refrigerator running constantly showroom mode dirty coils',time:'10 to 30 minutes, then 24 hours to settle',lvl:'Beginner',
+sum:'Keep food safe, then check the settings, vents, door seals and coils of a refrigerator that runs warm.',
+tools:["Appliance thermometer", "Warm soapy water and a cloth", "Screwdriver", "Flashlight", "Vacuum with a soft brush"],
+steps:[
+{"t": "Turn cooling on", "d": "If the display shows Off, Demo or Showroom, turn cooling back on. The steps differ by model, so look up the model number. It’s on a label inside, on a side wall or near the top.", "card": {"h": "A. Set the controls", "m": "Level 1, Beginner · 10 minutes, then 24 hours"}},
+{"t": "Set the control", "d": "Set the control to the middle. If it was already there, go one step colder."},
+{"t": "Wait 24 hours", "d": "Wait 24 hours.", "ok": "the thermometer reads 40°F or below, and the freezer 0°F or below."},
+{"t": "Clear the vents", "d": "Find the air vents, usually on the back wall. Move food away from them and off the back wall.", "card": {"h": "B. Clear the vents and check the doors", "m": "Level 1, Beginner · 20 minutes"}},
+{"t": "Leave small gaps", "d": "Leave small gaps between containers."},
+{"t": "Check that the doors close", "d": "Close each door gently. It should swing shut by itself. Move any bin or package that stops it."},
+{"t": "Wash the seals", "d": "Wash the rubber seals and the frame they touch with warm, soapy water.", "ok": "each seal is soft and touches all the way around."},
+{"t": "Replace a bad seal", "d": "If a seal is torn or loose, order the one for your model."},
+{"t": "Unplug it", "d": "Unplug the refrigerator.", "card": {"h": "C. Clean the coils", "m": "Level 1, Beginner · 30 minutes, with a helper if you pull it out", "p": "Finish within 2 hours and keep the doors shut, so the food stays cold."}},
+{"t": "Reach the coils", "d": "Take off the grille at the bottom front. Many are held by two screws. If the coils are on the back, pull the refrigerator straight out slowly, and watch the ice maker’s water line."},
+{"t": "Vacuum the coils", "d": "Vacuum the grille and the coils with the soft brush. On some models only a technician should clean the coils, so check your manual.", "ok": "no dust or hair is left."},
+{"t": "Put it back", "d": "Refit the grille, plug it in and push it back. Leave the grille clear."}],
+pre:[
+{"h": "Before you start"},
+{"p": "Use this guide if the refrigerator feels warm or food is spoiling, even though the light comes on."},
+{"p": "**Keep the doors closed.** A closed refrigerator keeps food cold for about 4 hours. A full freezer holds for about 48 hours, or 24 if it’s half full."},
+{"p": "**Throw out meat, fish, eggs, milk and leftovers** that have been above 40°F for more than 2 hours, or if you don’t know how long. Never taste food to check it."},
+{"p": "**Was it installed, moved or plugged in today?** Give it 24 hours with the doors closed first."},
+{"h": "At a glance"},
+{"table": [["**Risk**", "Low. Spoiled food, and a heavy appliance to move"], ["**Skill**", "Level 1 of 3, Beginner. No tool experience needed, except a screwdriver for the coils."], ["**Time**", "10 to 30 minutes, then 24 hours to settle"]]},
+{"note": "**Need help with your specific model or project?** Share your model number, manual, a photo or a short description with our helper, and get guidance matched to what you have."},
+{"h": "1. Safety check"},
+{"stop": ["You smell burning, see smoke or sparks, or the cord or plug is hot, melted or damaged. Unplug it if you can do so safely, or turn off its breaker.", "The problem involves the compressor or refrigerant pipes. Those need a certified technician."], "sh": "Stop and call a pro if"},
+{"sh": "Protect yourself"},
+{"ul": ["Unplug the refrigerator before you take off the grille or clean the coils.", "Get a helper if you need to pull it out. It’s heavy and can tip."]},
+{"h": "2. Preparation"},
+{"ol": ["Move the food that spoils fastest to a cooler with ice or another refrigerator.", "Put an appliance thermometer in the middle of the refrigerator, away from the door. Read it after 5 to 8 hours. The display shows the setting, not always the real temperature."]},
+{"tools": true},
+{"fig": "fridgewarm.webp", "alt": "Open refrigerator with the air vents, thermometer, door seal, grille and coils labeled", "cap": "The parts to check. Your vents, freezer and coils may be in other spots.", "w": 1200, "ht": 767},
+{"h": "3. Diagnosis"},
+{"p": "Start at the top. Use the first row that matches, then wait 24 hours before you change anything else."},
+{"table": [["The display says Off, Demo, Showroom or Power Outage", "The lights work, but cooling is off", "Card A"], ["The control is set below the middle", "It’s set too warm", "Card A"], ["Food blocks the vents or is packed against the back wall. The freezer may still be cold", "Cold air can’t reach the food", "Card B"], ["A door doesn’t close by itself, or its seal is torn or loose. You may see frost or water drops", "Warm air gets in", "Card B"], ["The coils at the bottom or back are covered in dust or pet hair", "It can’t get rid of heat", "Card C"], ["It’s next to an oven or heater, the grille is blocked, or the room is below 55°F or above 110°F", "The wrong spot", "Move it, or clear the space around it"], ["You just loaded a lot of warm food", "It needs several hours to catch up", "Wait, and keep the doors closed"], ["None of these", "A fan, defrost, control or compressor fault", "Book a repair"]], "head": ["What you find", "Likely cause", "What to do"]},
+{"h": "4. Step-by-step instructions"}],
+post:[
+{"h": "5. Final check"},
+{"table": [["Read the thermometer after 24 hours.", "40°F or below.", "Go back to section 3 and try the next row."], ["Check the freezer.", "0°F or below.", "Check its vents, door and control."], ["Listen over a day.", "It runs, then stops for a while.", "Clean the coils. If it never stops, book a repair."]], "head": ["Test", "Pass", "If it fails"]},
+{"h": "6. Completion and follow-up"},
+{"ul": ["**Leave the thermometer inside** and look at it now and then.", "**Clean the coils every 6 to 12 months,** or every other month if your home is dusty or has pets.", "**Write down** the date and what fixed it."]}],
+end:[
+{"h": "Related guides"},
+{"ul": ["[[breaker]]", "[[dishwasher]]"]},
+{"h": "Sources"},
+{"ol": ["[Whirlpool, Refrigerator Not Cooling](https://producthelp.whirlpool.com/Refrigeration/Full-Size_Refrigerators/Bottom_Freezer_Refrigerator/Operation/Temperature_Concerns/Both_Sections/Not_Cooling_-_Both_Sections_-_Refrigerator): demo mode, controls, vents, doors, coils, room temperature, settling time.", "[U.S. FDA, Refrigerator Thermometers: Cold Facts about Food Safety](https://www.fda.gov/food/buy-store-serve-safe-food/refrigerator-thermometers-cold-facts-about-food-safety): safe temperatures, when to throw food out.", "[FoodSafety.gov, Three Ways to Keep Food Safe When You Lose Power](https://www.foodsafety.gov/blog/three-ways-keep-food-safe-when-you-lose-power): how long food stays cold.", "[U.S. DOE Building America, Check Refrigerator Temperature, and Clean Refrigerator Condenser Coils](https://basc.pnnl.gov/diy-guides/browse): thermometer placement, cleaning the coils."]}],
+pro:["Anything on the stop list in section 1 applies.", "It isn’t at 40°F within 24 hours after you’ve done every check.", "It stays silent for a long time with the lights on, and it isn’t in demo mode.", "The repair quote is high. Compare it with the price of a new refrigerator before you say yes."]},
+
+{id:'dishleak',name:'Fix a leaking dishwasher',kw:'dishwasher leaking water in front of dishwasher dishwasher leaking from door dishwasher overflowing suds on floor dishwasher door seal',time:'15 to 60 minutes',lvl:'Beginner',
+sum:'Find out why a dishwasher leaks onto the floor. Check for suds, loading, the door seal, level, float and hoses.',
+tools:["Towels", "Flashlight", "Soft cloth and soft brush", "Small level", "Screwdriver", "Adjustable wrench"],
+steps:[
+{"t": "Get the suds out", "d": "Cancel the cycle and let it drain, or scoop the suds out.", "card": {"h": "A. Clear the suds", "m": "Level 1, Beginner · 30 minutes"}},
+{"t": "Rinse with no detergent", "d": "Run a rinse cycle with no detergent. Repeat until no suds are left."},
+{"t": "Use the right detergent", "d": "Use only dishwasher detergent from now on, and rinse dish soap off before you load.", "ok": "a full cycle runs with no suds."},
+{"t": "Wipe the seal", "d": "Wipe the whole seal with a soft cloth and mild cleaner, especially the corners.", "card": {"h": "B. Clean or replace the door seal", "m": "Level 2, Intermediate · 15 minutes to clean, 1 hour to replace"}},
+{"t": "Look for damage", "d": "Look for cracks, tears and flat spots. If you find any, order the seal for your model number."},
+{"t": "Pull out the old seal", "d": "Pull the old seal out of its channel and clean the channel."},
+{"t": "Press in the new one", "d": "Press the new one in as its instructions show.", "ok": "it sits evenly all the way around."},
+{"t": "Let it settle", "d": "Keep the door closed for several hours so the seal can settle, then run a cycle."},
+{"t": "Turn off the breaker", "d": "Turn off its breaker.", "card": {"h": "C. Level the dishwasher", "m": "Level 2, Intermediate · 30 to 60 minutes"}},
+{"t": "Check the level", "d": "Set the level on the tub or door frame. Check side to side, then front to back."},
+{"t": "Adjust the feet", "d": "Turn the feet up or down. You may need to take off the kick plate or loosen the screws that hold it to the counter. Don’t pull it out far enough to strain the hoses or wires."},
+{"t": "Tighten the screws", "d": "Tighten the screws.", "ok": "the door closes evenly and the seal touches all around."},
+{"t": "Turn off the breaker", "d": "Turn off the breaker and take out the bottom rack.", "card": {"h": "D. Clean the float and filter", "m": "Level 1, Beginner · 20 minutes"}},
+{"t": "Lift the float", "d": "Lift the float gently.", "ok": "it moves up and down freely."},
+{"t": "Clean around the float", "d": "If it sticks, clean around and under it."},
+{"t": "Rinse the filter", "d": "Take out the filter, rinse it, and clear the well under it. Lock it back in place."},
+{"t": "Watch a short cycle", "d": "Turn the breaker on and watch a short cycle."},
+{"t": "Turn off power and water", "d": "Turn off the breaker and close the water valve.", "card": {"h": "E. Fix a hose or clamp", "m": "Level 2, Intermediate · 30 to 60 minutes"}},
+{"t": "Find the wet connection", "d": "Dry each connection to find the wet one: the water line, or the drain hose where it meets the sink drain or disposer."},
+{"t": "Tighten it a little", "d": "Tighten the clamp or fitting a little."},
+{"t": "Replace a bad part", "d": "If a hose is cracked or a clamp won’t hold, replace it with a part that fits your model."},
+{"t": "Test the joint", "d": "Open the valve slowly and turn the breaker on. Run a cycle with a dry paper towel under the joint.", "ok": "the towel stays dry."}],
+pre:[
+{"h": "Before you start"},
+{"p": "Use this guide if there’s water on the floor in front of or under the dishwasher after it runs. If the water stays inside the tub, see [[dishwasher]]."},
+{"p": "**Is water still coming out?** From a dry spot, turn off the dishwasher’s breaker. Then close its water valve, usually under the sink."},
+{"p": "Don’t run it again until you know where the water comes from, except for the short test in section 3."},
+{"h": "At a glance"},
+{"table": [["**Risk**", "Low. Water near electricity, and floor damage"], ["**Skill**", "Level 1 of 3, Beginner. No tool experience needed for suds, loading and cleaning. The seal, feet and hoses are Level 2."], ["**Time**", "15 to 60 minutes"]]},
+{"note": "**Need help with your specific model or project?** Share your model number, manual, a photo or a short description with our helper, and get guidance matched to what you have."},
+{"h": "1. Safety check"},
+{"stop": ["Water has reached an outlet, the disposer’s plug or an electrical box, and you can’t turn off those breakers from a dry spot. Keep them off until everything is dry.", "The floor is soft, or water is coming through the ceiling below. Stop using the dishwasher and call a plumber."], "sh": "Stop and call a pro if"},
+{"sh": "Protect yourself"},
+{"p": "Turn off the dishwasher’s breaker before you touch anything below the door. Close its water valve before you loosen a hose."},
+{"h": "2. Preparation"},
+{"ol": ["Mop up the water and dry the floor and the cabinet under the sink.", "Lay dry paper towels along the front, the sides and under the sink."]},
+{"tools": true},
+{"fig": "dishleak.webp", "alt": "Open dishwasher with the door seal, float, filter and one of its feet labeled", "cap": "The parts to check. The kick plate is taken off to show the foot, and the lower rack is out. Your float and filter may be in other spots.", "w": 1200, "ht": 798},
+{"h": "3. Diagnosis"},
+{"p": "Check the first two rows before you run it. Then run a short cycle and watch where the first wet spot appears."},
+{"table": [["Suds in the tub or on the floor", "Dish soap, or the wrong detergent", "Card A"], ["A dish touches the door or stops a spray arm from turning", "Water sprays at the door", "Reload it so nothing sticks out"], ["Water at the door, and the seal is dirty, cracked or flat", "A worn or dirty seal", "Card B"], ["Water at the door, and the dishwasher tilts or the door closes unevenly", "It isn’t level", "Card C"], ["The float (a small dome on the tub floor) sticks, or the filter is clogged", "The tub overfills", "Card D"], ["Water under the sink, or at a hose behind the kick plate", "A loose clamp or cracked hose", "Card E"], ["Water from under the middle or back, and all of these are fine", "A valve, pump seal or cracked tub", "Book a repair"]], "head": ["What you find", "Likely cause", "What to do"]},
+{"h": "4. Step-by-step instructions"}],
+post:[
+{"h": "5. Final check"},
+{"table": [["Run a full cycle with dry paper towels along the front and under the sink.", "They stay dry.", "Go back to section 3."], ["Look again after a week of normal use.", "The floor and cabinet are dry.", "Book a repair."]], "head": ["Test", "Pass", "If it fails"]},
+{"h": "6. Completion and follow-up"},
+{"ul": ["**Dry the floor and cabinet** within 24 to 48 hours so mold doesn’t start.", "**Wipe the door seal** and clean the filter now and then.", "**Write down** the date, the cause and any part number."]}],
+end:[
+{"h": "Related guides"},
+{"ul": ["[[dishwasher]]"]},
+{"h": "Sources"},
+{"ol": ["[Whirlpool, Dishwasher Leaking Troubleshooting Guide](https://producthelp.whirlpool.com/Dishwashers/Product_Info/Dishwasher_Product_Assistance/Dishwasher_Leaking_Troubleshooting_Guide): suds, loading, seal, level, float, filter, hoses, when to call.", "[U.S. EPA, A Brief Guide to Mold, Moisture and Your Home](https://www.epa.gov/sites/default/files/2016-10/documents/moldguide12.pdf): PDF page 4: drying within 24 to 48 hours."]}],
+pro:["Anything on the stop list in section 1 applies.", "It keeps overfilling after you’ve cleaned the float and filter.", "It still leaks after a new seal and leveling, or you can see a crack in the tub."]},
+
+{id:'dryernoheat',name:'Fix a dryer that won’t heat',kw:'dryer not heating dryer runs but no heat clothes still wet dryer takes too long clogged dryer vent lint gas dryer no heat',time:'5 minutes to check, 1 to 2 hours to clean the vent',lvl:'Intermediate',
+sum:'Find out why a dryer tumbles but clothes stay damp. Check the cycle, breaker, gas valve and vent, and clear lint before it becomes a fire risk.',
+tools:["Vacuum", "Vent brush", "Screwdriver", "Rigid or semi-rigid metal duct and clamps, if the old duct is plastic, foil or crushed"],
+steps:[
+{"t": "Open the panel door", "d": "Stand on a dry floor with dry hands. Open the panel’s door, but never take off its cover.", "card": {"h": "A. Reset the breaker once", "m": "Level 1, Beginner · 5 minutes"}},
+{"t": "Reset the double breaker", "d": "Use one hand to push the dryer’s double breaker fully off, then on."},
+{"t": "Test the heat", "d": "Run the dryer empty for 5 minutes.", "ok": "it’s warm inside and the breaker stays on."},
+{"t": "Check the outside vent", "d": "With the dryer running, go outside and find where it vents. A strong flow of warm air should push the flap open. A weak flow means a blockage.", "card": {"h": "B. Clean the vent", "m": "Level 2, Intermediate · 1 to 2 hours"}},
+{"t": "Cut the power and gas", "d": "Unplug the dryer or turn off its breaker. For a gas dryer, also close the gas valve. If moving it would bend or pull the gas pipe, stop and call a technician."},
+{"t": "Take off the duct", "d": "Ease the dryer out and take the duct off the back."},
+{"t": "Clean the duct", "d": "Brush and vacuum the lint out of the duct and the dryer’s outlet."},
+{"t": "Clean the outside vent", "d": "Clean the outside vent. It should have a flap that moves freely and no screen, because screens clog with lint."},
+{"t": "Replace bad duct", "d": "Replace plastic, foil or crushed duct with metal duct. Keep it short and straight."},
+{"t": "Vacuum around the dryer", "d": "Vacuum behind and around the dryer."},
+{"t": "Reconnect the duct", "d": "Connect the duct at both ends. Push the dryer back without crushing it."},
+{"t": "Turn it back on", "d": "Open the gas valve if you closed it, then restore the power.", "ok": "warm air blows hard from the outside vent."}],
+pre:[
+{"h": "Before you start"},
+{"p": "Use this guide if the drum turns but the clothes stay cold or damp, or drying takes far longer than it used to."},
+{"p": "**Do you smell gas?** Leave now. Don’t touch any switch. Call 911 or the gas company from outside."},
+{"p": "**Do you smell burning or see smoke?** Stop the dryer. If you can do it safely, unplug it or turn off its breaker. If there’s fire, leave and call 911."},
+{"p": "**Don’t keep running long cycles.** Slow drying often means a blocked vent, and that can start a fire. Hang the clothes to dry for now."},
+{"h": "At a glance"},
+{"table": [["**Risk**", "Medium. Lint fires, high voltage and gas"], ["**Skill**", "Level 2 of 3, Intermediate. You’ve used a screwdriver. You may need a helper to move the dryer."], ["**Time**", "5 minutes to check, 1 to 2 hours to clean the vent"]]},
+{"note": "**Need help with your specific model or project?** Share your model number, manual, a photo or a short description with our helper, and get guidance matched to what you have."},
+{"h": "1. Safety check"},
+{"stop": ["The cord, plug or outlet is scorched, melted or hot. Turn off the breaker and call an electrician.", "The dryer or its vent is too hot to touch.", "The breaker trips again after one reset. Leave it off."], "sh": "Stop and call a pro if"},
+{"sh": "Protect yourself"},
+{"ul": ["**Unplug the dryer or turn off its breaker before you reach behind it.** An electric dryer runs on 240 volts. Don’t open its panels.", "**On a gas dryer, touch only the valve handle.** The gas pipe and burner are for a technician."]},
+{"h": "2. Preparation"},
+{"ol": ["Clean the lint screen.", "Find out which kind you have. A gas dryer has a gas pipe and a regular plug. An electric dryer has a large, heavy plug.", "Run it empty on a heated, timed cycle for 5 minutes. Open the door and feel inside."]},
+{"tools": true},
+{"fig": "dryernoheat.webp", "alt": "Side view of a dryer with its lint screen, metal duct and outside flap labeled", "cap": "The path the warm, damp air takes. Lint can block it at the screen, in the duct or at the flap.", "w": 1200, "ht": 766},
+{"h": "3. Diagnosis"},
+{"p": "Use the first row that matches."},
+{"table": [["It’s set to Air Only or Air Fluff", "These cycles never heat", "Pick a heated cycle"], ["It gets warm, but loads take too long", "A blocked lint screen or vent", "Card B"], ["**Electric:** no heat, and its double breaker is off or in the middle", "Half the power is off, so the drum turns but the heater doesn’t", "Card A"], ["**Gas:** no heat, and the valve handle sits across the pipe", "The gas is off", "See “Before you open the gas valve” below"], ["No heat, and none of these", "A bad outlet or cord, or a failed heating part", "Book a repair. If the outlet looks damaged, call an electrician"]], "head": ["What you find", "Likely cause", "What to do"]},
+{"p": "**Before you open the gas valve:** ask if someone closed it on purpose, and check that the flexible pipe behind the dryer is attached and undamaged. If you’re unsure, leave it closed and call the gas company. Otherwise turn the handle in line with the pipe and try a heated cycle."},
+{"h": "4. Step-by-step instructions"}],
+post:[
+{"h": "5. Final check"},
+{"table": [["Run it empty for 5 minutes on a heated cycle.", "It’s warm inside.", "Go back to section 3."], ["Feel the air at the outside vent.", "It’s warm and strong, and the flap opens.", "The duct is still blocked or crushed."], ["Dry a normal load.", "It dries in the usual time.", "Book a repair."]], "head": ["Test", "Pass", "If it fails"]},
+{"h": "6. Completion and follow-up"},
+{"ul": ["**Clean the lint screen** with every load.", "**Clean the vent once a year,** and sooner if drying slows down.", "**Keep the space around the dryer** free of clutter and lint.", "**Write down** the date and what fixed it."]}],
+end:[
+{"h": "Related guides"},
+{"ul": ["[[gassmell]]", "[[washerdrain]]", "[[breaker]]"]},
+{"h": "Sources"},
+{"ol": ["[Whirlpool, Dryer Is Not Heating](https://producthelp.whirlpool.com/Laundry/Dryers/Product_Info/Dryer_Product_Assistance/Dryer_is_Not_Heating): 5-minute test, Air Only cycles, double breaker, gas valve, vent.", "[U.S. CPSC, clothes dryer fires, publication 5022](https://www.cpsc.gov/s3fs-public/5022.pdf): lint fires, slow drying as a warning, metal duct, cleaning steps.", "[U.S. DOE Building America, Clean Dryer Exhaust](https://basc.pnnl.gov/diy-guides/browse): yearly cleaning, vent flap with no screen, short uncrushed duct."]}],
+pro:["Anything on the stop list in section 1 applies.", "It has power or gas and a clear vent, and still won’t heat.", "The vent runs through a roof or wall you can’t reach, or you can’t clear it."]},
+
+{id:'washerdrain',name:'Fix a washer that won’t drain or spin',kw:'washer won’t drain washer won’t spin clothes soaking wet water in washer washing machine stopped drain pump filter too many suds',time:'10 to 30 minutes',lvl:'Beginner',
+sum:'Get a washer to drain and spin again. Check the lid, load, cycle, suds, drain hose and pump filter before you book a repair.',
+tools:["Towels", "Bucket", "Shallow pan or baking dish", "Flashlight"],
+steps:[
+{"t": "Spread out the clothes", "d": "Spread the clothes evenly around the drum. Take some out if it’s packed.", "card": {"h": "A. Rebalance the load", "m": "Level 1, Beginner · 10 minutes"}},
+{"t": "Balance a heavy item", "d": "If there’s one heavy item, add a couple of towels."},
+{"t": "Run Drain/Spin", "d": "Run Drain/Spin.", "ok": "it spins fast and steadily, and the clothes come out damp, not dripping."},
+{"t": "Rinse with no detergent", "d": "Run a rinse cycle with no detergent. Repeat until the suds are gone.", "card": {"h": "B. Clear the suds", "m": "Level 1, Beginner · 30 minutes"}},
+{"t": "Check your detergent", "d": "Check your detergent. A high-efficiency (HE) washer needs HE detergent."},
+{"t": "Measure the next load", "d": "Measure the next load’s detergent by its label.", "ok": "few suds are left at the end of the wash."},
+{"t": "Unplug the washer", "d": "Unplug the washer and ease it away from the wall.", "card": {"h": "C. Clear the drain hose", "m": "Level 1, Beginner · 20 minutes"}},
+{"t": "Straighten the hose", "d": "Follow the drain hose from the washer to the pipe or sink. Straighten any kink."},
+{"t": "Clear the house drain", "d": "If the pipe or sink is backed up, clear it before you go on. If other drains are slow too, call a plumber."},
+{"t": "Secure the hose", "d": "Put the hose back in the drain and secure it so it can’t pop out. Push in no more than about 6 inches, or water can siphon back into the washer."},
+{"t": "Push the washer back", "d": "Plug the washer in and push it back without crushing the hose."},
+{"t": "Run Drain/Spin", "d": "Run Drain/Spin.", "ok": "the tub empties and spins."},
+{"t": "Unplug the washer", "d": "Unplug the washer. Lay towels down and put the pan under the filter.", "card": {"h": "D. Clean the pump filter", "m": "Level 2, Intermediate · 30 minutes", "p": "Only some front loaders have a filter you can reach. Your manual shows where it is."}},
+{"t": "Empty the water", "d": "If there’s a small drain tube, use it to empty the water first. If the tub is still full, expect a lot of water."},
+{"t": "Unscrew the filter slowly", "d": "Unscrew the filter slowly. Tighten it again whenever the pan needs emptying."},
+{"t": "Clean the filter", "d": "Pull out the lint and small items, and rinse the filter."},
+{"t": "Screw it back in", "d": "Screw it back in until it’s tight, and plug the washer in."},
+{"t": "Run Drain/Spin", "d": "Run Drain/Spin.", "ok": "the water drains and the filter doesn’t drip."}],
+pre:[
+{"h": "Before you start"},
+{"p": "Use this guide if water is left in the washer, or the clothes come out soaking wet. If there’s water on the floor, see [[washerleak]]."},
+{"p": "**Is another drain in the house backing up too?** Stop using water and call a plumber. The washer isn’t the problem."},
+{"p": "Cancel the cycle and wait for the lid or door to unlock. Hang the wet clothes so they don’t start to smell."},
+{"h": "At a glance"},
+{"table": [["**Risk**", "Low. Spilled water near electricity"], ["**Skill**", "Level 1 of 3, Beginner. No tool experience needed. Cleaning the pump filter is Level 2."], ["**Time**", "10 to 30 minutes"]]},
+{"note": "**Need help with your specific model or project?** Share your model number, manual, a photo or a short description with our helper, and get guidance matched to what you have."},
+{"h": "1. Safety check"},
+{"stop": ["You smell burning or see smoke. Turn off the washer’s breaker.", "Water has spread near an outlet or the washer’s cord. Turn off the breaker from a dry spot before you step in it."], "sh": "Stop and call a pro if"},
+{"sh": "Protect yourself"},
+{"p": "Unplug the washer before you move it or open its pump filter. If the wash was hot, let the water cool first."},
+{"h": "2. Preparation"},
+{"p": "Lay towels around the base."},
+{"tools": true},
+{"fig": "washerdrain.webp", "alt": "Front-loading washer with its pump filter, a shallow pan under it, the drain hose and the drain pipe labeled", "cap": "A front loader with a filter you can reach. Many washers, and most top loaders, don’t have one.", "w": 1200, "ht": 766},
+{"h": "3. Diagnosis"},
+{"p": "Start at the top. Use the first row that matches."},
+{"table": [["The lid or door isn’t fully closed, or something is caught in it", "A safety switch stops the cycle", "Close it firmly and run Drain/Spin"], ["Clothes are bunched on one side, the drum is packed, or there’s one heavy item", "The washer won’t spin an unbalanced load", "Card A"], ["The tub is empty, and it was a gentle or handwash cycle", "These spin slowly on purpose", "Nothing is wrong. Run an extra spin if the care label allows"], ["Lots of suds", "Too much detergent, or the wrong kind", "Card B"], ["The drain hose is kinked, or the pipe or sink it empties into is backed up", "Water can’t get out", "Card C"], ["The washer is new or was moved, and the top of the drain pipe is lower than 30 inches or higher than 96 inches", "The pump can’t work at that height", "Have the drain pipe changed to suit your washer"], ["A front loader with a small door at the bottom front", "A clogged pump filter", "Card D"], ["None of these", "A failed pump, lid switch or control", "Book a repair"]], "head": ["What you find", "Likely cause", "What to do"]},
+{"h": "4. Step-by-step instructions"}],
+post:[
+{"h": "5. Final check"},
+{"table": [["Run a normal, balanced load.", "The tub is empty and the clothes are damp, not dripping.", "Go back to section 3."], ["Look behind and under the washer.", "The floor is dry.", "Secure the hose, or tighten the filter."]], "head": ["Test", "Pass", "If it fails"]},
+{"h": "6. Completion and follow-up"},
+{"ul": ["**Clean a front loader’s filter** every 3 to 4 months, or as your manual says.", "**Measure the detergent,** and empty pockets before you wash.", "**Wash large items** with a few others to balance them.", "**Write down** the date, any error code and what fixed it."]}],
+end:[
+{"h": "Related guides"},
+{"ul": ["[[washerleak]]", "[[dryernoheat]]"]},
+{"h": "Sources"},
+{"ol": ["[Whirlpool, Washer Not Draining or Spinning](https://producthelp.whirlpool.com/Laundry/Washers/Product_Info/Washer_Product_Assistance/Washer_Not_Draining_or_Spinning%3F_Troubleshooting_Guide): lid switch, load, cycles, suds, hose, drain height, pump filter.", "[U.S. DOE Building America, Install a High-Efficiency Clothes Washer](https://basc.pnnl.gov/diy-guides/browse): steps 9 and 11: 6 inches of hose in the drain, cleaning the filter."]}],
+pro:["Anything on the stop list in section 1 applies.", "It hums or clicks but no water comes out.", "It shows an error code you can’t clear, or every check passes. Have the model and serial numbers ready."]},
+
+{id:'washerleak',name:'Fix a leaking washing machine',kw:'washing machine leaking water under washer washer hose leaking laundry room floor wet standpipe overflowing washer leaking when draining',time:'20 to 40 minutes',lvl:'Beginner',
+sum:'Find out if water around the washer comes from the fill hoses, the drain, suds or a nearby pipe, and fix it.',
+tools:["Towels and paper towels", "Bucket", "Flashlight", "Pliers", "Rubber hose washers or new fill hoses, if yours are worn"],
+steps:[
+{"t": "Unplug it and close the faucets", "d": "Unplug the washer and close both faucets.", "card": {"h": "A. Tighten or replace the fill hoses", "m": "Level 1, Beginner · 20 to 40 minutes"}},
+{"t": "Pull the washer out", "d": "Ease the washer out and put a bucket under the hoses."},
+{"t": "Check the hose ends", "d": "Unscrew both ends of each hose.", "ok": "each end has a flat rubber washer with no cracks."},
+{"t": "Replace worn parts", "d": "Replace a missing or worn rubber washer. Replace any hose that’s cracked, bulging or stiff. Hoses with a braided stainless steel cover last longer."},
+{"t": "Reconnect the hoses", "d": "Screw each hose on by hand, hot to hot and cold to cold. Then use the pliers for one small, snug turn."},
+{"t": "Test for drips", "d": "Open the faucets slowly and watch both ends for a few minutes.", "ok": "a dry paper towel stays dry."},
+{"t": "Check the drain hose", "d": "Check that the end of the drain hose sits in the pipe or sink and is strapped in place.", "card": {"h": "B. Secure the drain hose", "m": "Level 1, Beginner · 20 minutes"}},
+{"t": "Test the drain", "d": "Pour a bucket of water quickly into the pipe or sink.", "ok": "it drains without backing up."},
+{"t": "Clear a slow drain", "d": "If it backs up, clear that drain. If other drains are slow too, call a plumber."},
+{"t": "Rinse with no detergent", "d": "Run a rinse cycle with no detergent until the suds are gone.", "card": {"h": "C. Clear the suds", "m": "Level 1, Beginner · 30 minutes"}},
+{"t": "Use the right detergent", "d": "Use HE detergent in a high-efficiency washer, measured by its label."},
+{"t": "Switch your bleach", "d": "If you use “no splash” or “easy pour” bleach, switch to regular liquid bleach. The thicker kinds make suds."}],
+pre:[
+{"h": "Before you start"},
+{"p": "Use this guide if there’s water on the floor around or under the washer. If the water stays inside the washer, see [[washerdrain]]."},
+{"p": "**Has a hose burst, or is water spraying?** Close the washer’s hot and cold faucets. If you can’t reach them, close the main water shutoff."},
+{"p": "**Is water coming up from a floor drain or the laundry sink?** The house drain is backing up. Stop using water and call a plumber."},
+{"h": "At a glance"},
+{"table": [["**Risk**", "Low. Water damage, and water near electricity"], ["**Skill**", "Level 1 of 3, Beginner. No tool experience needed beyond a pair of pliers."], ["**Time**", "20 to 40 minutes"]]},
+{"note": "**Need help with your specific model or project?** Share your model number, manual, a photo or a short description with our helper, and get guidance matched to what you have."},
+{"h": "1. Safety check"},
+{"stop": ["Water is near an outlet or the washer’s cord, and you can’t turn off its breaker from a dry spot.", "The washer’s faucets won’t close, or they leak."], "sh": "Stop and call a pro if"},
+{"sh": "Protect yourself"},
+{"p": "Unplug the washer before you move it. Close both faucets before you take off a hose."},
+{"h": "2. Preparation"},
+{"ol": ["Soak up the water and dry the floor.", "Lay paper towels around the washer. They show where the first drop lands."]},
+{"tools": true},
+{"fig": "washerleak.webp", "alt": "Side view of a washer pulled out from the wall, with the faucets, fill hoses and drain hose labeled, and a close view of the rubber washer in a hose end", "cap": "The washer is pulled out to show the hoses. Each end of each fill hose needs a flat rubber washer.", "w": 1200, "ht": 831},
+{"h": "3. Diagnosis"},
+{"p": "Leave the washer off for an hour with its faucets open. Then run a load and watch."},
+{"table": [["With the washer off, and a fill hose is wet at one end, cracked or bulging", "A loose or worn fill hose", "Card A"], ["With the washer off, and the hoses are dry", "A pipe, faucet, laundry sink or water heater nearby", "Follow the water to its source"], ["While it fills", "A fill hose, or a top loader that had clothes added after it filled", "Card A. Don’t add more than one or two small items once the wash has started"], ["While it drains", "The drain hose has slipped, or the drain can’t keep up", "Card B"], ["During the wash, with lots of suds", "The wrong detergent or bleach, or too much", "Card C"], ["None of these", "A leak inside the washer", "Book a repair"]], "head": ["When the floor gets wet", "Likely cause", "What to do"]},
+{"h": "4. Step-by-step instructions"}],
+post:[
+{"h": "5. Final check"},
+{"table": [["Leave the faucets open for an hour with the washer off.", "The hoses and floor are dry.", "Use card A again, or replace the hose."], ["Run a full load with paper towels around the washer.", "They stay dry.", "Go back to section 3."]], "head": ["Test", "Pass", "If it fails"]},
+{"h": "6. Completion and follow-up"},
+{"ul": ["**Look at the fill hoses** now and then for bulges, cracks or damp ends.", "**If the washer is upstairs,** or a leak would do serious damage, set it in a drain pan.", "**If the pipes bang when the washer stops filling,** ask a plumber about water hammer arresters. The shocks can loosen joints over time.", "**Write down** the date you fitted new hoses."]}],
+end:[
+{"h": "Related guides"},
+{"ul": ["[[washerdrain]]", "[[heaterleak]]"]},
+{"h": "Sources"},
+{"ol": ["[Whirlpool, Washer Leaking from Behind](https://producthelp.whirlpool.com/Laundry/Washers/Top_Load_Washer/Water/Leaking/Leaking_from_Behind_-_Washer): hoses and their washers, drain hose, drains that back up, checking nearby pipes.", "[Whirlpool, Washer Leaking Water Underneath](https://producthelp.whirlpool.com/Laundry/Washers/Top_Load_Washer/Water/Leaking/Leaking_Water_Underneath_-_Washer): leaks from underneath, clothes added late.", "[Whirlpool, Excessive Suds in a Front Load Washer](https://producthelp.whirlpool.com/Laundry/Washers/Product_Info/Washer_Tips_and_Tricks/Excessive_Suds_in_a_Front_Load_Washer): detergent and bleach that make suds.", "[U.S. DOE Building America, Install a High-Efficiency Clothes Washer](https://basc.pnnl.gov/diy-guides/browse): steps 5, 8 and 9: drain pan, water hammer, braided hoses."]}],
+pro:["Anything on the stop list in section 1 applies.", "The hoses, drain and suds are fine, and it still leaks from underneath.", "A house pipe or the water heater is leaking. Call a plumber."]},
+
+{id:'garagedoor',name:'Fix a garage door that won’t open or close',kw:'garage door won’t close garage door reverses garage door sensor opener light blinking garage door won’t open opener runs door doesn’t move broken spring',time:'5 to 20 minutes',lvl:'Beginner',
+sum:'Clear and line up the safety sensors, reconnect the opener and test that the door reverses. Learn which door faults to leave to a technician.',
+tools:["Soft cloth", "2x4 board"],
+steps:[
+{"t": "Leave the door fully open or closed", "d": "Leave the door fully open or fully closed while you work, never partway.", "card": {"h": "A. Clear and line up the sensors", "m": "Level 1, Beginner · 20 minutes"}},
+{"t": "Clear the beam", "d": "Move anything out of the beam and wipe both lenses."},
+{"t": "Look at the lights", "d": "Look at the lights. On most openers, both are steady when the sensors line up. Your manual shows what yours should do."},
+{"t": "Line up the sensors", "d": "If a sensor is out of line, loosen its mount a little and turn it by hand until its light is steady. Tighten the mount."},
+{"t": "Shade the lens", "d": "If the sun shines into a lens, shade it."},
+{"t": "Close the door", "d": "Close the door while you watch.", "ok": "it closes fully without going back up."},
+{"t": "Test that it reverses", "d": "Do card C."},
+{"t": "Close the door by hand", "d": "Close the door fully by hand. If it’s heavy or won’t stay down, stop and call a technician.", "card": {"h": "B. Reconnect the opener", "m": "Level 1, Beginner · 10 minutes"}},
+{"t": "Reconnect the release", "d": "Reconnect the release as your manual shows.", "ok": "the opener moves the door again."},
+{"t": "Test that it reverses", "d": "Do card C."},
+{"t": "Lay down the board", "d": "Open the door. Lay the 2x4 flat on the floor under the middle of it.", "card": {"h": "C. Test that the door reverses", "m": "Level 1, Beginner · 5 minutes", "fig": {"fig": "garagedoor.webp", "alt": "Garage door closing on a two by four laid flat under its center, with a light beam between two sensors near the floor", "cap": "The board test. The door must touch the board and go back up. Stopping isn’t enough. The red line is the light beam, no more than 6 inches off the floor.", "w": 1200, "ht": 783}}},
+{"t": "Close the door on it", "d": "Close the door with the opener.", "ok": "the door touches the board and goes back up."},
+{"t": "If it doesn’t go back up", "d": "If it doesn’t go back up, stop using the opener. Take the board away, close the door fully, and only then unplug the opener. Have it adjusted, repaired or replaced."}],
+pre:[
+{"h": "Before you start"},
+{"p": "Use this guide if the opener won’t close the door, the door goes back up on its way down, or the door won’t move. To test a door that seems fine, use card C."},
+{"p": "**Stand inside with the door closed if you can, and look without touching.** If a spring is broken, a cable is loose or frayed, or the door is crooked or off its track, stop. Don’t use the opener or try to lift the door. Keep everyone away and call a garage door technician."},
+{"h": "At a glance"},
+{"table": [["**Risk**", "Medium. A falling door, and springs under high tension"], ["**Skill**", "Level 1 of 3, Beginner. No tool experience needed. Springs, cables and tracks are for a technician."], ["**Time**", "5 to 20 minutes"]]},
+{"note": "**Need help with your specific model or project?** Share your model number, manual, a photo or a short description with our helper, and get guidance matched to what you have."},
+{"h": "1. Safety check"},
+{"stop": ["You see any of the damage above.", "The door binds, sticks or feels unusually heavy.", "The door doesn’t go back up when it touches something on the way down. Stop using the opener until it’s fixed."], "sh": "Stop and call a pro if"},
+{"sh": "Protect yourself"},
+{"ul": ["**Never touch the springs or cables.** They’re under enough tension to injure you badly.", "**Pull the emergency release only with the door fully closed.** With a weak spring, an open door can fall fast.", "Keep people, pets and cars out of the doorway, and watch the door the whole time it moves."]},
+{"h": "2. Preparation"},
+{"ol": ["Move everything away from the doorway.", "Find the two sensors near the floor, one on each side of the door. Each has a small light."]},
+{"tools": true},
+{"h": "3. Diagnosis"},
+{"p": "Use the first row that matches."},
+{"table": [["No light or sound when you press the wall button", "The opener has no power", "Check its plug, outlet and breaker. If they’re fine, call a technician"], ["It works from the wall button but not the remote", "The remote", "Change its battery, then follow the remote section of your manual"], ["It won’t close or goes back up, and something is near a sensor or a sensor is out of line", "The safety beam is blocked", "Card A"], ["It won’t close only at certain times of day", "Sun shining into a sensor", "Card A"], ["The motor runs but the door doesn’t move, and the release handle has been pulled", "The opener is disconnected from the door", "Card B"], ["None of these", "The springs, balance or track", "Call a technician"]], "head": ["What happens", "Likely cause", "What to do"]},
+{"h": "4. Step-by-step instructions"}],
+post:[
+{"h": "5. Final check"},
+{"table": [["Open and close the door twice while you watch.", "It moves smoothly and closes fully.", "Go back to section 3."], ["Do card C.", "The door goes back up.", "Stop using the opener and call a technician."]], "head": ["Test", "Pass", "If it fails"]},
+{"h": "6. Completion and follow-up"},
+{"ul": ["**Every month,** repeat card C and look over the springs, cables and tracks.", "**Keep the sensors** clean and clear.", "**Keep remotes away from children,** and the wall button out of their reach.", "**Write down** the date and what fixed it."]}],
+end:[
+{"h": "Related guides"},
+{"ul": ["[[breaker]]"]},
+{"h": "Sources"},
+{"ol": ["[U.S. CPSC, garage door opener safety, publication 523](https://www.cpsc.gov/s3fs-public/garage.pdf): board test, monthly check, what to do if it fails, keeping controls from children.", "[CDC and U.S. HUD, Healthy Housing Reference Manual](https://stacks.cdc.gov/view/cdc/21748): page 6-13: spring tension, heavy doors.", "[Genie, Safe-T-Beams Explained](https://store.geniecompany.com/blogs/genie-blog/genie-safe-t-beams-explained?page=1): how the sensors work, blocked beams, sunlight, lining them up."]}],
+pro:["Anything on the stop list in section 1 applies.", "The door fails card C after you’ve lined up the sensors.", "The opener has power but does nothing.", "The opener has no sensors near the floor. Have it replaced."]},
+
+{id:'wetbasement',name:'Fix a wet basement after rain',kw:'basement flooding water in basement damp basement wall basement leaks when it rains window well water downspout grading basement humidity',time:'1 to 6 hours, then wait for the next heavy rain',lvl:'Intermediate',
+sum:'Find out why water gets into the basement when it rains, then fix the downspouts, slope, window well or humidity that causes it.',
+tools:["Garden hose", "Level", "Straight board, about 8 feet long", "Shovel and rake", "Tape measure"],
+steps:[
+{"t": "Clear the gutters", "d": "Clear the gutters and downspouts. Use a stable ladder on firm, level ground, never in rain or wind. If you aren’t steady on a ladder, hire this out.", "ok": "hose water sent into the gutter runs freely out of the bottom.", "card": {"h": "A. Move rain water away from the house", "m": "Level 2, Intermediate · 2 to 6 hours"}},
+{"t": "Extend the downspouts", "d": "Extend each downspout to end at least 5 feet from the wall, on ground that slopes away. Put a splash block under the end."},
+{"t": "Check any dry well", "d": "If a downspout runs underground to a dry well, that well should be at least 10 feet from the house."},
+{"t": "Measure the slope", "d": "Lay the board on the ground, pointing away from the house, with the level on it. The ground should drop at least 6 inches over the first 10 feet."},
+{"t": "Call 811 before you dig", "d": "If the soil slopes the wrong way, call 811 a few days before you dig, and wait for the buried lines to be marked."},
+{"t": "Build up the soil", "d": "Add fill soil against the wall and rake it to slope away. Leave about 8 inches of foundation showing, and never cover siding, wood or a window frame.", "after": [{"p": "If a patio or walkway slopes toward the house, leave it to a contractor."}, {"fig": "wetbasement.webp", "alt": "Side view of a house wall with a downspout that ends 5 feet away on ground that slopes down", "cap": "Roof water should end at least 5 feet from the wall, on ground that falls away. The drawing isn’t to scale.", "w": 1200, "ht": 880}]},
+{"t": "Scoop out the well", "d": "Scoop out the leaves, trash and soil. Wear gloves.", "card": {"h": "B. Clean out a window well", "m": "Level 1, Beginner · 1 to 2 hours"}},
+{"t": "Check the gravel", "d": "Look at the bottom. It should be coarse gravel, not packed soil. If there’s none, add gravel of about 3/8 to 3/4 inch, and keep it below the window frame."},
+{"t": "Test the drainage", "d": "Pour in a bucket of water.", "ok": "it soaks away in a few minutes.", "after": [{"p": "If water still stands after rain, the well needs a drain. That’s a contractor’s job. A clear cover helps keep rain and leaves out."}]},
+{"t": "Measure the humidity", "d": "Put a humidity meter in the basement. Aim for under 60%, and ideally 30% to 50%.", "card": {"h": "C. Lower the humidity", "m": "Level 1, Beginner · 1 hour, then a week of watching"}},
+{"t": "Keep damp air out", "d": "Keep the windows closed on humid days. Warm, damp air condenses on cool walls."},
+{"t": "Check the dryer vent", "d": "Check that the clothes dryer vents outside."},
+{"t": "Run a dehumidifier", "d": "Run a dehumidifier or the air conditioner.", "ok": "the meter stays under 60% and the walls stay dry.", "after": [{"p": "If the dampness comes back after rain, there’s a leak too. Go back to section 3."}]},
+{"t": "Do card A first", "d": "Do card A first. Any drainage system works better with less water to move.", "card": {"h": "D. Hire a drainage contractor", "m": "Pro only · Ask each one for a schedule"}},
+{"t": "Get two quotes", "d": "Get at least two quotes. Ask each contractor where the water comes from and how their system deals with it."},
+{"t": "Know the two systems", "d": "Expect one of two systems: a drain outside at the footing, or a channel inside along the floor edge that leads to a sump pump. The outside drain usually works best and costs the most."},
+{"t": "Be wary of coatings", "d": "Be wary of a paint or coating on the inside wall sold as the whole fix. It seldom works alone."}],
+pre:[
+{"h": "Before you start"},
+{"p": "Use this guide if water or a damp band shows up in the basement after rain or snowmelt. If it’s wet when it hasn’t rained and the air isn’t humid, look for a plumbing leak instead."},
+{"p": "**Don’t step into the water if it’s near an outlet, cord, appliance or the breaker panel.** Have an electrician or your utility shut the power off first. Never touch a switch or use a tool while you’re standing in water."},
+{"p": "**Don’t mop yet if it’s safe to look.** Water shows up first near where it gets in. Take photos."},
+{"h": "At a glance"},
+{"table": [["**Risk**", "Medium. Electric shock if water reaches power, and mold"], ["**Skill**", "Level 2 of 3, Intermediate. You’ve used a shovel and a level, and you’re steady on a ladder for gutter work."], ["**Time**", "1 to 6 hours, then wait for the next heavy rain"]]},
+{"note": "**Need help with your specific model or project?** Share your model number, manual, a photo or a short description with our helper, and get guidance matched to what you have."},
+{"h": "1. Safety check"},
+{"stop": ["Water has reached the furnace, water heater, breaker panel or anything wired. Keep it off until an electrician has checked it.", "You smell gas, or a gas appliance is sitting in water. Leave, and call 911 or the gas utility from outside.", "Water is coming up a floor drain and smells like sewage. Stop using water in the house and call a plumber. Leave the cleanup to a professional.", "A wall is bowing in, or its cracks are getting wider. Stay out and call a structural engineer.", "Mold covers more than about 10 square feet (roughly 3 feet by 3 feet)."], "sh": "Stop and call a pro if"},
+{"sh": "Protect yourself"},
+{"ul": ["Keep children and pets out until the power to the area is off.", "If you find a small patch of mold, wear an N-95 respirator, long gloves and goggles without vent holes to clean it.", "Plug fans, a dehumidifier or a wet vacuum only into a GFCI outlet, away from the water."]},
+{"h": "2. Preparation"},
+{"ol": ["Move boxes, rugs and furniture off the wet floor.", "Mop or vacuum up the water, then dry everything within 24 to 48 hours so mold doesn’t start.", "Point any downspout near the wet spot away from the house, even with a loose piece of pipe for now."]},
+{"tools": true},
+{"h": "3. Diagnosis"},
+{"p": "Use the first row that matches. If you can, look outside while it’s raining."},
+{"table": [["A thin film on cool walls, pipes and floor on humid days, even without rain", "Condensation", "Card C"], ["Water starts around the sump pit", "The sump pump failed or can’t keep up", "See [[sumppump]]"], ["Water comes in at or under a window", "The window well fills up", "Card B"], ["It comes in on one side, and a downspout ends within 5 feet of that wall or a gutter spills over there", "Roof water soaking in at the wall", "Card A"], ["It comes in on one side, and the ground there is flat or slopes toward the house", "Surface water running to the wall", "Card A"], ["It comes up through floor cracks or along every wall, a day or more after long rain", "High groundwater", "Do card A anyway, then card D"]], "head": ["What you notice", "Likely cause", "What to do"]},
+{"p": "**Confirm it before you start:** run a hose on the ground at the base of the wall while someone watches inside. If water appears in the same spot, you’ve found the path. If nothing shows, it can still be the cause, because heavy rain brings far more water."},
+{"p": "**None of these fit?** Fix any gutter or slope problem you found and take notes the next time it rains. If water keeps coming, ask a waterproofing contractor or home inspector to look."},
+{"h": "4. Step-by-step instructions"}],
+post:[
+{"h": "5. Final check"},
+{"table": [["Watch the downspouts in the next rain.", "Water runs away from the house.", "Extend them, or fix the slope."], ["Check the basement after the next heavy rain.", "It’s dry, or much less wet.", "Go back to section 3. There may be a second cause."], ["Check again a day or two after long, soaking rain.", "The floor cracks and wall edges stay dry.", "Groundwater is likely. Use card D."]], "head": ["Test", "Pass", "If it fails"]},
+{"h": "6. Completion and follow-up"},
+{"ul": ["**Clean the gutters regularly,** and after storms if trees hang over the roof.", "**Each spring,** check that the downspout extensions are still attached and the soil still slopes away. It settles over time.", "**Write down** the date, how hard it rained and where the water showed up. A contractor will ask."]}],
+end:[
+{"h": "Related guides"},
+{"ul": ["[[sumppump]]", "[[washerleak]]", "[[heaterleak]]"]},
+{"h": "Sources"},
+{"ol": ["[U.S. DOE Building America, Gutters and Downspouts, and Final Grade Slopes Away from Foundation](https://basc.pnnl.gov/diy-guides/browse): downspout distance, dry wells, slope.", "[U.S. EPA, Moisture Control Guidance for Building Design, Construction and Maintenance](https://www.epa.gov/sites/default/files/2014-08/documents/moisture-control.pdf): PDF page 38: 6 inches in 10 feet, 8 inches of foundation showing, condensation.", "[U.S. EPA, A Brief Guide to Mold, Moisture and Your Home](https://www.epa.gov/sites/default/files/2016-10/documents/moldguide12.pdf): PDF pages 4, 6 and 12 to 13: drying time, humidity, the 10-square-foot limit, sewage.", "[CDC and U.S. HUD, Healthy Housing Reference Manual](https://stacks.cdc.gov/view/cdc/21748): page 7-1: downspouts and sump pumps first, why inside coatings seldom work.", "[University of Minnesota Extension, Home maintenance and safety](https://extension.umn.edu/caring-your-home/home-maintenance-and-safety): causes of basement water, window wells, drainage options.", "[FEMA, Homeowner’s Guide to Retrofitting (P-312)](https://www.fema.gov/sites/default/files/2020-07/fema312_flyer_052219.pdf): printed page 9-10: backflow valves.", "[CDC, What to Do to Protect Yourself From Electrical Hazards](https://www.cdc.gov/natural-disasters/response/what-to-do-protect-yourself-from-electrical-hazards.html): staying out of water near electricity."]}],
+pro:["Anything on the stop list in section 1 applies.", "Water comes up through the floor or along every wall.", "It keeps coming after you’ve fixed the outside.", "Sewage has backed up before. Ask a plumber if a backflow valve is right for your house."]},
+
+{id:'radon',name:'Test your home for radon',kw:'radon test radon kit radon level 4 pCi/L radon mitigation buying a house radon basement radon',time:'15 minutes to set up, 2 to 90 days to test, then a few weeks for results',lvl:'Beginner',
+sum:'Test for radon with a low-cost kit, read the result, and decide if your home needs a fix.',
+tools:["Short-term radon test kit", "Pen"],
+steps:[
+{"t": "Place the kit", "d": "Set the kit at least 20 inches above the floor, where nobody will move it. Keep it away from drafts, heat, damp and outside walls."},
+{"t": "Open the kit", "d": "Open the kit and write down the start date and time."},
+{"t": "Keep the house closed", "d": "Keep the windows and outside doors closed as much as you can. The heating or cooling can run as usual, but don’t run fans that bring in outside air."},
+{"t": "Leave it alone", "d": "Leave the kit for as long as the package says."},
+{"t": "Mail it to the lab", "d": "Reseal it and mail it to the lab right away.", "ok": "your result arrives in a few weeks as a number in pCi/L.", "after": [{"fig": "radon.webp", "alt": "Radon test kit on a table at least 20 inches above the floor, well away from the outside wall", "cap": "A good spot for the kit: at least 20 inches up, away from outside walls, drafts, heat and damp.", "w": 1200, "ht": 831}]}],
+pre:[
+{"h": "At a glance"},
+{"p": "Radon is a gas that comes from the soil and gets in through the foundation. It causes lung cancer, and you can’t see or smell it. Testing is the only way to know your level. Test any home below the third floor."},
+{"table": [["**Risk**", "Low. A careless test can give a wrong result"], ["**Skill**", "Level 1 of 3, Beginner. No tool experience needed."], ["**Time**", "15 minutes to set up, 2 to 90 days to test, then a few weeks for results"]]},
+{"h": "Safety check"},
+{"ul": ["**Don’t fix a radon problem yourself.** Lowering it takes special skills. Talk to your state radon office first.", "**If anyone at home smokes,** high radon makes their risk of lung cancer especially high. Quitting lowers it."]},
+{"h": "Preparation"},
+{"ol": ["Buy a short-term radon test kit from a hardware store or by mail.", "Pick a room you use often on the lowest level you live in, such as a bedroom or family room. Don’t use a kitchen or bathroom.", "Choose dates without severe storms or very high winds.", "For a 2- or 3-day test, close the windows and outside doors at least 12 hours before you start."]},
+{"p": "**Are you buying or selling?** You can hire a qualified tester through your state radon office instead."},
+{"h": "Step-by-step instructions"},
+{"p": "Follow the kit’s own instructions where they differ."}],
+post:[
+{"h": "What your result means"},
+{"table": [["One short-term test, over 8", "Do a second short-term test right away."], ["One short-term test, 4 to 8", "Do a long-term test of more than 90 days, or a second short-term test if you need an answer soon."], ["A long-term test, 4 or higher", "Fix your home."], ["The average of two short-term tests, 4 or higher", "Consider fixing your home. The higher the number, the stronger the reason."], ["Below 4", "You don’t have to act, but no level is completely safe. You can choose to lower a result between 2 and 4."]], "head": ["Your result", "What to do"]},
+{"h": "If you need a fix"},
+{"ol": ["Find qualified radon contractors through your state radon office.", "Get references and more than one estimate.", "Expect a vent pipe and fan that pull radon from under the house, with cracks in the foundation sealed.", "Test again after the work. **Looks right when:** the result is below 4. Many homes reach 2 or lower.", "Look at the system’s monitor now and then to see that it’s working."]},
+{"h": "When to test again"},
+{"ul": ["About every two years once you have a radon system.", "Before you finish a basement or start a major renovation, and again after.", "When you start to use a lower level of the house."]},
+{"p": "**Do you have a private well?** Ask your state radon office if you should test the water too."},
+{"p": "Keep your results. Buyers often ask for them."},
+{"h": "If it fails"},
+{"p": "If the kit was moved, opened late or mailed late, the result can mislead you. Do the test again with a new kit."},
+{"note": "**Need help with your specific model or project?** Share your model number, manual, a photo or a short description with our helper, and get guidance matched to what you have."}],
+end:[
+{"h": "Related guides"},
+{"ul": ["[[wetbasement]]", "[[smoke]]"]},
+{"h": "Sources"},
+{"ol": ["[U.S. EPA, A Citizen’s Guide to Radon](https://www.epa.gov/sites/default/files/2016-12/documents/2016_a_citizens_guide_to_radon.pdf): pages 2 to 11: who should test, how to test, what results mean, how to fix it.", "[CDC and U.S. HUD, Healthy Housing Reference Manual](https://stacks.cdc.gov/view/cdc/21748): chapter 5, pages 5-9 to 5-11: where radon comes from, well water, vent systems."]}],
+pro:["Your result is 4 pCi/L or higher. Ask your state radon office for a qualified radon contractor."]},
+
+{id:'coalarm',name:'Respond to a carbon monoxide alarm',kw:'carbon monoxide alarm going off CO alarm beeping CO detector headache dizzy carbon monoxide generator fumes CO poisoning',time:'Now',lvl:'',urgent:true,
+sum:'A carbon monoxide alarm is sounding. Get everyone outside and call 911. Then find out what to do before anyone goes back in.',
+tools:[],
+steps:[
+{"t": "Get everyone outside into fresh air", "d": "Get everyone outside into fresh air, including pets."},
+{"t": "Call 911 from outside", "d": "Call 911 from outside. Say if anyone has a headache, dizziness, nausea, shortness of breath or confusion, or feels faint."},
+{"t": "Count heads", "d": "Count heads to be sure everyone is out."},
+{"t": "Stay out", "d": "Stay out until responders tell you it’s safe.", "after": [{"p": "**Treat every CO alarm as real.** You can’t see, smell or taste carbon monoxide. Someone who is asleep or has been drinking can be poisoned before they notice anything."}, {"p": "**Don’t look for the source,** and don’t stay inside with the windows open. That doesn’t make it safe."}, {"p": "**Is it only a short chirp?** That can mean a low battery or an old alarm. Read its label, then see [[smoke]]. If you’re not sure, treat it as real."}]}],
+pre:[
+{"h": "Do this now"}],
+post:[
+{"h": "After responders say it’s safe"},
+{"ol": ["**See a doctor promptly if anyone had symptoms,** and say you suspect carbon monoxide. It’s easy to mistake for the flu.", "**Don’t use the appliance that caused it** until a qualified technician has serviced it.", "**If the alarm sounds again within 24 hours,** get out and call 911 again. Then have a technician check every appliance that burns fuel."]},
+{"h": "Keep it from happening again"},
+{"ul": ["**Never run a generator, car, mower or charcoal grill** inside a home or garage, even with the doors and windows open. CO can build up within minutes and linger for hours after the engine stops.", "**Run a generator only outdoors,** more than 20 feet from windows, doors and vents.", "**Never leave a car running** in an attached garage.", "**Have the heating system, chimneys and flues** inspected and serviced every year.", "**Have a CO alarm** on every level and outside every sleeping area. Replace each one when its label says, or about every 5 years."]},
+{"note": "**Need help with your specific model or project?** Share your model number, manual, a photo or a short description with our helper, and get guidance matched to what you have."},
+{"h": "Recall"},
+{"p": "Zenara recalled its Steadfast Haven 4-in-1 plug-in CO and natural gas detectors, models KH158 and GC03, on November 25, 2026, because they can fail to alarm. If you have one, get another working CO alarm now and [follow the recall page for a free replacement](https://cpsc.gov/Recalls/2027/Zenara-Recalls-4-in-1-Plug-in-Steadfast-Haven-Carbon-Monoxide-CO-and-Natural-Gas-Detectors-Due-to-Risk-of-Serious-Injury-or-Death-from-Failure-to-Alert-Consumers-to-Hazardous-Levels-of-Gas-and-CO)."}],
+end:[
+{"h": "Related guides"},
+{"ul": ["[[smoke]]", "[[codetector]]", "[[gassmell]]", "[[furnacenoheat]]"]},
+{"h": "Sources"},
+{"ol": ["[U.S. CPSC, Carbon Monoxide Questions and Answers](https://www.cpsc.gov/Safety-Education/Safety-Education-Centers/Carbon-Monoxide-Information-Center/Carbon-Monoxide-Questions-and-Answers): what to do when the alarm sounds, symptoms, alarm placement.", "[U.S. CPSC, What to Know About Generators and Carbon Monoxide, publication 468](https://www.cpsc.gov/s3fs-public/468-WhattoKnowGenerators_2022.pdf): page 2: generators and CO.", "[U.S. CPSC, Portable Generator Hazards, publication 5123](https://www.cpsc.gov/s3fs-public/5123_SafetyAlert_PortableGenerators_102021.pdf): portable generator hazards.", "[CDC, Carbon Monoxide Poisoning Basics](https://www.cdc.gov/carbon-monoxide/about/index.html): generator distance, yearly service, alarm replacement.", "[U.S. CPSC recall notice](https://cpsc.gov/Recalls/2027/Zenara-Recalls-4-in-1-Plug-in-Steadfast-Haven-Carbon-Monoxide-CO-and-Natural-Gas-Detectors-Due-to-Risk-of-Serious-Injury-or-Death-from-Failure-to-Alert-Consumers-to-Hazardous-Levels-of-Gas-and-CO): recall 27-109."]}],
+pro:["A carbon monoxide alarm is sounding: get everyone outside and call 911 first."]},
+
+{id:'gassmell',name:'Respond to a gas smell',kw:'smell gas rotten egg smell in house gas leak hissing gas line propane smell gas stove smell',time:'Now',lvl:'',urgent:true,
+sum:'You smell rotten eggs or hear hissing near a gas line. Leave without touching any switch, then call 911 and the gas company from a safe distance.',
+tools:[],
+steps:[
+{"t": "Don’t touch any switch or appliance", "d": "Don’t touch any switch or appliance, on or off. Don’t light anything, and don’t use a phone inside."},
+{"t": "Get everyone out", "d": "Get everyone out, including pets. Help anyone who feels dizzy, sick or faint first."},
+{"t": "Don’t open the garage with its opener", "d": "Don’t open the garage with its opener, and don’t start a car in an attached garage."},
+{"t": "Go to a neighbor’s house or well away from yours", "d": "Go to a neighbor’s house or well away from yours. Call 911, then your gas company or propane supplier."},
+{"t": "Warn others to stay away", "d": "Warn others to stay away. Don’t go back in until the gas company or fire department says it’s safe.", "after": [{"p": "**Don’t look for the leak.** Leave first. Anything that makes a spark can set off the gas: light switches, phones, engines and garage door openers."}, {"p": "**The signs:** a rotten-egg smell you can’t explain, or hissing near a gas line or appliance."}]}],
+pre:[
+{"h": "Do this now"}],
+post:[
+{"h": "After they say it’s safe"},
+{"ol": ["**Let the gas company or a licensed technician** find and fix the leak and relight your appliances.", "**Don’t use the appliance that leaked** until a qualified technician has repaired it."]},
+{"h": "Be ready next time"},
+{"ul": ["**Know where your gas meter is** and where the shutoff valve is at each appliance. Leave the main gas shutoff to the gas company or fire department.", "**Have a working CO alarm** on every level and outside every sleeping area."]},
+{"note": "**Need help with your specific model or project?** Share your model number, manual, a photo or a short description with our helper, and get guidance matched to what you have."},
+{"h": "Recall"},
+{"p": "Zenara recalled its Steadfast Haven 4-in-1 plug-in CO and natural gas detectors, models KH158 and GC03, on November 25, 2026, because they can fail to alarm. If you have one, get another working CO alarm now and [follow the recall page for a free replacement](https://cpsc.gov/Recalls/2027/Zenara-Recalls-4-in-1-Plug-in-Steadfast-Haven-Carbon-Monoxide-CO-and-Natural-Gas-Detectors-Due-to-Risk-of-Serious-Injury-or-Death-from-Failure-to-Alert-Consumers-to-Hazardous-Levels-of-Gas-and-CO)."}],
+end:[
+{"h": "Related guides"},
+{"ul": ["[[coalarm]]", "[[gasheater]]", "[[furnacenoheat]]"]},
+{"h": "Sources"},
+{"ol": ["[U.S. DOT PHMSA, Recognizing and Responding to Pipeline Emergencies](https://primis.phmsa.dot.gov/stakeholder-comms/emergencyresponse): signs of a leak, what not to do, calling 911 from a safe distance.", "[U.S. CPSC, Carbon Monoxide Questions and Answers](https://www.cpsc.gov/Safety-Education/Safety-Education-Centers/Carbon-Monoxide-Information-Center/Carbon-Monoxide-Questions-and-Answers): where CO alarms go.", "[U.S. CPSC recall notice](https://cpsc.gov/Recalls/2027/Zenara-Recalls-4-in-1-Plug-in-Steadfast-Haven-Carbon-Monoxide-CO-and-Natural-Gas-Detectors-Due-to-Risk-of-Serious-Injury-or-Death-from-Failure-to-Alert-Consumers-to-Hazardous-Levels-of-Gas-and-CO): recall 27-109."]}],
+pro:["You smell gas: leave, then call 911 and your gas company from a safe distance first."]}
 ];
 const BUY={
 vanity:{items:['New vanity cabinet','Vanity top with sink (often sold with the cabinet)','Faucet, if the top doesn’t include one','Pop-up drain and two braided supply lines','Shims, 2½ in wood screws and silicone caulk'],note:'Measure the old vanity and where the pipes come out before you shop (step 1). Vanities often take 1–2 weeks to arrive, so order before you start removing anything.'},
@@ -2411,7 +3190,23 @@ floatshelf:'<rect class="w" x="0" y="0" width="320" height="228"/><rect class="y
 gallery:'<rect class="w" x="0" y="0" width="320" height="228"/><rect class="y" x="60" y="30" width="60" height="80"/><rect class="m" x="130" y="30" width="90" height="56" opacity=".5"/><rect class="y" x="230" y="30" width="44" height="56"/><rect class="m" x="60" y="120" width="60" height="44" opacity=".5"/><rect class="y" x="130" y="96" width="90" height="68"/><rect class="m" x="230" y="96" width="44" height="68" opacity=".5"/><path class="k" d="M60 30h60v80H60zM130 30h90v56h-90zM230 30h44v56h-44zM60 120h60v44H60zM130 96h90v68h-90zM230 96h44v68h-44z"/><path class="kt" d="M120 60h10M220 60h10"/><text x="20" y="200">Paper templates first,</text><text x="20" y="218">2–3 in gaps</text>',
 pegboard:'<rect class="w" x="0" y="0" width="320" height="228"/><rect class="m" x="40" y="20" width="240" height="180" opacity=".35"/><path class="k" d="M40 20h240v180H40z"/><path class="kt" d="M60 40h200M60 60h200M60 80h200M60 100h200M60 120h200M60 140h200M60 160h200M60 180h200" stroke-dasharray="1 19" stroke-width="3"/><rect class="y" x="80" y="56" width="14" height="70" rx="4"/><path class="k" d="M87 40v16M150 40v20"/><path class="s" d="M136 60h28l-6 60h-16z"/><path class="k" d="M210 40v24"/><circle class="y" cx="210" cy="84" r="20"/><circle class="k" cx="210" cy="84" r="20"/><text x="50" y="220">Strips behind, ¾ in gap</text>',
 bikehook:'<rect class="w" x="0" y="0" width="320" height="228"/><path class="bg" d="M0 214h320v14H0z"/><path class="k" d="M0 214h320"/><rect class="y" x="180" y="0" width="22" height="214" opacity=".3"/><path class="k" d="M191 20v14a10 10 0 0 1-10 10h-6"/><circle class="k" cx="160" cy="76" r="38"/><circle class="k" cx="160" cy="176" r="34"/><path class="k" d="M160 76l10 50-10 50M170 126h-30l20-50"/><text x="210" y="60">Hook into</text><text x="210" y="78">a stud</text><text x="214" y="184">Wheel clears</text><text x="214" y="202">the floor</text>',
-furnitureanchor:'<rect class="w" x="0" y="0" width="320" height="228"/><path class="bg" d="M0 210h320v18H0z"/><rect class="y" x="250" y="0" width="22" height="210" opacity=".3"/><rect class="s" x="60" y="50" width="170" height="160"/><rect class="w" x="72" y="64" width="146" height="40"/><rect class="w" x="72" y="114" width="146" height="40"/><rect class="w" x="72" y="164" width="146" height="36"/><path class="k" d="M72 64h146v40H72zM72 114h146v40H72zM72 164h146v36H72zM0 210h320"/><path class="k" d="M230 56h30" stroke-width="4"/><circle class="r" cx="230" cy="56" r="5"/><circle class="r" cx="261" cy="56" r="5"/><text x="196" y="30">Strap to a stud</text><text x="14" y="30">Heavy things low</text>'};
+furnitureanchor:'<rect class="w" x="0" y="0" width="320" height="228"/><path class="bg" d="M0 210h320v18H0z"/><rect class="y" x="250" y="0" width="22" height="210" opacity=".3"/><rect class="s" x="60" y="50" width="170" height="160"/><rect class="w" x="72" y="64" width="146" height="40"/><rect class="w" x="72" y="114" width="146" height="40"/><rect class="w" x="72" y="164" width="146" height="36"/><path class="k" d="M72 64h146v40H72zM72 114h146v40H72zM72 164h146v36H72zM0 210h320"/><path class="k" d="M230 56h30" stroke-width="4"/><circle class="r" cx="230" cy="56" r="5"/><circle class="r" cx="261" cy="56" r="5"/><text x="196" y="30">Strap to a stud</text><text x="14" y="30">Heavy things low</text>',
+furnacenoheat:"<path class=\"k\" d=\"M16 210h288\"/><rect class=\"w\" x=\"100\" y=\"40\" width=\"110\" height=\"170\" rx=\"4\"/><rect class=\"k\" x=\"100\" y=\"40\" width=\"110\" height=\"170\" rx=\"4\"/><rect class=\"bg\" x=\"112\" y=\"140\" width=\"86\" height=\"58\" rx=\"3\"/><rect class=\"k\" x=\"112\" y=\"140\" width=\"86\" height=\"58\" rx=\"3\"/><path class=\"y\" d=\"M154 192c-16-6-18-20-8-32c2 6 5 8 7 8c-2-12 4-20 10-26c0 12 14 18 12 34c-1 10-10 16-21 16z\"/><path class=\"k\" d=\"M154 192c-16-6-18-20-8-32c2 6 5 8 7 8c-2-12 4-20 10-26c0 12 14 18 12 34c-1 10-10 16-21 16z\"/><rect class=\"y\" x=\"112\" y=\"56\" width=\"86\" height=\"14\" rx=\"0\"/><rect class=\"k\" x=\"112\" y=\"56\" width=\"86\" height=\"14\" rx=\"0\"/><path class=\"kt\" d=\"M100 82h110M112 98h86M112 110h86M112 122h86\"/><path class=\"k\" d=\"M130 40V14h50v26\"/><rect class=\"bg\" x=\"30\" y=\"70\" width=\"40\" height=\"54\" rx=\"6\"/><rect class=\"k\" x=\"30\" y=\"70\" width=\"40\" height=\"54\" rx=\"6\"/><text x=\"36\" y=\"102\">68°</text><path class=\"kt\" d=\"M70 96h30\"/><text x=\"222\" y=\"68\">Filter</text><text x=\"222\" y=\"172\">Burner</text><text x=\"22\" y=\"146\">Thermostat</text>",
+acnotcooling:"<path class=\"k\" d=\"M16 210h288\"/><rect class=\"w\" x=\"104\" y=\"70\" width=\"120\" height=\"130\" rx=\"6\"/><rect class=\"k\" x=\"104\" y=\"70\" width=\"120\" height=\"130\" rx=\"6\"/><path class=\"kt\" d=\"M116 96v90\"/><path class=\"kt\" d=\"M126 96v90\"/><path class=\"kt\" d=\"M136 96v90\"/><path class=\"kt\" d=\"M146 96v90\"/><path class=\"kt\" d=\"M156 96v90\"/><path class=\"kt\" d=\"M166 96v90\"/><path class=\"kt\" d=\"M176 96v90\"/><path class=\"kt\" d=\"M186 96v90\"/><path class=\"kt\" d=\"M196 96v90\"/><path class=\"kt\" d=\"M206 96v90\"/><path class=\"kt\" d=\"M216 96v90\"/><rect class=\"s\" x=\"124\" y=\"54\" width=\"80\" height=\"16\" rx=\"4\"/><rect class=\"k\" x=\"124\" y=\"54\" width=\"80\" height=\"16\" rx=\"4\"/><path class=\"k\" d=\"M140 44c4-8-4-12 0-20M164 44c4-8-4-12 0-20M188 44c4-8-4-12 0-20\"/><path class=\"y\" d=\"M20 210c-6-30 4-60 20-66c18 6 26 36 20 66z\"/><path class=\"k\" d=\"M20 210c-6-30 4-60 20-66c18 6 26 36 20 66z\"/><path class=\"y\" d=\"M262 210c-6-30 4-60 20-66c18 6 26 36 20 66z\"/><path class=\"k\" d=\"M262 210c-6-30 4-60 20-66c18 6 26 36 20 66z\"/><path class=\"k\" d=\"M64 130h36M70 125l-6 5l6 5M94 125l6 5l-6 5M228 130h32M234 125l-6 5l6 5M254 125l6 5l-6 5\"/><text x=\"62\" y=\"116\">2 ft</text><text x=\"230\" y=\"116\">2 ft</text>",
+acleak:"<path class=\"k\" d=\"M16 210h288\"/><rect class=\"w\" x=\"60\" y=\"24\" width=\"120\" height=\"116\" rx=\"6\"/><rect class=\"k\" x=\"60\" y=\"24\" width=\"120\" height=\"116\" rx=\"6\"/><path class=\"s\" d=\"M80 112l40-66l40 66z\"/><path class=\"k\" d=\"M80 112l40-66l40 66z\"/><rect class=\"y\" x=\"66\" y=\"126\" width=\"108\" height=\"14\" rx=\"2\"/><rect class=\"k\" x=\"66\" y=\"126\" width=\"108\" height=\"14\" rx=\"2\"/><path class=\"k\" d=\"M180 132h40v44\"/><rect class=\"y\" x=\"212\" y=\"166\" width=\"16\" height=\"14\" rx=\"0\"/><rect class=\"k\" x=\"212\" y=\"166\" width=\"16\" height=\"14\" rx=\"0\"/><path class=\"s\" d=\"M220 186c-6 9-8 12-8 16a8 8 0 0 0 16 0c0-4-2-7-8-16z\"/><path class=\"k\" d=\"M220 186c-6 9-8 12-8 16a8 8 0 0 0 16 0c0-4-2-7-8-16z\"/><path class=\"s\" d=\"M82 150c-6 9-8 12-8 16a8 8 0 0 0 16 0c0-4-2-7-8-16z\"/><path class=\"k\" d=\"M82 150c-6 9-8 12-8 16a8 8 0 0 0 16 0c0-4-2-7-8-16z\"/><path class=\"s\" d=\"M104 166c-6 9-8 12-8 16a8 8 0 0 0 16 0c0-4-2-7-8-16z\"/><path class=\"k\" d=\"M104 166c-6 9-8 12-8 16a8 8 0 0 0 16 0c0-4-2-7-8-16z\"/><text x=\"192\" y=\"122\">Drain pipe</text><text x=\"236\" y=\"186\">Clogged</text><text x=\"236\" y=\"203\">end</text><text x=\"66\" y=\"18\">Indoor unit</text>",
+gasheater:"<rect class=\"w\" x=\"96\" y=\"34\" width=\"100\" height=\"166\" rx=\"12\"/><rect class=\"k\" x=\"96\" y=\"34\" width=\"100\" height=\"166\" rx=\"12\"/><path class=\"k\" d=\"M122 34V8M170 34V8\"/><path class=\"k\" d=\"M16 210h288\"/><rect class=\"y\" x=\"120\" y=\"104\" width=\"52\" height=\"28\" rx=\"4\"/><rect class=\"k\" x=\"120\" y=\"104\" width=\"52\" height=\"28\" rx=\"4\"/><circle class=\"w\" cx=\"146\" cy=\"118\" r=\"8\"/><circle class=\"k\" cx=\"146\" cy=\"118\" r=\"8\"/><rect class=\"bg\" x=\"116\" y=\"146\" width=\"60\" height=\"46\" rx=\"4\"/><rect class=\"k\" x=\"116\" y=\"146\" width=\"60\" height=\"46\" rx=\"4\"/><path class=\"y\" d=\"M150 188c-16-6-18-20-8-32c2 6 5 8 7 8c-2-12 4-20 10-26c0 12 14 18 12 34c-1 10-10 16-21 16z\"/><path class=\"k\" d=\"M150 188c-16-6-18-20-8-32c2 6 5 8 7 8c-2-12 4-20 10-26c0 12 14 18 12 34c-1 10-10 16-21 16z\"/><path class=\"k\" d=\"M196 118h54v-40\"/><rect class=\"r\" x=\"238\" y=\"84\" width=\"24\" height=\"12\" rx=\"0\"/><rect class=\"k\" x=\"238\" y=\"84\" width=\"24\" height=\"12\" rx=\"0\"/><text x=\"206\" y=\"174\">Pilot and</text><text x=\"206\" y=\"191\">burner</text><path class=\"kt\" d=\"M200 170h-20\"/><text x=\"36\" y=\"122\">Control</text><path class=\"kt\" d=\"M92 118h24\"/><text x=\"268\" y=\"95\">Gas</text>",
+electricheater:"<rect class=\"w\" x=\"96\" y=\"34\" width=\"100\" height=\"166\" rx=\"12\"/><rect class=\"k\" x=\"96\" y=\"34\" width=\"100\" height=\"166\" rx=\"12\"/><path class=\"k\" d=\"M122 34V8M170 34V8\"/><path class=\"k\" d=\"M16 210h288\"/><rect class=\"y\" x=\"118\" y=\"64\" width=\"56\" height=\"44\" rx=\"3\"/><rect class=\"k\" x=\"118\" y=\"64\" width=\"56\" height=\"44\" rx=\"3\"/><circle class=\"r\" cx=\"146\" cy=\"80\" r=\"7\"/><circle class=\"k\" cx=\"146\" cy=\"80\" r=\"7\"/><path class=\"kt\" d=\"M128 98h36\"/><rect class=\"bg\" x=\"118\" y=\"140\" width=\"56\" height=\"36\" rx=\"3\"/><rect class=\"k\" x=\"118\" y=\"140\" width=\"56\" height=\"36\" rx=\"3\"/><path class=\"kt\" d=\"M126 158h40\"/><text x=\"204\" y=\"78\">Reset</text><text x=\"204\" y=\"95\">button</text><path class=\"kt\" d=\"M200 78h-44\"/><rect class=\"s\" x=\"28\" y=\"70\" width=\"38\" height=\"64\" rx=\"3\"/><rect class=\"k\" x=\"28\" y=\"70\" width=\"38\" height=\"64\" rx=\"3\"/><rect class=\"w\" x=\"40\" y=\"90\" width=\"14\" height=\"24\" rx=\"2\"/><rect class=\"k\" x=\"40\" y=\"90\" width=\"14\" height=\"24\" rx=\"2\"/><text x=\"18\" y=\"154\">Breaker off</text><text x=\"18\" y=\"60\">240 V</text>",
+heaterleak:"<rect class=\"w\" x=\"96\" y=\"34\" width=\"100\" height=\"166\" rx=\"12\"/><rect class=\"k\" x=\"96\" y=\"34\" width=\"100\" height=\"166\" rx=\"12\"/><path class=\"k\" d=\"M122 34V8M170 34V8\"/><path class=\"k\" d=\"M16 210h288\"/><path class=\"k\" d=\"M196 62h22v96\"/><rect class=\"y\" x=\"190\" y=\"54\" width=\"16\" height=\"16\" rx=\"2\"/><rect class=\"k\" x=\"190\" y=\"54\" width=\"16\" height=\"16\" rx=\"2\"/><path class=\"s\" d=\"M218 164c-6 9-8 12-8 16a8 8 0 0 0 16 0c0-4-2-7-8-16z\"/><path class=\"k\" d=\"M218 164c-6 9-8 12-8 16a8 8 0 0 0 16 0c0-4-2-7-8-16z\"/><rect class=\"y\" x=\"136\" y=\"182\" width=\"20\" height=\"12\" rx=\"2\"/><rect class=\"k\" x=\"136\" y=\"182\" width=\"20\" height=\"12\" rx=\"2\"/><circle class=\"y\" cx=\"122\" cy=\"34\" r=\"6\"/><circle class=\"k\" cx=\"122\" cy=\"34\" r=\"6\"/><circle class=\"y\" cx=\"170\" cy=\"34\" r=\"6\"/><circle class=\"k\" cx=\"170\" cy=\"34\" r=\"6\"/><path class=\"s\" d=\"M62 212c10-14 52-10 70-8c30-4 80-4 100 8z\"/><path class=\"k\" d=\"M62 212c10-14 52-10 70-8c30-4 80-4 100 8z\"/><text x=\"226\" y=\"66\">Relief valve</text><text x=\"20\" y=\"188\">Drain valve</text><text x=\"204\" y=\"34\">Fittings</text>",
+fridgewarm:"<path class=\"k\" d=\"M16 210h288\"/><rect class=\"w\" x=\"96\" y=\"14\" width=\"112\" height=\"188\" rx=\"8\"/><rect class=\"k\" x=\"96\" y=\"14\" width=\"112\" height=\"188\" rx=\"8\"/><path class=\"k\" d=\"M96 78h112M192 30v32M192 94v48\"/><rect class=\"s\" x=\"104\" y=\"188\" width=\"96\" height=\"12\" rx=\"2\"/><rect class=\"k\" x=\"104\" y=\"188\" width=\"96\" height=\"12\" rx=\"2\"/><path class=\"kt\" d=\"M116 188v12M128 188v12M140 188v12M152 188v12M164 188v12M176 188v12\"/><circle class=\"bg\" cx=\"140\" cy=\"122\" r=\"22\"/><circle class=\"k\" cx=\"140\" cy=\"122\" r=\"22\"/><path class=\"k\" d=\"M140 122l10-12\"/><text x=\"222\" y=\"52\">0°F</text><text x=\"222\" y=\"126\">40°F or</text><text x=\"222\" y=\"143\">below</text><text x=\"222\" y=\"198\">Coils</text>",
+dishleak:"<path class=\"k\" d=\"M16 210h288\"/><rect class=\"w\" x=\"70\" y=\"30\" width=\"140\" height=\"170\" rx=\"6\"/><rect class=\"k\" x=\"70\" y=\"30\" width=\"140\" height=\"170\" rx=\"6\"/><path class=\"k\" d=\"M70 58h140\"/><rect class=\"s\" x=\"120\" y=\"40\" width=\"40\" height=\"9\" rx=\"4\"/><rect class=\"k\" x=\"120\" y=\"40\" width=\"40\" height=\"9\" rx=\"4\"/><rect class=\"bg\" x=\"82\" y=\"68\" width=\"116\" height=\"98\" rx=\"4\"/><rect class=\"k\" x=\"82\" y=\"68\" width=\"116\" height=\"98\" rx=\"4\"/><rect x=\"86\" y=\"72\" width=\"108\" height=\"90\" rx=\"4\" fill=\"none\" stroke=\"var(--y)\" stroke-width=\"6\"/><path class=\"k\" d=\"M70 178h140\"/><path class=\"s\" d=\"M40 212c20-14 60-12 90-10c40-4 80-2 110 10z\"/><path class=\"k\" d=\"M40 212c20-14 60-12 90-10c40-4 80-2 110 10z\"/><path class=\"s\" d=\"M100 180c-6 9-8 12-8 16a8 8 0 0 0 16 0c0-4-2-7-8-16z\"/><path class=\"k\" d=\"M100 180c-6 9-8 12-8 16a8 8 0 0 0 16 0c0-4-2-7-8-16z\"/><text x=\"220\" y=\"106\">Door seal</text><text x=\"220\" y=\"192\">Leak</text><circle class=\"y\" cx=\"140\" cy=\"136\" r=\"10\"/><circle class=\"k\" cx=\"140\" cy=\"136\" r=\"10\"/><text x=\"118\" y=\"118\">Float</text>",
+dryernoheat:"<path class=\"k\" d=\"M16 210h288\"/><rect class=\"w\" x=\"30\" y=\"74\" width=\"120\" height=\"128\" rx=\"6\"/><rect class=\"k\" x=\"30\" y=\"74\" width=\"120\" height=\"128\" rx=\"6\"/><circle class=\"bg\" cx=\"90\" cy=\"142\" r=\"38\"/><circle class=\"k\" cx=\"90\" cy=\"142\" r=\"38\"/><circle class=\"s\" cx=\"90\" cy=\"142\" r=\"28\"/><circle class=\"k\" cx=\"90\" cy=\"142\" r=\"28\"/><path class=\"k\" d=\"M30 94h120\"/><rect class=\"y\" x=\"50\" y=\"60\" width=\"56\" height=\"14\" rx=\"2\"/><rect class=\"k\" x=\"50\" y=\"60\" width=\"56\" height=\"14\" rx=\"2\"/><path class=\"k\" d=\"M150 180h80v-90h36M150 194h94v-90h22\"/><path d=\"M164 187h73v-90h18\" fill=\"none\" stroke=\"var(--steel)\" stroke-width=\"10\"/><rect class=\"bg\" x=\"266\" y=\"40\" width=\"14\" height=\"164\" rx=\"0\"/><rect class=\"k\" x=\"266\" y=\"40\" width=\"14\" height=\"164\" rx=\"0\"/><path class=\"k\" d=\"M284 92l16 18\"/><path class=\"m\" d=\"M190 180c4-6 12-6 16 0v14h-16z\"/><path class=\"k\" d=\"M190 180c4-6 12-6 16 0v14h-16z\"/><text x=\"30\" y=\"50\">Lint screen</text><text x=\"170\" y=\"160\">Lint</text><text x=\"196\" y=\"82\">Vent</text>",
+washerdrain:"<path class=\"k\" d=\"M16 210h288\"/><rect class=\"w\" x=\"70\" y=\"34\" width=\"136\" height=\"168\" rx=\"6\"/><rect class=\"k\" x=\"70\" y=\"34\" width=\"136\" height=\"168\" rx=\"6\"/><circle class=\"bg\" cx=\"138\" cy=\"110\" r=\"48\"/><circle class=\"k\" cx=\"138\" cy=\"110\" r=\"48\"/><path class=\"s\" d=\"M94 118c20-8 30 8 46 0c16-8 26 6 44 0a46 46 0 0 1-90 0z\"/><path class=\"k\" d=\"M94 118c20-8 30 8 46 0c16-8 26 6 44 0a46 46 0 0 1-90 0z\"/><path class=\"k\" d=\"M70 58h136M84 46h30\"/><rect class=\"y\" x=\"172\" y=\"172\" width=\"26\" height=\"20\" rx=\"3\"/><rect class=\"k\" x=\"172\" y=\"172\" width=\"26\" height=\"20\" rx=\"3\"/><path class=\"k\" d=\"M206 150h34V60h22\"/><rect class=\"bg\" x=\"256\" y=\"56\" width=\"18\" height=\"146\" rx=\"2\"/><rect class=\"k\" x=\"256\" y=\"56\" width=\"18\" height=\"146\" rx=\"2\"/><text x=\"218\" y=\"50\">Drain hose</text><text x=\"208\" y=\"190\">Pump filter</text>",
+washerleak:"<path class=\"k\" d=\"M16 210h288\"/><rect class=\"w\" x=\"110\" y=\"60\" width=\"130\" height=\"142\" rx=\"6\"/><rect class=\"k\" x=\"110\" y=\"60\" width=\"130\" height=\"142\" rx=\"6\"/><circle class=\"bg\" cx=\"176\" cy=\"132\" r=\"40\"/><circle class=\"k\" cx=\"176\" cy=\"132\" r=\"40\"/><circle class=\"s\" cx=\"176\" cy=\"132\" r=\"28\"/><circle class=\"k\" cx=\"176\" cy=\"132\" r=\"28\"/><path class=\"k\" d=\"M110 80h130\"/><rect class=\"r\" x=\"40\" y=\"30\" width=\"22\" height=\"14\" rx=\"2\"/><rect class=\"k\" x=\"40\" y=\"30\" width=\"22\" height=\"14\" rx=\"2\"/><rect class=\"s\" x=\"74\" y=\"30\" width=\"22\" height=\"14\" rx=\"2\"/><rect class=\"k\" x=\"74\" y=\"30\" width=\"22\" height=\"14\" rx=\"2\"/><path class=\"k\" d=\"M51 44c0 60 30 50 59 60M85 44c0 30 10 38 25 44\"/><path class=\"s\" d=\"M52 92c-6 9-8 12-8 16a8 8 0 0 0 16 0c0-4-2-7-8-16z\"/><path class=\"k\" d=\"M52 92c-6 9-8 12-8 16a8 8 0 0 0 16 0c0-4-2-7-8-16z\"/><path class=\"s\" d=\"M66 112c-6 9-8 12-8 16a8 8 0 0 0 16 0c0-4-2-7-8-16z\"/><path class=\"k\" d=\"M66 112c-6 9-8 12-8 16a8 8 0 0 0 16 0c0-4-2-7-8-16z\"/><path class=\"s\" d=\"M24 212c16-14 60-12 76-10c20 0 40 2 50 10z\"/><path class=\"k\" d=\"M24 212c16-14 60-12 76-10c20 0 40 2 50 10z\"/><text x=\"28\" y=\"22\">Hot   Cold</text><text x=\"120\" y=\"48\">Fill hoses</text>",
+garagedoor:"<path class=\"k\" d=\"M16 210h288\"/><rect class=\"w\" x=\"50\" y=\"24\" width=\"220\" height=\"186\" rx=\"0\"/><rect class=\"k\" x=\"50\" y=\"24\" width=\"220\" height=\"186\" rx=\"0\"/><rect class=\"bg\" x=\"66\" y=\"40\" width=\"188\" height=\"120\" rx=\"0\"/><rect class=\"k\" x=\"66\" y=\"40\" width=\"188\" height=\"120\" rx=\"0\"/><path class=\"kt\" d=\"M66 70h188M66 100h188M66 130h188\"/><path class=\"k\" d=\"M66 160h188\"/><rect class=\"y\" x=\"68\" y=\"186\" width=\"14\" height=\"14\" rx=\"2\"/><rect class=\"k\" x=\"68\" y=\"186\" width=\"14\" height=\"14\" rx=\"2\"/><rect class=\"y\" x=\"238\" y=\"186\" width=\"14\" height=\"14\" rx=\"2\"/><rect class=\"k\" x=\"238\" y=\"186\" width=\"14\" height=\"14\" rx=\"2\"/><path d=\"M84 193h152\" fill=\"none\" stroke=\"var(--red)\" stroke-width=\"2.5\" stroke-dasharray=\"7 6\"/><rect class=\"s\" x=\"136\" y=\"200\" width=\"48\" height=\"10\" rx=\"0\"/><rect class=\"k\" x=\"136\" y=\"200\" width=\"48\" height=\"10\" rx=\"0\"/><path class=\"k\" d=\"M160 180v-14M154 172l6-8l6 8\"/><text x=\"98\" y=\"184\">Beam</text><text x=\"196\" y=\"184\">Sensor</text>",
+wetbasement:"<path class=\"bg\" d=\"M0 120L176 98V228H0z\"/><path class=\"k\" d=\"M0 120L176 98V228H0z\"/><rect class=\"w\" x=\"176\" y=\"20\" width=\"16\" height=\"190\" rx=\"0\"/><rect class=\"k\" x=\"176\" y=\"20\" width=\"16\" height=\"190\" rx=\"0\"/><rect class=\"w\" x=\"176\" y=\"196\" width=\"144\" height=\"14\" rx=\"0\"/><rect class=\"k\" x=\"176\" y=\"196\" width=\"144\" height=\"14\" rx=\"0\"/><path class=\"k\" d=\"M150 14L192 14V20M192 20h128\"/><path d=\"M168 18v70L60 104\" fill=\"none\" stroke=\"var(--ink)\" stroke-width=\"9\" stroke-linejoin=\"round\"/><path d=\"M168 18v70L60 104\" fill=\"none\" stroke=\"var(--y)\" stroke-width=\"5\" stroke-linejoin=\"round\"/><path class=\"s\" d=\"M24 60c-6 9-8 12-8 16a8 8 0 0 0 16 0c0-4-2-7-8-16z\"/><path class=\"k\" d=\"M24 60c-6 9-8 12-8 16a8 8 0 0 0 16 0c0-4-2-7-8-16z\"/><path class=\"s\" d=\"M70 30c-6 9-8 12-8 16a8 8 0 0 0 16 0c0-4-2-7-8-16z\"/><path class=\"k\" d=\"M70 30c-6 9-8 12-8 16a8 8 0 0 0 16 0c0-4-2-7-8-16z\"/><path class=\"s\" d=\"M118 46c-6 9-8 12-8 16a8 8 0 0 0 16 0c0-4-2-7-8-16z\"/><path class=\"k\" d=\"M118 46c-6 9-8 12-8 16a8 8 0 0 0 16 0c0-4-2-7-8-16z\"/><path class=\"s\" d=\"M200 140c-6 9-8 12-8 16a8 8 0 0 0 16 0c0-4-2-7-8-16z\"/><path class=\"k\" d=\"M200 140c-6 9-8 12-8 16a8 8 0 0 0 16 0c0-4-2-7-8-16z\"/><path class=\"s\" d=\"M200 166c-6 9-8 12-8 16a8 8 0 0 0 16 0c0-4-2-7-8-16z\"/><path class=\"k\" d=\"M200 166c-6 9-8 12-8 16a8 8 0 0 0 16 0c0-4-2-7-8-16z\"/><path class=\"s\" d=\"M196 196c14-12 60-10 84 0z\"/><path class=\"k\" d=\"M196 196c14-12 60-10 84 0z\"/><text x=\"222\" y=\"120\">Basement</text><text x=\"20\" y=\"150\">Downspout ends</text><text x=\"20\" y=\"167\">5 ft or more away</text>",
+radon:"<path class=\"k\" d=\"M16 210h288\"/><path class=\"k\" d=\"M284 16v194\"/><rect class=\"bg\" x=\"284\" y=\"16\" width=\"14\" height=\"194\" rx=\"0\"/><rect class=\"k\" x=\"284\" y=\"16\" width=\"14\" height=\"194\" rx=\"0\"/><rect class=\"y\" x=\"80\" y=\"120\" width=\"130\" height=\"10\" rx=\"2\"/><rect class=\"k\" x=\"80\" y=\"120\" width=\"130\" height=\"10\" rx=\"2\"/><path class=\"k\" d=\"M94 130v80M196 130v80\"/><rect class=\"w\" x=\"124\" y=\"92\" width=\"44\" height=\"28\" rx=\"4\"/><rect class=\"k\" x=\"124\" y=\"92\" width=\"44\" height=\"28\" rx=\"4\"/><path class=\"kt\" d=\"M132 102h28M132 110h20\"/><path class=\"k\" d=\"M50 126v80M44 134l6-8l6 8M44 198l6 8l6-8\"/><text x=\"16\" y=\"112\">20 in or more</text><text x=\"118\" y=\"82\">Test kit</text><text x=\"200\" y=\"34\">Outside wall</text>",
+coalarm:"<path class=\"k\" d=\"M16 210h288\"/><path class=\"w\" d=\"M150 100l70-56l70 56v108H150z\"/><path class=\"k\" d=\"M150 100l70-56l70 56v108H150z\"/><rect class=\"bg\" x=\"202\" y=\"140\" width=\"38\" height=\"68\" rx=\"0\"/><rect class=\"k\" x=\"202\" y=\"140\" width=\"38\" height=\"68\" rx=\"0\"/><circle class=\"y\" cx=\"220\" cy=\"96\" r=\"18\"/><circle class=\"k\" cx=\"220\" cy=\"96\" r=\"18\"/><text x=\"209\" y=\"101\">CO</text><path class=\"k\" d=\"M192 78c-8 10-8 26 0 36M248 78c8 10 8 26 0 36M184 72c-12 14-12 34 0 48M256 72c12 14 12 34 0 48\"/><circle class=\"y\" cx=\"84\" cy=\"118\" r=\"12\"/><circle class=\"k\" cx=\"84\" cy=\"118\" r=\"12\"/><path class=\"k\" d=\"M84 130v40M84 170l-16 34M84 170l18 32M84 142l-20 10M84 142l22 6\"/><path class=\"k\" d=\"M58 100H24M34 92l-10 8l10 8\"/><text x=\"30\" y=\"60\">Everyone out</text><text x=\"30\" y=\"77\">Call 911</text>",
+gassmell:"<path class=\"k\" d=\"M16 210h288\"/><path class=\"w\" d=\"M30 100l70-56l70 56v108H30z\"/><path class=\"k\" d=\"M30 100l70-56l70 56v108H30z\"/><rect class=\"bg\" x=\"82\" y=\"140\" width=\"38\" height=\"68\" rx=\"0\"/><rect class=\"k\" x=\"82\" y=\"140\" width=\"38\" height=\"68\" rx=\"0\"/><path class=\"kt\" d=\"M58 92c10-10-6-18 4-28M84 84c10-10-6-18 4-28\"/><rect class=\"bg\" x=\"134\" y=\"130\" width=\"16\" height=\"24\" rx=\"2\"/><rect class=\"k\" x=\"134\" y=\"130\" width=\"16\" height=\"24\" rx=\"2\"/><path class=\"k\" d=\"M142 136v12\"/><path d=\"M128 128l28 28M156 128l-28 28\" fill=\"none\" stroke=\"var(--red)\" stroke-width=\"6\" stroke-linecap=\"round\"/><circle class=\"y\" cx=\"236\" cy=\"118\" r=\"12\"/><circle class=\"k\" cx=\"236\" cy=\"118\" r=\"12\"/><path class=\"k\" d=\"M236 130v40M236 170l-16 34M236 170l18 32M236 142l-20 10M236 142l22 6\"/><path class=\"k\" d=\"M262 100h34M286 92l10 8l-10 8\"/><text x=\"216\" y=\"72\">Get out</text><text x=\"216\" y=\"89\">Call 911</text><text x=\"24\" y=\"30\">Touch no switches</text>"};
 
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -2425,19 +3220,20 @@ let room=Object.assign({u:'ft',L:12,W:11,H:8,D:1,N:2},store.room||{});
 
 const ico=p=>`<svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
 const CATS=[
-{id:'plumbing',name:'Plumbing',svg:ico('<path d="M12 3c-4 5-6 8-6 11a6 6 0 0 0 12 0c0-3-2-6-6-11z"/>'),ids:['faucet','aerator','loosefaucet','sinkfaucet','shower','showerclean','tubspout','showerdoor','vanity','drain','popup','kitchendrain','ptrap','tubdrain','toilet','fillvalve','toilethandle','toiletclog','weakflush','waxring','loosetoilet','toiletreset','roughin','toiletseat','supplyline','disposal','dishwasher','waterheater','spigot','frozenpipe','sumppump','shutoffmap','caulk']},
-{id:'electrical',name:'Electrical',svg:ico('<path d="M13 2L5 13h6l-1 9 8-11h-6z"/>'),ids:['breaker','shutoffmap','switch','outlet','looseoutlet','dimmer','lightfixture','fanwobble','thermostat','doorbell','undercab','bathfan','smoke','codetector']},
-{id:'construction',name:'Walls, cabinets and carpentry',svg:ico('<path d="M4 20l9-9M10 6l3-3 8 8-3 3-2-2-2 2-4-4 2-2z"/>'),ids:['drywall','bigdrywall','smallholes','nailpop','drywalltape','cornerbead','plaster','texture','ceilingstain','wallanchor','findstud','hollowdoor','door','vanity','cabinet','cabhinge','drawer','cabpull','shelf','floatshelf','closet','baseboard','squeakyfloor','handrail','strippedscrew']},
-{id:'doors',name:'Doors and windows',svg:ico('<rect x="6" y="3" width="12" height="18" rx="1"/><circle cx="15" cy="12" r="1"/>'),ids:['door','doorlatch','doorknob','stucklock','deadbolt','doorstop','hollowdoor','paintdoor','slidingdoor','showerdoor','closetdoor','weatherstrip','stuckwindow','windowcaulk','screen','doorbell','windowmeasure','blinds','curtain']},
+{id:'plumbing',name:'Plumbing',svg:ico('<path d="M12 3c-4 5-6 8-6 11a6 6 0 0 0 12 0c0-3-2-6-6-11z"/>'),ids:['faucet','aerator','loosefaucet','sinkfaucet','shower','showerclean','tubspout','showerdoor','vanity','drain','popup','kitchendrain','ptrap','tubdrain','toilet','fillvalve','toilethandle','toiletclog','weakflush','waxring','loosetoilet','toiletreset','roughin','toiletseat','supplyline','disposal','dishwasher','waterheater','spigot','frozenpipe','sumppump','shutoffmap','caulk','acleak','gasheater','electricheater','heaterleak','dishleak','washerdrain','washerleak']},
+{id:'electrical',name:'Electrical',svg:ico('<path d="M13 2L5 13h6l-1 9 8-11h-6z"/>'),ids:['breaker','shutoffmap','switch','outlet','looseoutlet','dimmer','lightfixture','fanwobble','thermostat','doorbell','undercab','bathfan','smoke','codetector','furnacenoheat','acnotcooling','electricheater','fridgewarm','dryernoheat']},
+{id:'construction',name:'Walls, cabinets and carpentry',svg:ico('<path d="M4 20l9-9M10 6l3-3 8 8-3 3-2-2-2 2-4-4 2-2z"/>'),ids:['drywall','bigdrywall','smallholes','nailpop','drywalltape','cornerbead','plaster','texture','ceilingstain','wallanchor','findstud','hollowdoor','door','vanity','cabinet','cabhinge','drawer','cabpull','shelf','floatshelf','closet','baseboard','squeakyfloor','handrail','strippedscrew','wetbasement']},
+{id:'doors',name:'Doors and windows',svg:ico('<rect x="6" y="3" width="12" height="18" rx="1"/><circle cx="15" cy="12" r="1"/>'),ids:['door','doorlatch','doorknob','stucklock','deadbolt','doorstop','hollowdoor','paintdoor','slidingdoor','showerdoor','closetdoor','weatherstrip','stuckwindow','windowcaulk','screen','doorbell','windowmeasure','blinds','curtain','garagedoor']},
 {id:'floors',name:'Floors and trim',svg:ico('<rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 10h18M3 15h18M10 5v5M15 10v5M8 15v4"/>'),ids:['lvp','flooringqty','tileqty','rugsize','measure','squeakyfloor','floorscratch','floortile','laminategap','transition','vinyltile','carpetpatch','baseboard','quarterround','painttrim','grout']},
 {id:'decorating',name:'Painting and decorating',svg:ico('<rect x="4" y="3" width="14" height="6" rx="1"/><path d="M18 6h2v5h-8v3"/><rect x="10" y="14" width="4" height="7" rx="1"/>'),ids:['paint','touchup','painttrim','paintceiling','paintdoor','peelingpaint','smallholes','texture','ceilingstain','wallpaper','peelstick','backsplash','cabpull','grout','picture','gallery','mountheight','curtain','blinds','windowmeasure','rugsize']},
-{id:'upkeep',name:'Home upkeep',svg:ico('<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/>'),ids:['filter','smoke','codetector','gutter','dryervent','dishwasher','dishclean','washer','fridgecoils','fridgefilter','rangehood','bathfan','sumppump','waterheater','spigot','frozenpipe','weatherstrip','windowcaulk','caulk','grout','mildew','showerclean','aerator','peelingpaint','furnitureanchor','shutoffmap','appliancefit']},
+{id:'upkeep',name:'Home upkeep',svg:ico('<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/>'),ids:['filter','smoke','codetector','gutter','dryervent','dishwasher','dishclean','washer','fridgecoils','fridgefilter','rangehood','bathfan','sumppump','waterheater','spigot','frozenpipe','weatherstrip','windowcaulk','caulk','grout','mildew','showerclean','aerator','peelingpaint','furnitureanchor','shutoffmap','appliancefit','furnacenoheat','acnotcooling','acleak','fridgewarm','dishleak','dryernoheat','washerdrain','washerleak','garagedoor','wetbasement','radon','coalarm','gassmell']},
 {id:'mounting',name:'Shelves and mounting',svg:ico('<path d="M3 9h18M3 17h18"/><path d="M6 9l3 4M18 17l-3 4"/>'),ids:['findstud','mountheight','shelf','floatshelf','closet','towelbar','tvmount','cabinet','pegboard','bikehook','furnitureanchor','picture','gallery','wallanchor','curtain','blinds']},
-{id:'measuring',name:'Measuring and planning',svg:ico('<rect x="2" y="8" width="20" height="8" rx="1"/><path d="M6 8v3M10 8v4M14 8v3M18 8v4"/>'),ids:['measure','flooringqty','tileqty','findstud','mountheight','windowmeasure','appliancefit','furniturefit','rugsize','roughin','shutoffmap']}];
+{id:'measuring',name:'Measuring and planning',svg:ico('<rect x="2" y="8" width="20" height="8" rx="1"/><path d="M6 8v3M10 8v4M14 8v3M18 8v4"/>'),ids:['measure','flooringqty','tileqty','findstud','mountheight','windowmeasure','appliancefit','furniturefit','rugsize','roughin','shutoffmap','radon']}];
 const ALL={id:'all',name:'All jobs',svg:ico('<circle cx="10" cy="10" r="6.5"/><path d="M15 15l6 6"/>'),ids:G.map(g=>g.id)};
 let view='ask';
 const EX={all:['The kitchen tap keeps dripping','There’s a hole in my wall','Half my outlets have no power','How much paint for my bedroom?'],plumbing:['The kitchen tap keeps dripping','The kitchen sink is clogged','The toilet is clogged','Water under the toilet','Low water pressure in the bathroom sink','My outdoor faucet drips'],electrical:['Half my outlets have no power','Replace a cracked outlet','The outlet is loose in the wall','My ceiling fan wobbles','Install a smart thermostat','Put in a video doorbell'],construction:['There’s a hole in my wall','Fill nail holes before I move out','The drywall tape is peeling','Water stain on the ceiling','The stair railing is loose','Someone punched a hole in the door'],doors:['The front door is drafty','The door won’t latch','The key is hard to turn','The window is painted shut','The patio door is hard to slide'],floors:['The floor squeaks','There are gaps in my laminate floor','Put in quarter round','A vinyl tile is lifting','Burn mark on the carpet','Scratches on the hardwood floor'],decorating:['Repaint my walls','Paint the baseboards','Put up peel-and-stick wallpaper','The paint is peeling in the bathroom','Touch up scuffs on the wall','Take down old wallpaper'],upkeep:['The smoke alarm keeps chirping','The dishwasher smells','Mildew in the shower','The washing machine smells','Test the sump pump'],mounting:['Install floating shelves','Hang a gallery wall','Anchor a dresser to the wall','Hang my bike in the garage','Mount my TV on the wall','Put a rod and shelf in my closet'],measuring:['How much paint for my bedroom?','Where are the studs in my wall?','How high should I hang my TV?','Will my new couch fit through the door?','How much flooring do I need?','What size rug for my living room?']};
 const FAQ={
+heaterleak:[["Can I plug the relief valve pipe to stop the drip?", "No. The valve keeps the tank from bursting. Lower the temperature, and if it still drips have the valve replaced."]],
 drywall:[["Can I patch drywall without a patch kit?","For holes smaller than a nail or screw, yes: spackle alone fills them. Anything bigger than about half an inch needs something behind the filler, like a mesh patch or a piece of scrap drywall, or the compound will crack and fall in."],["How long does drywall patch take to dry before painting?","Lightweight spackle can be dry in 30 minutes to an hour. Joint compound needs several hours per coat, often overnight. If it’s still cool or darker than the wall around it, wait longer before sanding and painting."],["Why can I still see the patch after painting?","Usually the patch wasn’t feathered out wide enough, or it wasn’t primed. Sand the edges so they blend into the wall, prime the patch, then paint the whole wall section rather than just the spot."]],
 faucet:[["Why does my faucet keep dripping after I turn it off?","A worn washer, O-ring or cartridge inside the handle can no longer seal, so water slips past. Replacing that one part fixes most drips."],["How do I know which cartridge my faucet needs?","Take the old one with you to the hardware store and match it, or look up the faucet brand and model. Brands are usually printed on the faucet or handle."],["Is a dripping faucet worth fixing?","Yes. A drip of one drop a second wastes thousands of gallons a year, and the part to fix it usually costs under $20."]],
 measure:[["How do I calculate the square footage of a room?","Multiply the length by the width in feet. A 12 by 11 foot room is 132 square feet. For an L-shaped room, split it into rectangles and add them together."],["How much extra flooring or paint should I buy?","Add about 10 percent to your flooring measurement for cuts and waste, or 15 percent for diagonal layouts. For paint, one gallon covers roughly 350 to 400 square feet per coat."],["Do I subtract doors and windows when measuring for paint?","Yes, for an accurate count. A standard door is about 20 square feet and a window about 15. The calculator in this guide does this for you."]],
@@ -2576,11 +3372,14 @@ const same=(a,b)=>a===b||(Math.min(a.length,b.length)>=4&&(a.startsWith(b)||b.st
 const GEN=new Set(words('install installing replace replacing fix fixing repair repairing put hang hanging new change swap mount mounting upgrade broken broke up add remove make set redo build do diy job work'));
 const known=w=>G.some(g=>{const ix=IDX[g.id];return [...ix.n,...ix.k,...ix.b].some(x=>same(w,x))});
 let unknown=[];
+// Phrases that name one job, though a single word in them is common or ignored (garage and basement are places)
+const PHRASES=[[/garage door|garage.*opener/,'garagedoor'],[/(water|wet|damp|flood|leak).*basement|basement.*(water|wet|damp|flood|leak)/,'wetbasement'],[/(fridge|refrigerator|freezer).*(warm|not? (cool|cold))/,'fridgewarm']];
 function rank(q,cid){
   const PL=(q.toLowerCase().match(/\b(kitchen|bathroom|tub|shower)\b/g)||[]);
   const qs=words(q),c=[ALL,...CATS].find(x=>x.id===cid);unknown=[];if(!qs.length)return [];
   const core=qs.filter(w=>!GEN.has(w));unknown=core.filter(w=>!known(w));
-  const res=G.map(g=>{const ix=IDX[g.id];let sc=0,hitCore=0;for(const w of qs){const v=ix.n.some(x=>same(w,x))?3:ix.k.some(x=>same(w,x))?2:ix.b.some(x=>same(w,x))?1:0;sc+=v;if(v&&!GEN.has(w))hitCore++}if(sc&&c&&cid!=='all'&&c.ids.includes(g.id))sc+=1;if(sc)for(const p of PL)if((g.name+' '+g.kw).toLowerCase().includes(p))sc+=.5;return {g,sc,hitCore}}).filter(r=>r.sc>=2&&(!core.length||r.hitCore>0)).sort((a,b)=>b.sc-a.sc).slice(0,4);
+  const hot=PHRASES.filter(x=>x[0].test(q.toLowerCase().replace(/[’']/g,''))).map(x=>x[1]);
+  const res=G.map(g=>{const ix=IDX[g.id];let sc=hot.includes(g.id)?4:0,hitCore=sc?1:0;for(const w of qs){const v=ix.n.some(x=>same(w,x))?3:ix.k.some(x=>same(w,x))?2:ix.b.some(x=>same(w,x))?1:0;sc+=v;if(v&&!GEN.has(w))hitCore++}if(sc&&c&&cid!=='all'&&c.ids.includes(g.id))sc+=1;if(sc)for(const p of PL)if((g.name+' '+g.kw).toLowerCase().includes(p))sc+=.5;return {g,sc,hitCore}}).filter(r=>r.sc>=2&&(!core.length||r.hitCore>0)).sort((a,b)=>b.sc-a.sc).slice(0,4);
   if(res.length&&res[0].hitCore<core.length&&!unknown.length)unknown=['partial'];
   return res;
 }
@@ -2606,8 +3405,8 @@ const AUTH_ON=!!(SUPA_URL&&SUPA_KEY)&&!/(^|\.)(claude\.ai|claudeusercontent\.com
 const PHOTO_ON=AUTH_ON&&false;
 const FORM_KEY='54e03cfe-575e-45d6-a857-7febef03e3bf'; // Web3Forms access key: applications are emailed to the address it was created with
 const plural=t=>t==='handyman'?'handymen':t+'s';
-const TRADES=['plumber','electrician','handyman','painter','HVAC technician','carpenter','drywall contractor','flooring installer','appliance repair technician','general contractor'];
-const TRADE={faucet:'plumber',sinkfaucet:'plumber',shower:'plumber',drain:'plumber',toilet:'plumber',toiletseat:'plumber',caulk:'plumber',vanity:'plumber',breaker:'electrician',switch:'electrician',smoke:'electrician',paint:'painter',filter:'HVAC technician',drywall:'drywall contractor',cabinet:'carpenter',measure:'general contractor',disposal:'plumber',toiletclog:'plumber',tubdrain:'plumber',waxring:'plumber',toiletreset:'plumber',supplyline:'plumber',kitchendrain:'plumber',waterheater:'plumber',outlet:'electrician',lightfixture:'electrician',dimmer:'electrician',fanwobble:'electrician',codetector:'electrician',nailpop:'drywall contractor',baseboard:'carpenter',squeakyfloor:'carpenter',lvp:'flooring installer',wallpaper:'painter',dishwasher:'appliance repair technician',fillvalve:'plumber',toilethandle:'plumber',aerator:'plumber',ptrap:'plumber',popup:'plumber',spigot:'plumber',frozenpipe:'plumber',sumppump:'plumber',thermostat:'HVAC technician',doorbell:'electrician',undercab:'electrician',bathfan:'electrician',touchup:'painter',floorscratch:'flooring installer',floortile:'flooring installer',fridgecoils:'appliance repair technician',fridgefilter:'appliance repair technician',washer:'appliance repair technician',rangehood:'appliance repair technician',smallholes:'drywall contractor',bigdrywall:'drywall contractor',drywalltape:'drywall contractor',cornerbead:'drywall contractor',plaster:'drywall contractor',texture:'drywall contractor',ceilingstain:'painter',loosetoilet:'plumber',tubspout:'plumber',showerdoor:'handyman',loosefaucet:'plumber',showerclean:'plumber',weakflush:'plumber',looseoutlet:'electrician',dishclean:'appliance repair technician',findstud:'handyman',mountheight:'handyman',windowmeasure:'handyman',flooringqty:'flooring installer',tileqty:'flooring installer',appliancefit:'appliance repair technician',furniturefit:'handyman',rugsize:'flooring installer',roughin:'plumber',shutoffmap:'plumber',painttrim:'painter',paintceiling:'painter',paintdoor:'painter',peelstick:'painter',peelingpaint:'painter',quarterround:'carpenter',transition:'flooring installer',carpetpatch:'flooring installer',vinyltile:'flooring installer',laminategap:'flooring installer',floatshelf:'handyman',gallery:'handyman',pegboard:'handyman',bikehook:'handyman',furnitureanchor:'handyman'};
+const TRADES=['plumber','electrician','handyman','painter','HVAC technician','carpenter','drywall contractor','flooring installer','appliance repair technician','garage door technician','general contractor'];
+const TRADE={furnacenoheat:'HVAC technician',acnotcooling:'HVAC technician',acleak:'HVAC technician',gasheater:'plumber',electricheater:'plumber',heaterleak:'plumber',fridgewarm:'appliance repair technician',dishleak:'appliance repair technician',dryernoheat:'appliance repair technician',washerdrain:'appliance repair technician',washerleak:'appliance repair technician',garagedoor:'garage door technician',wetbasement:'general contractor',radon:'general contractor',coalarm:'HVAC technician',gassmell:'HVAC technician',faucet:'plumber',sinkfaucet:'plumber',shower:'plumber',drain:'plumber',toilet:'plumber',toiletseat:'plumber',caulk:'plumber',vanity:'plumber',breaker:'electrician',switch:'electrician',smoke:'electrician',paint:'painter',filter:'HVAC technician',drywall:'drywall contractor',cabinet:'carpenter',measure:'general contractor',disposal:'plumber',toiletclog:'plumber',tubdrain:'plumber',waxring:'plumber',toiletreset:'plumber',supplyline:'plumber',kitchendrain:'plumber',waterheater:'plumber',outlet:'electrician',lightfixture:'electrician',dimmer:'electrician',fanwobble:'electrician',codetector:'electrician',nailpop:'drywall contractor',baseboard:'carpenter',squeakyfloor:'carpenter',lvp:'flooring installer',wallpaper:'painter',dishwasher:'appliance repair technician',fillvalve:'plumber',toilethandle:'plumber',aerator:'plumber',ptrap:'plumber',popup:'plumber',spigot:'plumber',frozenpipe:'plumber',sumppump:'plumber',thermostat:'HVAC technician',doorbell:'electrician',undercab:'electrician',bathfan:'electrician',touchup:'painter',floorscratch:'flooring installer',floortile:'flooring installer',fridgecoils:'appliance repair technician',fridgefilter:'appliance repair technician',washer:'appliance repair technician',rangehood:'appliance repair technician',smallholes:'drywall contractor',bigdrywall:'drywall contractor',drywalltape:'drywall contractor',cornerbead:'drywall contractor',plaster:'drywall contractor',texture:'drywall contractor',ceilingstain:'painter',loosetoilet:'plumber',tubspout:'plumber',showerdoor:'handyman',loosefaucet:'plumber',showerclean:'plumber',weakflush:'plumber',looseoutlet:'electrician',dishclean:'appliance repair technician',findstud:'handyman',mountheight:'handyman',windowmeasure:'handyman',flooringqty:'flooring installer',tileqty:'flooring installer',appliancefit:'appliance repair technician',furniturefit:'handyman',rugsize:'flooring installer',roughin:'plumber',shutoffmap:'plumber',painttrim:'painter',paintceiling:'painter',paintdoor:'painter',peelstick:'painter',peelingpaint:'painter',quarterround:'carpenter',transition:'flooring installer',carpetpatch:'flooring installer',vinyltile:'flooring installer',laminategap:'flooring installer',floatshelf:'handyman',gallery:'handyman',pegboard:'handyman',bikehook:'handyman',furnitureanchor:'handyman'};
 const CONTACT_EMAIL='fixitbenchchi@gmail.com'; // public contact address for privacy and terms questions
 const contactHTML=()=>CONTACT_EMAIL?`email us at <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>`:'contact us at the email address we’ll post on this page soon';
 const UPDATED='December 24, 2026';
@@ -2744,6 +3543,7 @@ function quoteHTML(g){
 }
 // Longer guides: g.pre, g.post and g.end hold sections as small blocks, drawn before the steps, after them and at the end.
 // h heading, sh subheading, p text, ul / ol lists, table (with optional head), stop list, note, fig (a file in /figures/), tools checklist.
+// A step can also have after: blocks drawn below it. Emergency guides set urgent:true: a plain numbered list to act on, no progress, quotes or ads, always free.
 // In text: **bold**, *italic*, [[guide-id]] links to a guide, [words](https://...) links out.
 const rich=t=>esc(t).replace(/\[\[(\w+)\]\]/g,(m,id)=>{const g=G.find(x=>x.id===id);return g?`<a href="${gurl(id)}" data-go="${id}">${esc(g.name)}</a>`:m}).replace(/\[([^\]]+)\]\((https:[^)\s]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\*(.+?)\*/g,'<i>$1</i>');
 const richList=(k,a)=>`<${k}>${a.map(x=>`<li>${rich(x)}</li>`).join('')}</${k}>`;
@@ -2782,22 +3582,22 @@ function guideHTML(g,s){
   const pic=g.id==='measure'?`<div class="fig" id="plan"><svg aria-label="Floor plan of your room"></svg></div>`:`<div class="fig"><svg viewBox="0 0 320 228" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Drawing: ${esc(howTo(g.name))}">${ART[g.id]}</svg></div>`;
   const side=g.id==='measure'?calcHTML():toolsHTML(g,s);
   const cats=CATS.filter(c=>c.ids.includes(g.id)),cat=cats.find(c=>c.id===HOME_CAT[g.id])||cats[0],rel=cat?cat.ids.filter(i=>i!==g.id):[],also=cats.filter(c=>c!==cat);
-  const long=!!g.pre,steps=`<div class="tape"><div class="blade" aria-hidden="true"><i style="width:${pct}%"></i></div><output>${done.size} of ${g.steps.length} steps</output>${done.size?'<button class="reset" id="rs">Start over</button>':''}</div>
-  <ol class="steps">${g.steps.map((x,i)=>`${x.card?`<li class="cardh"><h3>${esc(x.card.h)}</h3><p>${esc(x.card.m)}</p>${x.card.p?`<p>${rich(x.card.p)}</p>`:''}</li>`:''}<li class="step${done.has(i)?' done':''}${i===next?' now':''}"><button data-i="${i}" aria-pressed="${done.has(i)}" aria-label="Mark step ${nos[i]} ${done.has(i)?'not done':'done'}">${done.has(i)?'✓':nos[i]}</button><div><h4>${esc(x.t)}</h4><p>${esc(x.d)}</p>${x.tip?`<div class="note"><b>Tip:</b> ${esc(x.tip)}</div>`:''}${x.w?`<div class="note w"><b>Safety:</b> ${esc(x.w)}</div>`:''}${x.why?`<p class="sx"><b>Why:</b> ${esc(x.why)}</p>`:''}${x.ok?`<p class="sx"><b>Looks right when:</b> ${esc(x.ok)}</p>`:''}${stepPic(g,i)}</div></li>${x.check?`<li class="cardc"><b>Check before you go on:</b> ${esc(x.check)}</li>`:''}`).join('')}</ol>
+  const long=!!g.pre,steps=g.urgent?`<ol class="now">${g.steps.map(x=>`<li><p><b>${esc(x.t)}</b>${esc(x.d.slice(x.t.length))}</p></li>`).join('')}</ol>${g.steps.map(x=>(x.after||[]).map(b=>blockHTML(b,g,s)).join('')).join('')}`:`<div class="tape"><div class="blade" aria-hidden="true"><i style="width:${pct}%"></i></div><output>${done.size} of ${g.steps.length} steps</output>${done.size?'<button class="reset" id="rs">Start over</button>':''}</div>
+  <ol class="steps">${g.steps.map((x,i)=>`${x.card?`<li class="cardh"><h3>${esc(x.card.h)}</h3><p>${esc(x.card.m)}</p>${x.card.p?`<p>${rich(x.card.p)}</p>`:''}${x.card.fig?blockHTML(x.card.fig,g,s):''}</li>`:''}<li class="step${done.has(i)?' done':''}${i===next?' now':''}"><button data-i="${i}" aria-pressed="${done.has(i)}" aria-label="Mark step ${nos[i]} ${done.has(i)?'not done':'done'}">${done.has(i)?'✓':nos[i]}</button><div><h4>${esc(x.t)}</h4><p>${esc(x.d)}</p>${x.tip?`<div class="note"><b>Tip:</b> ${esc(x.tip)}</div>`:''}${x.w?`<div class="note w"><b>Safety:</b> ${esc(x.w)}</div>`:''}${x.why?`<p class="sx"><b>Why:</b> ${esc(x.why)}</p>`:''}${x.ok?`<p class="sx"><b>Looks right when:</b> ${esc(x.ok)}</p>`:''}${stepPic(g,i)}</div></li>${x.check?`<li class="cardc"><b>Check before you go on:</b> ${esc(x.check)}</li>`:''}${x.after?`<li class="carda">${x.after.map(b=>blockHTML(b,g,s)).join('')}</li>`:''}`).join('')}</ol>
   ${next===-1?'<p class="note"><b>All done.</b> Clean up, put the tools away, and enjoy the fix.</p>':''}`;
   return `${long?'<div class="long">':''}
   <button class="back" data-back>‹ Back to search</button>
   <div class="top"><div><h1>${esc(howTo(g.name))}</h1><p>${esc(g.sum)}</p></div>
   ${g.pre?'':`<div class="facts"><div class="fact"><small>Time</small><b>${esc(g.time)}</b></div><div class="fact"><small>Skill</small><b>${esc(g.lvl)}</b></div><div class="fact"><small>Cost</small><b>${esc(g.cost)}</b></div></div>`}</div>
   <div class="sharerow"><button type="button" class="share" data-share><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7.5 7.5L12 3l4.5 4.5M5 12v8h14v-8"/></svg><span>Share this guide</span></button></div>
-  <p class="aff">We may earn a commission from links on this page.</p>
+  ${g.urgent?'':'<p class="aff">We may earn a commission from links on this page.</p>'}
   ${BUY[g.id]?buyHTML(BUY[g.id]):''}
   ${long?`<div class="glay">${tocHTML(g)}<div>${sections(g.pre,g,s,0,steps)}`:`<div class="hero">${pic}${side}</div>
   ${g.id==='measure'?toolsHTML(g,s):''}
   ${steps}`}
   ${long?sections(g.post,g,s,g.pre.filter(b=>b.h).length):''}
-  ${quoteHTML(g)}
-  <div class="pro"><h3>Call a pro if</h3><ul>${g.pro.map(p=>`<li>${esc(p)}</li>`).join('')}</ul><div class="probtns">${QUOTE_FORM?`<button type="button" class="findpro" data-quote>Get a free quote ›</button><a class="becomepro" href="${prourl(g.id)}">Find a pro near you</a>`:`<a class="findpro" href="${prourl(g.id)}">Find a pro near you ›</a>`}<a class="becomepro" href="${partnerurl}">Become a pro with us</a></div></div>
+  ${g.urgent?'':`${quoteHTML(g)}
+  <div class="pro"><h3>Call a pro if</h3><ul>${g.pro.map(p=>`<li>${esc(p)}</li>`).join('')}</ul><div class="probtns">${QUOTE_FORM?`<button type="button" class="findpro" data-quote>Get a free quote ›</button><a class="becomepro" href="${prourl(g.id)}">Find a pro near you</a>`:`<a class="findpro" href="${prourl(g.id)}">Find a pro near you ›</a>`}<a class="becomepro" href="${partnerurl}">Become a pro with us</a></div></div>`}
   ${FAQ[g.id]?faqHTML(FAQ[g.id]):''}
   ${blocks(g.end,g,s)}
   <p class="disc">This guide is general information, not professional advice. You’re responsible for working safely and following local codes and permit rules. <a href="${PATHS?'/disclaimer/':'#disclaimer'}">Read the safety and liability disclaimer</a>.</p>
@@ -2806,7 +3606,7 @@ function guideHTML(g,s){
 }
 
 // A guide's main category, where it's listed in more than one and the main one isn't the first
-const HOME_CAT={painttrim:'decorating',paintdoor:'decorating',floatshelf:'mounting',gallery:'mounting',furnitureanchor:'mounting',shutoffmap:'upkeep',smoke:'upkeep',codetector:'upkeep',dishwasher:'upkeep',sumppump:'upkeep',measure:'measuring',findstud:'mounting',shelf:'mounting',closet:'mounting',squeakyfloor:'floors',mountheight:'mounting'};
+const HOME_CAT={furnacenoheat:'upkeep',acnotcooling:'upkeep',acleak:'upkeep',fridgewarm:'upkeep',dishleak:'upkeep',dryernoheat:'upkeep',washerdrain:'upkeep',washerleak:'upkeep',garagedoor:'doors',wetbasement:'upkeep',radon:'upkeep',painttrim:'decorating',paintdoor:'decorating',floatshelf:'mounting',gallery:'mounting',furnitureanchor:'mounting',shutoffmap:'upkeep',smoke:'upkeep',codetector:'upkeep',dishwasher:'upkeep',sumppump:'upkeep',measure:'measuring',findstud:'mounting',shelf:'mounting',closet:'mounting',squeakyfloor:'floors',mountheight:'mounting'};
 function faqHTML(f){return `<section class="faq" aria-label="Common questions"><h3>Common questions</h3>${f.map(([q,a])=>`<details class="qa"><summary><h4>${esc(q)}</h4><span class="arr" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span></summary><p>${esc(a)}</p></details>`).join('')}</section>`}
 function buyHTML(b){return `<section class="buy" aria-label="Buy before you start"><div class="bh"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h3l2.5 11h10l2-8H7.2"/><circle cx="10" cy="19.5" r="1.5"/><circle cx="17" cy="19.5" r="1.5"/></svg><h3>Buy before you start</h3></div><p>This job needs parts you’ll have to buy first.</p><ul>${b.items.map(i=>`<li>${esc(i)}</li>`).join('')}</ul>${b.note?`<p class="bn"><b>Before you shop:</b> ${esc(b.note)}</p>`:''}</section>`}
 function toolsHTML(g,s){const li=(t,i)=>`<li><label><input type="checkbox" data-t="${i}"${s.t.includes(i)?' checked':''}><span>${esc(t)}</span></label></li>`,all=g.tools.map(li);
@@ -2855,10 +3655,12 @@ function weekPass(id){const m=store.member;return !!(m&&m.plan==='week'&&m.guide
 function monthKey(){const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)}
 function freeList(){if(!store.free||store.free.m!==monthKey()){store.free={m:monthKey(),ids:[]};save()}return store.free.ids}
 function guideFree(id){const i=freeList().indexOf(id);return i>-1&&i<MEM_FREE}
-function hasAccess(id){return guideFree(id)||isMember()||weekPass(id)}
+// Emergency guides are never locked and don't use up a free guide
+const urgent=id=>!!(G.find(g=>g.id===id)||{}).urgent;
+function hasAccess(id){return urgent(id)||guideFree(id)||isMember()||weekPass(id)}
 function memCheck(g){
   const seen=freeList();
-  if(!seen.includes(g.id)){seen.push(g.id);save()}
+  if(!g.urgent&&!seen.includes(g.id)){seen.push(g.id);save()}
   memLock(!hasAccess(g.id),g);
 }
 function memLock(on,g){
@@ -3095,8 +3897,8 @@ function fromQ(){if(qDone)return;qDone=true;try{const q=new URLSearchParams(loca
 // ---- Repair helper: a chat that answers from the guides on this site. It runs entirely in the browser; nothing typed is sent anywhere. ----
 var CH={g:null,si:-1,open:false};
 const CH_EMERG=[
-  [/smell(s|ing)? (of |like )?gas|gas (smell|leak)|rotten eggs?/,'If you smell gas, don’t flip switches or light anything. Leave the house now and call your gas company or 911 from outside.',1],
-  [/carbon monoxide|\bco (alarm|detector)/,'If a carbon monoxide alarm is going off, get everyone outside into fresh air and call 911 or the fire department.',1],
+  [/smell(s|ing)? (of |like )?gas|gas (smell|leak)|rotten eggs?/,'If you smell gas, don’t flip switches or light anything. Leave the house now and call your gas company or 911 from outside.','gassmell'],
+  [/carbon monoxide|\bco (alarm|detector)/,'If a carbon monoxide alarm is going off, get everyone outside into fresh air and call 911 or the fire department.','coalarm'],
   [/spark|burning smell|smells? (like )?burning|scorch|melted|smoke (is )?coming|(outlet|switch|plug|cord|wire|breaker|panel)s? (is |are |feels? |gets? )?(hot|buzz)|got (a )?shock|shocked me/,'Sparks, scorch marks, a hot or buzzing outlet or a burning smell can mean a fire risk. Turn that circuit off at the breaker panel and call an electrician. If you see smoke or flames, get out and call 911.'],
   [/flood|burst|gushing|spraying|pouring (out|water|from|everywhere)|water everywhere/,'If water is pouring out, shut off the main water valve first. It’s usually where the water line comes into the house, near the water meter or water heater.']
 ];
@@ -3161,7 +3963,7 @@ function chAnswer(raw){
   if(/\b(list|all|which|what) (of )?(your )?(guides|jobs)|what (guides|jobs) (do you have|are there)|categor/.test(q))return `<p>We have ${G.length} guides in these categories. Pick one to see its jobs:</p><div class="chips">${CATS.map(c=>`<button type="button" class="chip" data-ccat="${c.id}">${esc(c.name)}</button>`).join('')}</div>`;
   const intent=(CH_INT.find(([,re])=>re.test(q))||[])[0];
   const core=nw.filter(w=>!CHW.has(w)).join(' ');
-  if(em&&em[2])return out+`<p>Once everyone is safe, the utility or a pro needs to handle it. Our guides aren’t for this one.</p>`;
+  if(em&&em[2])return out+'<p>This guide has the steps, and what to do once everyone is safe:</p>'+chCard(G.find(x=>x.id===em[2]));
   const r=core?rank(intent?core:q,'all'):[];
   let g=null,alts=[];
   const stay=CH.g&&chPassage(CH.g,raw),mine=CH.g&&r.find(x=>x.g===CH.g);
@@ -3173,6 +3975,7 @@ function chAnswer(raw){
   const isNew=g!==CH.g;if(isNew)CH.si=-1;CH.g=g;
   const p=intent&&intent!=='level'&&intent!=='pro'?null:chPassage(g,raw,!isNew);
   if(isNew)out+=`<p>${alts.length?'This guide looks like the best fit:':'Here’s the guide for that:'}</p>`+chCard(g);
+  if(g.urgent)return isNew?out:out+chCard(g);
   const trade=TRADE[g.id]||'handyman',b=BUY[g.id];
   if(intent==='step'){
     const m=q.match(/step\s*#?\s*(\d+)/),n=g.steps.length;

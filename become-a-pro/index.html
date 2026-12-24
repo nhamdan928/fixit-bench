@@ -423,7 +423,7 @@ button.req{font:800 16px Archivo,system-ui,sans-serif;cursor:pointer}button.req:
     <p id="signsub"></p>
     <form id="signform" novalidate><div id="signnamew"><label class="pick" for="signname">Name (optional)</label><input class="mfield" id="signname" type="text" autocomplete="name" maxlength="60"></div><label class="pick" for="signemail">Email</label><input class="mfield" id="signemail" type="email" autocomplete="email" maxlength="254" required><div class="ma"><button class="mbtn y" type="submit" id="signgo">Create account</button></div>
       <p class="mfine" id="signlegal">By creating an account you agree to our <a href="/terms/" target="_blank" rel="noopener">Terms</a> and <a href="/privacy/" target="_blank" rel="noopener">Privacy policy</a>.</p></form>
-    <form id="codeform" hidden novalidate><p id="signsent"></p><label class="pick" for="signcode">Or type the 6-digit code from the email</label><input class="mfield" id="signcode" inputmode="numeric" autocomplete="one-time-code" maxlength="10"><div class="ma"><button class="mbtn y" type="submit" id="codego">Sign in</button><button class="mbtn" type="button" id="signagain">Use another email</button></div></form>
+    <form id="codeform" hidden novalidate><p id="signsent"></p><label class="pick" for="signcode">Or type the code from the email</label><input class="mfield" id="signcode" inputmode="numeric" autocomplete="one-time-code" maxlength="10"><div class="ma"><button class="mbtn y" type="submit" id="codego">Sign in</button><button class="mbtn" type="button" id="signagain">Use another email</button></div></form>
     <p class="mfine" id="signmsg" role="status"></p>
     <p class="mfine" id="signswap"></p>
     <p class="mfine mback"><a href="#" id="signback">Back</a></p>
@@ -2419,7 +2419,7 @@ const partnerurl=PATHS?'/become-a-pro/':'#become-pro';
 const PAY_LINKS={week:'',month:'',year:''};
 // Supabase project for accounts (sign-up, sign-in) and cross-device memberships.
 // Leave both empty to keep accounts hidden. The anon (publishable) key is meant to be public.
-const SUPA_URL='',SUPA_KEY='';
+const SUPA_URL='https://dizgelkhssersoxasmoo.supabase.co',SUPA_KEY='sb_publishable_qNAbzTKJWsJrEOyD0yVZ5g_m1ZY35Rn';
 // Accounts can't work inside the claude.ai copy of this page, so they stay hidden there.
 const AUTH_ON=!!(SUPA_URL&&SUPA_KEY)&&!/(^|\.)(claude\.ai|claudeusercontent\.com)$/.test(location.hostname||'');
 // Faisal's photo checks. Turn on only after the "diagnose" server function is deployed.
@@ -2740,7 +2740,7 @@ function memPanel(id){
 function signSet(mode){
   signMode=mode;const up=mode==='up';
   $('#signh').textContent=up?'Create your account':'Sign in';
-  $('#signsub').textContent=up?'It’s free, and there’s no password to remember. Buy a plan with the same email and it works on every device you sign in on.':'We’ll email you a sign-in link and a 6-digit code. No password needed.';
+  $('#signsub').textContent=up?'It’s free, and there’s no password to remember. Buy a plan with the same email and it works on every device you sign in on.':'We’ll email you a sign-in link and a code. No password needed.';
   $('#signnamew').hidden=!up;$('#signlegal').hidden=!up;
   $('#signgo').textContent=up?'Create account':'Email me a sign-in link';$('#codego').textContent=up?'Finish sign-up':'Sign in';
   $('#signswap').innerHTML=up?'Already have an account? <a href="#" data-signin>Sign in</a>':'New here? <a href="#" data-signup>Create an account</a>';
@@ -2806,7 +2806,7 @@ if(AUTH_ON){
   });
   $('#codeform').addEventListener('submit',async e=>{
     e.preventDefault();const code=$('#signcode').value.replace(/\D/g,''),msg=$('#signmsg'),b=e.target.querySelector('button');
-    if(code.length<6){msg.textContent='Enter the 6-digit code from the email.';return}
+    if(code.length<6){msg.textContent='Enter the full code from the email.';return}
     b.disabled=true;msg.textContent='Checking…';
     try{const r=await supa('/auth/v1/verify',{method:'POST',body:JSON.stringify({type:'email',email:store.signEmail,token:code})});
       if(r.ok&&r.j.access_token){authSet(r.j);signDone(signMode==='up')}else msg.textContent='That code didn’t work. It may have expired; ask for a new one.';

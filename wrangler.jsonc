@@ -1,0 +1,7 @@
+{
+  // Cloudflare settings. Same values Wrangler fills in for the main site; branch previews fail without this file.
+  "name": "fixit-bench",
+  "compatibility_date": "2026-12-17",
+  "observability": { "enabled": true },
+  "assets": { "directory": "." }
+}

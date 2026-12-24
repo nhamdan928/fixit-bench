@@ -55,7 +55,7 @@ El.prototype.querySelector = function(){ return new El(); };
 El.prototype.querySelectorAll = function(){ return []; };
 El.prototype.focus = function(){}; El.prototype.scrollIntoView = function(){};
 var document = { querySelector: function(q){ if (q.indexOf('fixit-root') >= 0) return {content: SITE}; return new El(); },
-                 querySelectorAll: function(){ return []; } };
+                 querySelectorAll: function(){ return []; }, addEventListener: function(){} };
 var window = this; window.addEventListener = function(){};
 var location = { origin: SITE, hash: '', pathname: '/', search: '', href: SITE + '/', replace: function(){} };
 var history = { replaceState: function(){} };

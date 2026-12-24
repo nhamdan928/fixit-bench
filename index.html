@@ -295,7 +295,10 @@ svg text{fill:var(--ink);font:600 14px Archivo,system-ui,sans-serif;paint-order:
 .chatin .chatcam{width:46px;background:var(--bg);color:var(--ink);border-color:var(--ink);display:grid;place-items:center}.chatcam svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
 .cm img.cphoto{display:block;max-width:160px;max-height:160px;border-radius:8px;margin-bottom:4px}
 .cm .cwarn{background:#fde2df;color:#16181b;border-radius:8px;padding:8px 10px}
-.acct{margin:0;font-size:15px;font-weight:700}.acct a,.mem .msignq a,.mem .mwsign a{color:inherit}
+.acct{margin:0;font-size:15px;font-weight:700}.acct[hidden]{display:none!important}.acct a,.mem .msignq a,.mem .mwsign a,.mem .mfine a{color:inherit}
+.acct{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}.acct a{display:inline-flex;align-items:center;min-height:40px}.acct .acup{border:2px solid #16181b;background:var(--y);color:#16181b;border-radius:10px;padding:0 14px;text-decoration:none}
+#memsign .mfine,#memacct .mfine{margin-top:12px}
+.mem .aclist{margin:0 0 14px;padding:0;list-style:none}.mem .aclist li{border-top:1.5px solid var(--line);padding:10px 0;overflow-wrap:anywhere}.mem .aclist b{display:block}
 .mem .mfield{width:100%;min-height:44px;border:2px solid var(--ink);border-radius:10px;padding:0 12px;font-size:16px;background:var(--bg);color:var(--ink);margin-bottom:12px}
 .chatin button{width:50px;border-radius:10px;border:2px solid #16181b;background:var(--y);color:#16181b;font-size:26px;font-weight:900;cursor:pointer}
 .chatfine{margin:0;padding:0 12px 10px;font-size:12px;color:var(--mut)}
@@ -375,14 +378,14 @@ button.req{font:800 16px Archivo,system-ui,sans-serif;cursor:pointer}button.req:
     <p>You’ve used your 2 free guides for this month. They reset on the 1st. Members get the whole knowledge base: every repair guide, step drawing and checklist, plus Fix-it Faisal on monthly and yearly plans.</p>
     <div class="mfix" id="memfix" hidden><b>Just need this one fixed?</b><span id="memfixname"></span><button class="mbtn y" type="button" id="memfixbtn">Fix this one thing for $3.99</button><small>7 days of full access to this guide. No subscription.</small></div>
     <div class="ma"><button class="mbtn" type="button" id="memplansbtn">See all plans</button></div>
-    <p class="mfine msignq" hidden>Already a member? <a href="#" data-signin>Sign in</a></p>
+    <p class="mfine msignq" hidden>Already a member? <a href="#" data-signin>Sign in</a> · New here? <a href="#" data-signup>Create an account</a></p>
     <p class="mfine mback"><a href="/" class="mhome" hidden>Back to home</a></p>
   </div>
   <div class="mb" id="memwelcome" hidden>
     <button class="mx" type="button" data-memclose aria-label="Close">×</button>
     <h2>Thanks for joining!</h2>
     <p>Your payment went through. Stripe emails your receipt, and you can manage or cancel your plan from the link in that email.</p>
-    <p class="mwsign" hidden>To use your membership on your other devices, <a href="#" data-signin>sign in</a> with the email you used at checkout.</p>
+    <p class="mwsign" hidden>To use your membership on your other devices, <a href="#" data-signup>create a free account</a> with the email you used at checkout. Already have one? <a href="#" data-signin>Sign in</a>.</p>
     <div class="ma"><button class="mbtn y" type="button" data-memclose>Back to the guides</button></div>
   </div>
   <div class="mb" id="memplans" hidden>
@@ -404,12 +407,23 @@ button.req{font:800 16px Archivo,system-ui,sans-serif;cursor:pointer}button.req:
   </div>
   <div class="mb" id="memsign" hidden>
     <button class="mx" type="button" data-memclose aria-label="Close">×</button>
-    <h2>Sign in</h2>
-    <p>Use the email you paid with, and your membership works on every device. We’ll email you a sign-in link and a 6-digit code. No password needed.</p>
-    <form id="signform" novalidate><label class="pick" for="signemail">Email</label><input class="mfield" id="signemail" type="email" autocomplete="email" required><div class="ma"><button class="mbtn y" type="submit">Email me a sign-in link</button></div></form>
-    <form id="codeform" hidden novalidate><p id="signsent"></p><label class="pick" for="signcode">Or type the 6-digit code from the email</label><input class="mfield" id="signcode" inputmode="numeric" autocomplete="one-time-code" maxlength="10"><div class="ma"><button class="mbtn y" type="submit">Sign in</button><button class="mbtn" type="button" id="signagain">Use another email</button></div></form>
+    <h2 id="signh">Create your account</h2>
+    <p id="signsub"></p>
+    <form id="signform" novalidate><div id="signnamew"><label class="pick" for="signname">Name (optional)</label><input class="mfield" id="signname" type="text" autocomplete="name" maxlength="60"></div><label class="pick" for="signemail">Email</label><input class="mfield" id="signemail" type="email" autocomplete="email" maxlength="254" required><div class="ma"><button class="mbtn y" type="submit" id="signgo">Create account</button></div>
+      <p class="mfine" id="signlegal">By creating an account you agree to our <a href="/terms/" target="_blank" rel="noopener">Terms</a> and <a href="/privacy/" target="_blank" rel="noopener">Privacy policy</a>.</p></form>
+    <form id="codeform" hidden novalidate><p id="signsent"></p><label class="pick" for="signcode">Or type the 6-digit code from the email</label><input class="mfield" id="signcode" inputmode="numeric" autocomplete="one-time-code" maxlength="10"><div class="ma"><button class="mbtn y" type="submit" id="codego">Sign in</button><button class="mbtn" type="button" id="signagain">Use another email</button></div></form>
     <p class="mfine" id="signmsg" role="status"></p>
+    <p class="mfine" id="signswap"></p>
     <p class="mfine mback"><a href="#" id="signback">Back</a></p>
+  </div>
+  <div class="mb" id="memacct" hidden>
+    <button class="mx" type="button" data-memclose aria-label="Close">×</button>
+    <h2 id="accth" tabindex="-1">Your account</h2>
+    <p id="acctsub"></p>
+    <ul class="aclist" id="acctlist"></ul>
+    <div class="ma"><button class="mbtn y" type="button" id="acctplans">See plans</button><button class="mbtn" type="button" data-signout>Sign out</button></div>
+    <p class="mfine">Want your account deleted? Email <a href="mailto:fixitbenchchi@gmail.com?subject=Delete%20my%20account">fixitbenchchi@gmail.com</a> from the address you signed up with.</p>
+    <p class="mfine mback"><a href="/" class="mhome" hidden>Back to home</a></p>
   </div>
 </dialog>
 <footer><p>Guides are general information, not professional advice. Work safely and follow your local codes. <a href="/disclaimer/" id="discl">Safety and liability disclaimer</a> · <a href="/privacy/" id="privl">Privacy</a> · <a href="/terms/" id="terml">Terms</a><span id="allgw"> · <a href="/guides/" id="allg">Browse all guides</a></span></p></footer>
@@ -2391,21 +2405,24 @@ const partnerurl=PATHS?'/become-a-pro/':'#become-pro';
 // Stripe Payment Links for the membership plans. Paste each link from the Stripe dashboard (https://buy.stripe.com/...).
 // While a link is empty, its Choose button shows a "memberships aren't open yet" note instead.
 const PAY_LINKS={week:'',month:'',year:''};
-// Supabase project for sign-in, cross-device memberships and Faisal's photo check.
-// Leave both empty to keep those features hidden. The anon (publishable) key is meant to be public.
+// Supabase project for accounts (sign-up, sign-in) and cross-device memberships.
+// Leave both empty to keep accounts hidden. The anon (publishable) key is meant to be public.
 const SUPA_URL='',SUPA_KEY='';
-const AUTH_ON=!!(SUPA_URL&&SUPA_KEY);
+// Accounts can't work inside the claude.ai copy of this page, so they stay hidden there.
+const AUTH_ON=!!(SUPA_URL&&SUPA_KEY)&&!/(^|\.)(claude\.ai|claudeusercontent\.com)$/.test(location.hostname||'');
+// Faisal's photo checks. Turn on only after the "diagnose" server function is deployed.
+const PHOTO_ON=AUTH_ON&&false;
 const FORM_KEY='54e03cfe-575e-45d6-a857-7febef03e3bf'; // Web3Forms access key: applications are emailed to the address it was created with
 const plural=t=>t==='handyman'?'handymen':t+'s';
 const TRADES=['plumber','electrician','handyman','painter','HVAC technician','carpenter','drywall contractor','flooring installer','appliance repair technician','general contractor'];
 const TRADE={faucet:'plumber',sinkfaucet:'plumber',shower:'plumber',drain:'plumber',toilet:'plumber',toiletseat:'plumber',caulk:'plumber',vanity:'plumber',breaker:'electrician',switch:'electrician',smoke:'electrician',paint:'painter',filter:'HVAC technician',drywall:'drywall contractor',cabinet:'carpenter',measure:'general contractor',disposal:'plumber',toiletclog:'plumber',tubdrain:'plumber',waxring:'plumber',supplyline:'plumber',kitchendrain:'plumber',waterheater:'plumber',outlet:'electrician',lightfixture:'electrician',dimmer:'electrician',fanwobble:'electrician',codetector:'electrician',nailpop:'drywall contractor',baseboard:'carpenter',squeakyfloor:'carpenter',lvp:'flooring installer',wallpaper:'painter',dishwasher:'appliance repair technician',fillvalve:'plumber',toilethandle:'plumber',aerator:'plumber',ptrap:'plumber',popup:'plumber',spigot:'plumber',frozenpipe:'plumber',sumppump:'plumber',thermostat:'HVAC technician',doorbell:'electrician',undercab:'electrician',bathfan:'electrician',touchup:'painter',floorscratch:'flooring installer',floortile:'flooring installer',fridgecoils:'appliance repair technician',fridgefilter:'appliance repair technician',washer:'appliance repair technician',rangehood:'appliance repair technician',smallholes:'drywall contractor',bigdrywall:'drywall contractor',drywalltape:'drywall contractor',cornerbead:'drywall contractor',plaster:'drywall contractor',texture:'drywall contractor',ceilingstain:'painter',loosetoilet:'plumber',tubspout:'plumber',showerdoor:'handyman',loosefaucet:'plumber',showerclean:'plumber',weakflush:'plumber',looseoutlet:'electrician',dishclean:'appliance repair technician',findstud:'handyman',mountheight:'handyman',windowmeasure:'handyman',flooringqty:'flooring installer',tileqty:'flooring installer',appliancefit:'appliance repair technician',furniturefit:'handyman',rugsize:'flooring installer',roughin:'plumber',shutoffmap:'plumber',painttrim:'painter',paintceiling:'painter',paintdoor:'painter',peelstick:'painter',peelingpaint:'painter',quarterround:'carpenter',transition:'flooring installer',carpetpatch:'flooring installer',vinyltile:'flooring installer',laminategap:'flooring installer',floatshelf:'handyman',gallery:'handyman',pegboard:'handyman',bikehook:'handyman',furnitureanchor:'handyman'};
 const CONTACT_EMAIL='fixitbenchchi@gmail.com'; // public contact address for privacy and terms questions
 const contactHTML=()=>CONTACT_EMAIL?`email us at <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>`:'contact us at the email address we’ll post on this page soon';
-const UPDATED='December 18, 2026';
+const UPDATED='December 23, 2026';
 function privacyHTML(){
   return `<a class="back" href="${PATHS?'/':'#'}">‹ Back to search</a><article class="doc"><h1>Privacy policy</h1><p class="lead">Last updated ${UPDATED}. This explains what information Fix-It Bench collects and how we use it.</p>
   <h2>The short version</h2><p>You can read your free guides without an account and without telling us who you are. We only receive personal details if you choose to sign in, buy a membership, send a photo to Fix-it Faisal or send us a form, and we don’t sell them.</p>
-  <h2>Information saved only in your browser</h2><p>Which guides you’ve opened (so we know when to show the membership offer), your guide progress, ticked-off tools, room measurements, the membership plan you pick and the ZIP code you enter on “Find a pro near you” are saved in your browser’s local storage so they’re there next time. They stay on your device and are not sent to us. Clearing your browser data removes them. What you type into the Fix-it Faisal chat is answered inside your browser from our guides and is not sent to us; the conversation is kept only until you close the tab.</p><h2>Sign-in and photos</h2><p>If you sign in, we keep your email address and the membership you bought with that email, so your plan works on every device. Sign-in and this account record are handled by Supabase, our database provider, which emails you the sign-in link. You can sign out at any time, and you can ask us to delete your account.</p><p>If you send Fix-it Faisal a photo, the photo and any note you add are sent to Anthropic, the AI provider that looks at the photo, so it can describe the problem and suggest a guide. We don’t save the photo; we only record that a photo check happened, to apply the daily limit. Anthropic handles the photo under its own commercial terms and doesn’t use it to train its models. Avoid sending photos that show people, documents or anything private.</p>
+  <h2>Information saved only in your browser</h2><p>Which guides you’ve opened (so we know when to show the membership offer), your guide progress, ticked-off tools, room measurements, the membership plan you pick and the ZIP code you enter on “Find a pro near you” are saved in your browser’s local storage so they’re there next time. They stay on your device and are not sent to us. Clearing your browser data removes them. What you type into the Fix-it Faisal chat is answered inside your browser from our guides and is not sent to us; the conversation is kept only until you close the tab.</p><h2>Accounts and photos</h2><p>If you create an account, we keep your email address, your name if you give it, and the membership you bought with that email, so your plan works on every device. Accounts are handled by Supabase, our database provider, and we email you a link to sign in. You can sign out at any time, and you can ask us to delete your account by emailing us.</p><p>If you send Fix-it Faisal a photo, the photo and any note you add are sent to Anthropic, the AI provider that looks at the photo, so it can describe the problem and suggest a guide. We don’t save the photo; we only record that a photo check happened, to apply the daily limit. Anthropic handles the photo under its own commercial terms and doesn’t use it to train its models. Avoid sending photos that show people, documents or anything private.</p>
   <h2>Information you send us</h2><p>If you buy a membership, payment is handled by Stripe on its own checkout page. Stripe receives your card details and email under its own privacy policy; we never see your full card number. If you ask for a quote on a guide, the form sends us your name, phone number, email, ZIP code, the job and any details you add. With your permission, we share it with a pro in our network who serves your area, so they can contact you about the job by phone, text or email. That pro handles your information under their own policies.</p><p>If you apply to join our pro network, the form sends us your name, phone number, email, type of business and your answer about licensing. It is delivered to our inbox by Web3Forms, a form-delivery service. We use it to review your application and contact you about the network.</p><p>If you ask us to add a guide, we receive only the words you searched for or typed, delivered the same way by Web3Forms. Please don’t include personal details in a request.</p>
   <h2>Information collected automatically</h2><p>Like most websites, our hosting and network providers (Render and Cloudflare) process technical data such as your IP address, browser type and the pages requested, to deliver the site and protect it from abuse. Our pages load the Archivo font from Google Fonts, so Google receives your IP address when the font loads. We use Cloudflare Web Analytics to count visits and see which pages are used. It doesn’t use cookies or track you across other websites.</p>
   <h2>Affiliate and outside links</h2><p>Some links to stores may be affiliate links, which means we may earn a commission if you buy something. When you click one, the store may use cookies to record that you came from Fix-It Bench. Their own privacy policies apply once you’re on their site.</p>
@@ -2628,7 +2645,7 @@ function memPick(id){
 }
 function memShowPlans(){
   const d=$('#mem');if(!d||!d.showModal)return;
-  $('#memask').hidden=true;$('#memwelcome').hidden=true;$('#memthanks').hidden=true;$('#memsign').hidden=true;$('#memplans').hidden=false;
+  $('#memask').hidden=true;$('#memwelcome').hidden=true;$('#memthanks').hidden=true;$('#memsign').hidden=true;$('#memacct').hidden=true;$('#memplans').hidden=false;
   memPick(view==='guide'&&cur?cur.id:'');
   if(!d.open)d.showModal();d.querySelector('[data-plan="month"]').focus();
 }
@@ -2644,7 +2661,7 @@ function memBuy(plan,gid){
 function memOpen(g){
   const d=$('#mem');if(!d||!d.showModal)return;
   const fx=$('#memfix');fx.hidden=!g;if(g)$('#memfixname').textContent=howTo(g.name);
-  d.querySelector('.msignq').hidden=!AUTH_ON||!!store.auth;$('#memsign').hidden=true;
+  d.querySelector('.msignq').hidden=!AUTH_ON||!!store.auth;$('#memsign').hidden=true;$('#memacct').hidden=true;
   $('#memask').hidden=false;$('#memplans').hidden=true;$('#memwelcome').hidden=true;$('#memthanks').hidden=true;
   memPick(g?g.id:'');
   if(!d.open)d.showModal();
@@ -2677,8 +2694,8 @@ function memOpen(g){
   }
 })();
 function srvHas(f){const s=store.srv;return !!(s&&s.list&&s.list.some(m=>Date.parse(m.expires_at)>Date.now()&&f(m)))}
-function jwtEmail(t){try{return (JSON.parse(atob(t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/'))).email||'').toLowerCase()}catch(e){return ''}}
-function authSet(j){store.auth={at:j.access_token,rt:j.refresh_token,exp:Date.now()+(+j.expires_in||3600)*1000,email:jwtEmail(j.access_token)};save();authUI()}
+function jwtUser(t){try{const b=atob(t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')),u=JSON.parse(new TextDecoder().decode(Uint8Array.from(b,c=>c.charCodeAt(0))));return {email:String(u.email||'').toLowerCase(),name:String((u.user_metadata||{}).name||'').slice(0,60)}}catch(e){return {email:'',name:''}}}
+function authSet(j){store.auth={at:j.access_token,rt:j.refresh_token,exp:Date.now()+(+j.expires_in||3600)*1000,...jwtUser(j.access_token)};save();authUI()}
 function authOut(){delete store.auth;delete store.srv;save();authUI();memRecheck()}
 async function supa(path,opt){opt=opt||{};const h=Object.assign({apikey:SUPA_KEY,'Content-Type':'application/json'},opt.headers||{});
   const r=await fetch(SUPA_URL+path,Object.assign({},opt,{headers:h}));let j={};try{j=await r.json()}catch(e){}return {ok:r.ok,status:r.status,j}}
@@ -2697,22 +2714,48 @@ async function memSync(){
 function memRecheck(){if(view!=='guide'||!cur)return;const on=!hasAccess(cur.id);if(on!==$('#main').classList.contains('locked'))memLock(on,cur)}
 function authUI(){
   const a=$('#acct');if(!a)return;a.hidden=!AUTH_ON;
-  a.innerHTML=store.auth?`<span>${esc(store.auth.email)}</span> · <a href="#" data-signout>Sign out</a>`:'<a href="#" data-signin>Sign in</a>';
-  const c=$('#chatcam');if(c)c.hidden=!AUTH_ON;
-  if(AUTH_ON)document.querySelectorAll('.faisli').forEach(l=>l.textContent='Fix-it Faisal answers your questions and checks photos of the problem');
-  if(AUTH_ON)$('#chatfine').textContent='Answers come from Fix-It Bench guides. Photos you send are checked by AI and not stored.';
+  a.innerHTML=store.auth?'<a href="#" data-account>My account</a><a href="#" data-signout>Sign out</a>':'<a href="#" data-signin>Sign in</a><a href="#" class="acup" data-signup>Create account</a>';
+  const c=$('#chatcam');if(c)c.hidden=!PHOTO_ON;
+  if(PHOTO_ON)document.querySelectorAll('.faisli').forEach(l=>l.textContent='Fix-it Faisal answers your questions and checks photos of the problem');
+  if(PHOTO_ON)$('#chatfine').textContent='Answers come from Fix-It Bench guides. Photos you send are checked by AI and not stored.';
 }
-function signOpen(){
-  const d=$('#mem');if(!d||!d.showModal)return;
-  ['#memask','#memplans','#memwelcome','#memthanks'].forEach(x=>$(x).hidden=true);
-  $('#memsign').hidden=false;$('#signform').hidden=false;$('#codeform').hidden=true;$('#signmsg').textContent='';
-  if(!d.open)d.showModal();$('#signemail').focus();
+let signMode='in';
+function memPanel(id){
+  const d=$('#mem');if(!d||!d.showModal)return null;
+  ['#memask','#memplans','#memwelcome','#memthanks','#memsign','#memacct'].forEach(x=>$(x).hidden=x!==id);
+  if(!d.open)d.showModal();return d;
 }
-function signDone(){
+function signSet(mode){
+  signMode=mode;const up=mode==='up';
+  $('#signh').textContent=up?'Create your account':'Sign in';
+  $('#signsub').textContent=up?'It’s free, and there’s no password to remember. Buy a plan with the same email and it works on every device you sign in on.':'We’ll email you a sign-in link and a 6-digit code. No password needed.';
+  $('#signnamew').hidden=!up;$('#signlegal').hidden=!up;
+  $('#signgo').textContent=up?'Create account':'Email me a sign-in link';$('#codego').textContent=up?'Finish sign-up':'Sign in';
+  $('#signswap').innerHTML=up?'Already have an account? <a href="#" data-signin>Sign in</a>':'New here? <a href="#" data-signup>Create an account</a>';
+}
+function signOpen(mode){
+  if(!memPanel('#memsign'))return;
+  signSet(mode||'in');$('#signform').hidden=false;$('#codeform').hidden=true;$('#signcode').value='';$('#signmsg').textContent='';
+  $(signMode==='up'?'#signname':'#signemail').focus();
+}
+const PLAN_NAMES={week:'One guide for a week',month:'All guides, monthly',year:'All guides, yearly'};
+function acctDraw(sub){
+  const a=store.auth;if(!a)return;
+  $('#accth').textContent=a.name?'Hi, '+a.name:'Your account';
+  if(sub!==undefined)$('#acctsub').textContent=sub;
+  const now=Date.now(),ms=((store.srv&&store.srv.list)||[]).filter(m=>Date.parse(m.expires_at)>now);
+  const plans=ms.map(m=>{const g=m.guide&&G.find(x=>x.id===m.guide);return `<li><b>${esc(PLAN_NAMES[m.plan]||'Membership')}</b>${g?esc(g.name)+' · ':''}Active until ${new Date(m.expires_at).toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})}</li>`});
+  $('#acctlist').innerHTML=`<li><b>Email</b>${esc(a.email)}</li>`+(plans.join('')||(isMember()?'<li><b>Plan</b>Active in this browser</li>':'<li><b>Plan</b>Free: 2 guides a month</li>'));
+  $('#acctplans').hidden=isMember();
+}
+function acctOpen(sub){if(!store.auth||!memPanel('#memacct'))return;acctDraw(sub||'');$('#accth').focus();memSync().then(()=>store.auth?acctDraw():signOpen('in'))}
+function signDone(isNew){
   const d=$('#mem');$('#signmsg').textContent='You’re signed in. Checking your membership…';
   memSync().then(()=>{
-    if(d.dataset.lock){$('#signmsg').textContent='You’re signed in, but we couldn’t find a membership for '+store.auth.email+'.';return}
-    if(d.open)d.close();
+    if(!store.auth){signOpen('in');return}
+    if(d.dataset.lock)acctOpen(isNew?'Your account is ready. Pick a plan to open this guide.':'You’re signed in, but we couldn’t find a plan for this email that opens this guide.');
+    else if(isNew)acctOpen('Your account is ready.');
+    else if(d.open)d.close();
   });
 }
 // A sign-in link from the email lands here with the session (or an error) in the address hash.
@@ -2720,23 +2763,31 @@ function authHash(){
   const h=location.hash||'';if(!/(access_token|error_description)=/.test(h))return;
   const p={};h.slice(1).split('&').forEach(kv=>{const i=kv.indexOf('=');if(i>0)p[kv.slice(0,i)]=decodeURIComponent(kv.slice(i+1).replace(/\+/g,' '))});
   try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}
-  if(p.access_token){authSet(p);memSync()}
-  else{signOpen();$('#signmsg').textContent=/expired|invalid/i.test(p.error_description||'')?'That sign-in link has expired. Ask for a new one below.':'Sign-in didn’t work. Please try again.'}
+  if(p.access_token){authSet(p);if(store.auth.email&&p.type==='signup')acctOpen('Your account is ready.');else memSync()}
+  else{signOpen('in');$('#signmsg').textContent=/expired|invalid/i.test(p.error_description||'')?'That sign-in link has expired. Ask for a new one below.':'Sign-in didn’t work. Please try again.'}
 }
 if(AUTH_ON){
   authUI();
   document.addEventListener('click',e=>{
-    if(e.target.closest('[data-signin]')){e.preventDefault();CH.open&&chatClose();signOpen();return}
-    if(e.target.closest('[data-signout]')){e.preventDefault();authOut()}
+    if(e.target.closest('[data-signin]')){e.preventDefault();CH.open&&chatClose();signOpen('in');return}
+    if(e.target.closest('[data-signup]')){e.preventDefault();CH.open&&chatClose();signOpen('up');return}
+    if(e.target.closest('[data-account]')){e.preventDefault();acctOpen();return}
+    if(e.target.closest('[data-signout]')){
+      e.preventDefault();const t=store.auth&&store.auth.at,d=$('#mem');
+      if(t)supa('/auth/v1/logout?scope=local',{method:'POST',headers:{Authorization:'Bearer '+t}}).catch(()=>{});
+      authOut();if(!$('#memacct').hidden&&d.open){if(d.dataset.lock)memOpen(cur);else d.close()}
+    }
   });
   $('#signback').addEventListener('click',e=>{e.preventDefault();const d=$('#mem');if(d.dataset.lock)memOpen(cur);else d.close()});
+  $('#acctplans').addEventListener('click',memShowPlans);
   $('#signagain').addEventListener('click',()=>{$('#codeform').hidden=true;$('#signform').hidden=false;$('#signmsg').textContent='';$('#signemail').focus()});
   $('#signform').addEventListener('submit',async e=>{
-    e.preventDefault();const em=$('#signemail').value.trim().toLowerCase(),msg=$('#signmsg'),b=e.target.querySelector('button');
+    e.preventDefault();const em=$('#signemail').value.trim().toLowerCase(),msg=$('#signmsg'),b=$('#signgo'),up=signMode==='up',nm=$('#signname').value.trim().slice(0,60);
     if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){msg.textContent='Please enter your email address.';$('#signemail').focus();return}
     b.disabled=true;msg.textContent='Sending…';
-    try{const r=await supa('/auth/v1/otp?redirect_to='+encodeURIComponent(location.origin+(PATHS?'/':location.pathname)),{method:'POST',body:JSON.stringify({email:em,create_user:true})});
-      if(r.ok){store.signEmail=em;save();$('#signform').hidden=true;$('#codeform').hidden=false;$('#signsent').textContent='Check '+em+' for a sign-in link.';msg.textContent='';$('#signcode').focus()}
+    try{const r=await supa('/auth/v1/otp?redirect_to='+encodeURIComponent(location.origin+(PATHS?'/':location.pathname)),{method:'POST',body:JSON.stringify(up?{email:em,create_user:true,data:nm?{name:nm}:{}}:{email:em,create_user:false})});
+      if(r.ok){store.signEmail=em;save();$('#signform').hidden=true;$('#codeform').hidden=false;$('#signsent').textContent=up?'Almost done! We emailed '+em+'. Open the link in that email to finish.':'Check '+em+' for a sign-in link.';msg.textContent='';$('#signcode').focus()}
+      else if(!up&&(r.j.error_code==='otp_disabled'||r.j.code==='otp_disabled'||/signups not allowed/i.test(r.j.msg||r.j.message||''))){signSet('up');msg.textContent='There’s no account for '+em+' yet. Create one here with the same email.';$('#signname').focus()}
       else msg.textContent=r.status===429?'Too many tries. Wait a minute, then try again.':'We couldn’t send the email. Check the address and try again.';
     }catch(err){msg.textContent='We couldn’t reach the sign-in service. Check your connection.'}
     b.disabled=false;
@@ -2746,7 +2797,7 @@ if(AUTH_ON){
     if(code.length<6){msg.textContent='Enter the 6-digit code from the email.';return}
     b.disabled=true;msg.textContent='Checking…';
     try{const r=await supa('/auth/v1/verify',{method:'POST',body:JSON.stringify({type:'email',email:store.signEmail,token:code})});
-      if(r.ok&&r.j.access_token){authSet(r.j);signDone()}else msg.textContent='That code didn’t work. It may have expired; ask for a new one.';
+      if(r.ok&&r.j.access_token){authSet(r.j);signDone(signMode==='up')}else msg.textContent='That code didn’t work. It may have expired; ask for a new one.';
     }catch(err){msg.textContent='We couldn’t reach the sign-in service. Check your connection.'}
     b.disabled=false;
   });
@@ -2829,7 +2880,7 @@ function chMiss(raw){
   return `<p>I’m sorry, we don’t have that yet! Please let us know to add this in the future.</p>${reqBtn(raw)}`+chChips(EX.all.slice(0,3));
 }
 
-function chWelcome(){return `<p>Hi! I’m Fix-it Faisal, the Fix-It Bench repair helper. Tell me what’s wrong, or ask about a job: tools, time, cost, steps or when to call a pro. I’ll answer from our ${G.length} guides and point you to the right one.${AUTH_ON?' You can also send me a photo of the problem with the camera button.':''}</p>`+chChips([...EX.all.slice(0,3),...CH_TOPICS])}
+function chWelcome(){return `<p>Hi! I’m Fix-it Faisal, the Fix-It Bench repair helper. Tell me what’s wrong, or ask about a job: tools, time, cost, steps or when to call a pro. I’ll answer from our ${G.length} guides and point you to the right one.${PHOTO_ON?' You can also send me a photo of the problem with the camera button.':''}</p>`+chChips([...EX.all.slice(0,3),...CH_TOPICS])}
 function chAnswer(raw){
   const q=raw.toLowerCase().replace(/[’']/g,'').trim(),nw=q.split(/[^a-z0-9]+/).filter(Boolean);
   const em=CH_EMERG.find(([re])=>re.test(q));let out=em?`<p class="cwarn"><b>Safety first:</b> ${esc(em[1])}</p>`:'';

@@ -189,18 +189,16 @@ PLAN = ('<rect class="w" x="40" y="24" width="240" height="180"/><path class="k"
 
 def card_html(title, sub, art):
     return f'''<!DOCTYPE html><html><head><meta charset="utf-8">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,500..700&display=swap" rel="stylesheet">
 <style>{css_root}
-html,body{{margin:0;width:1200px;height:630px;overflow:hidden;background:var(--bg);color:var(--ink);font-family:Archivo,system-ui,sans-serif}}
-.band{{height:110px;background:var(--y);display:flex;align-items:center;padding:0 56px;position:relative;
- background-image:repeating-linear-gradient(90deg,#16181b 0 3px,transparent 3px 40px),repeating-linear-gradient(90deg,#16181b 0 2px,transparent 2px 10px);
- background-size:100% 22px,100% 11px;background-repeat:no-repeat;background-position:0 0,0 0}}
-.logo{{font-size:46px;font-weight:900;font-stretch:125%;letter-spacing:-.02em;color:#16181b;margin-top:22px}}
+html,body{{margin:0;width:1200px;height:630px;overflow:hidden;background:var(--bg);color:var(--ink);font-family:var(--sans)}}
+.band{{height:110px;display:flex;align-items:center;justify-content:center;border-bottom:2px solid var(--ink);box-sizing:border-box}}
+.logo{{font:600 46px var(--serif);letter-spacing:-.01em}}
 .body{{display:flex;gap:44px;padding:40px 56px;height:520px;box-sizing:border-box;align-items:center}}
-.fig{{flex:0 0 520px;height:370px;background:var(--panel);border-radius:22px;overflow:hidden}}
+.fig{{flex:0 0 520px;height:370px;background:var(--panel);border-radius:4px;overflow:hidden}}
 .fig svg{{width:100%;height:100%}}
 .txt{{flex:1}}
-h1{{margin:0;font-size:58px;line-height:1.02;font-weight:850;font-stretch:112%;letter-spacing:-.02em}}
+h1{{margin:0;font:600 58px/1.06 var(--serif);letter-spacing:-.01em}}
 p{{margin:22px 0 0;font-size:26px;color:var(--mut);font-weight:600}}
 {css_svg}
 </style></head><body><div class="band"><div class="logo">Fix-It Bench</div></div>

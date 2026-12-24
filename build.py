@@ -208,7 +208,7 @@ p{{margin:22px 0 0;font-size:26px;color:var(--mut);font-weight:600}}
 cards = {'site': card_html('Step-by-step home repair guides', 'Describe what’s wrong and get the right guide.',
                            byid['faucet']['art'])}
 for g in data['guides']:
-    cards[g['id']] = card_html(how(g['name']), f"Step-by-step guide · {g['time']} · {g['lvl']}", g['art'] or PLAN)
+    cards[g['id']] = card_html(how(g['name']), ' · '.join(x for x in ['Step-by-step guide', g['time'], g['lvl']] if x), g['art'] or PLAN)
 
 prev_dir = os.path.join(HERE, 'previews')
 os.makedirs(prev_dir, exist_ok=True)

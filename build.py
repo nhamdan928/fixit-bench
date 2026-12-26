@@ -6,7 +6,7 @@ index.html is the only file to edit. After changing it, run:
     python3 build.py
 
 This writes guides/<id>/index.html for every guide, guides/index.html (a list
-of all guides), disclaimer/, find-a-pro/, become-a-pro/, sitemap.xml and robots.txt. Commit them along with index.html.
+of all guides), disclaimer/, find-a-pro/, become-a-pro/, glossary/ (its photos folder is kept), sitemap.xml and robots.txt. Commit them along with index.html.
 
 The guide text is rendered by the app's own JavaScript (run through macOS's
 built-in JavaScript engine via osascript), so the pages always match the app.
@@ -43,7 +43,8 @@ __OUT = JSON.stringify({
   pros: prosHTML(null),
   partner: partnerHTML(),
   privacy: privacyHTML(),
-  terms: termsHTML()
+  terms: termsHTML(),
+  glossary: glossaryHTML(), gl: GL.map(e => ({id: e.id, n: e.n, d: e.d}))
 });
 }
 __OUT;'''
@@ -159,6 +160,18 @@ for slug, view, title, desc, body in [
     with open(os.path.join(d, 'index.html'), 'w', encoding='utf-8') as f:
         f.write(page(title, desc, f'{SITE}/{slug}/', f'data-view="{view}"', body))
     urls.append(f'{SITE}/{slug}/')
+
+# Glossary page. glossary/photos/ holds the pictures, so only the page itself is rewritten.
+d = os.path.join(HERE, 'glossary')
+os.makedirs(d, exist_ok=True)
+gl_ld = {'@context': 'https://schema.org', '@type': 'DefinedTermSet', 'name': 'Home repair glossary', 'url': f'{SITE}/glossary/',
+         'hasDefinedTerm': [{'@type': 'DefinedTerm', 'name': e['n'], 'description': e['d'], 'url': f"{SITE}/glossary/#t-{e['id']}"} for e in data['gl']]}
+with open(os.path.join(d, 'index.html'), 'w', encoding='utf-8') as f:
+    f.write(page('Home repair glossary: tools, parts and terms with photos | Fix-It Bench',
+                 'Plain-English meanings, with photos, for the tools, parts and words beginners meet in home repair, from circuit breaker to P-trap.',
+                 f'{SITE}/glossary/', 'data-view="glossary"', data['glossary'],
+                 '\n<script type="application/ld+json">' + json.dumps(gl_ld, ensure_ascii=False).replace('</', '<\\/') + '</script>'))
+urls.append(f'{SITE}/glossary/')
 
 # 4. Page not found: Render serves /404.html for any address that doesn't exist.
 POPULAR = ['toilet', 'faucet', 'drywall', 'breaker', 'toiletclog', 'smallholes', 'smoke', 'tvmount']

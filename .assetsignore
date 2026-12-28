@@ -1,0 +1,7 @@
+# Files Cloudflare must not serve
+.git
+.claude
+.assetsignore
+build.py
+wrangler.jsonc
+render.yaml

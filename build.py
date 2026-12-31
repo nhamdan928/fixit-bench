@@ -101,9 +101,11 @@ def page(title, desc, url, main_attrs, main_html, extra_head='', image='site'):
     return p
 
 out_dir = os.path.join(HERE, 'guides')
-if os.path.isdir(out_dir):
-    shutil.rmtree(out_dir)
-os.makedirs(out_dir)
+# Write over the pages in place. Deleting and recreating the folders makes iCloud's Desktop sync rename them ("toilet 2").
+os.makedirs(out_dir, exist_ok=True)
+for name in set(os.listdir(out_dir)) - {g['id'] for g in data['guides']} - {'index.html', 'catalog.json'}:
+    if os.path.isdir(os.path.join(out_dir, name)):  # a guide that no longer exists, or a sync copy
+        shutil.rmtree(os.path.join(out_dir, name))
 
 urls = [SITE + '/', SITE + '/guides/']
 for g in data['guides']:
@@ -123,7 +125,7 @@ for g in data['guides']:
         ld += '\n<script type="application/ld+json">' + json.dumps(faq, ensure_ascii=False).replace('</', '<\\/') + '</script>'
     title = f"{g['how']}: step-by-step guide | Fix-It Bench"
     d = os.path.join(out_dir, g['id'])
-    os.makedirs(d)
+    os.makedirs(d, exist_ok=True)
     with open(os.path.join(d, 'index.html'), 'w', encoding='utf-8') as f:
         f.write(page(title, g['sum'], url, f'data-guide="{g["id"]}"', g['html'], ld, g['id']))
     urls.append(url)
@@ -161,9 +163,7 @@ for slug, view, title, desc, body in [
     ('feedback', 'feedback', 'Send us feedback | Fix-It Bench',
      'Tell us what works, what doesn’t, or what you’d like to see on Fix-It Bench.', data['feedback'])]:
     d = os.path.join(HERE, slug)
-    if os.path.isdir(d):
-        shutil.rmtree(d)
-    os.makedirs(d)
+    os.makedirs(d, exist_ok=True)
     with open(os.path.join(d, 'index.html'), 'w', encoding='utf-8') as f:
         f.write(page(title, desc, f'{SITE}/{slug}/', f'data-view="{view}"', body))
     if slug != 'pricing' or data['paywall']:  # nothing links to pricing while the paywall is off

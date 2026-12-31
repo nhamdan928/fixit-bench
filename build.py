@@ -44,7 +44,7 @@ __OUT = JSON.stringify({
   partner: partnerHTML(),
   privacy: privacyHTML(),
   terms: termsHTML(),
-  pricing: pricingHTML(),
+  pricing: pricingHTML(), paywall: PAYWALL,
   feedback: feedbackHTML(),
   glossary: glossaryHTML(), gl: GL.map(e => ({id: e.id, n: e.n, d: e.d}))
 });
@@ -155,8 +155,9 @@ for slug, view, title, desc, body in [
      'What information Fix-It Bench collects, how it is used, and your choices.', data['privacy']),
     ('terms', 'terms', 'Terms of use | Fix-It Bench',
      'The terms for using Fix-It Bench, its guides and its pro network.', data['terms']),
-    ('pricing', 'pricing', 'Pricing and membership plans | Fix-It Bench',
-     'Read 2 repair guides free every month. Plans: $1 for one guide for a week, $4 a month or $30 a year for every guide.', data['pricing']),
+    ('pricing', 'pricing', ('Pricing and membership plans' if data['paywall'] else 'Pricing: free for everyone') + ' | Fix-It Bench',
+     'Read 2 repair guides free every month. Plans: $1 for one guide for a week, $4 a month or $30 a year for every guide.' if data['paywall'] else
+     'Fix-It Bench is free: every repair guide, step drawing and checklist, with no account needed.', data['pricing']),
     ('feedback', 'feedback', 'Send us feedback | Fix-It Bench',
      'Tell us what works, what doesn’t, or what you’d like to see on Fix-It Bench.', data['feedback'])]:
     d = os.path.join(HERE, slug)

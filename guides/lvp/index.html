@@ -483,7 +483,7 @@ button.req{font:600 16px var(--sans);cursor:pointer}button.req:disabled{opacity:
     <div class="logo"><a href="/" id="home">Fix-It Bench</a></div>
     <p>Step-by-step instructions for small jobs around the house. Tell it what’s wrong, gather the tools, tick off each step.</p>
   </div>
-  <div class="topnav"><a href="/pricing/" id="pricel">Pricing</a><a href="/feedback/" id="fbl">Feedback</a><p class="acct" id="acct" hidden></p></div>
+  <div class="topnav"><a href="/pricing/" id="pricel" hidden>Pricing</a><a href="/feedback/" id="fbl">Feedback</a><p class="acct" id="acct" hidden></p></div>
 </header>
 <div class="wrap">
   <main id="main" aria-live="polite" data-guide="lvp"><div class="long">
@@ -6169,9 +6169,10 @@ const gurl=id=>PATHS?'/guides/'+id+'/':'#'+id;
 const prourl=id=>PATHS?'/find-a-pro/?job='+id:'#pros-'+id;
 const partnerurl=PATHS?'/become-a-pro/':'#become-pro';
 // Where pro partner applications are emailed. Leave empty to show "Applications open soon" instead of the form.
-// The paywall switch. false: every guide and Fix-it Faisal are open to everyone, and no plans are shown.
-// true: brings back the 2 free guides a month, the membership pop-up and the plans on the pricing page. Run build.py after changing it.
+// The paywall switch. false: every guide and Fix-it Faisal are open to everyone, and no plans or Pricing link are shown.
+// true: brings back the 2 free guides a month, the membership pop-up, the Pricing link at the top and the plans on the pricing page. Run build.py after changing it.
 const PAYWALL=false;
+{const a=$('#pricel');if(a)a.hidden=!PAYWALL}
 // Stripe Payment Links for the membership plans. Paste each link from the Stripe dashboard (https://buy.stripe.com/...).
 // While a link is empty, its Choose button shows a "memberships aren't open yet" note instead.
 const PAY_LINKS={week:'',month:'',year:''};

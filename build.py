@@ -166,7 +166,8 @@ for slug, view, title, desc, body in [
     os.makedirs(d)
     with open(os.path.join(d, 'index.html'), 'w', encoding='utf-8') as f:
         f.write(page(title, desc, f'{SITE}/{slug}/', f'data-view="{view}"', body))
-    urls.append(f'{SITE}/{slug}/')
+    if slug != 'pricing' or data['paywall']:  # nothing links to pricing while the paywall is off
+        urls.append(f'{SITE}/{slug}/')
 
 # Glossary page. glossary/photos/ holds the pictures, so only the page itself is rewritten.
 d = os.path.join(HERE, 'glossary')

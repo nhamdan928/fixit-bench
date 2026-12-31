@@ -164,10 +164,13 @@ main{padding:26px max(4vw,16px) 60px}
 .tools label{display:flex;gap:10px;align-items:flex-start;padding:6px 0;cursor:pointer;line-height:1.35}
 .tools input{width:20px;height:20px;margin:1px 0 0;accent-color:var(--g);flex:none}
 .tools input:checked+span{text-decoration:line-through;color:var(--mut)}
-.tape{margin:4px 0 8px;display:flex;align-items:center;gap:14px}
-.blade{flex:1;height:6px;border-radius:3px;background:var(--line);position:relative;overflow:hidden}
-.blade i{position:absolute;inset:0 auto 0 0;background:var(--g);transition:width .5s cubic-bezier(.3,.7,.3,1)}
-.tape output{font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tape{position:sticky;top:0;z-index:5;margin:0 0 8px;padding:10px 0 12px;background:var(--bg);border-bottom:1px solid var(--line)}
+.tape p.tapen{max-width:none} .tape p.tapen{display:flex;justify-content:space-between;gap:14px;margin:0 0 7px;font-weight:600;font-variant-numeric:tabular-nums}
+.tapetop{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 14px;min-height:44px;margin:4px 0 0;color:var(--mut);font-size:16px}
+.step button,.steps a{scroll-margin-top:84px}
+@media print{.tape{position:static}}
+.blade{height:12px;border-radius:6px;background:var(--line);position:relative;overflow:hidden}
+.blade i{position:absolute;inset:0 auto 0 0;background:var(--g);border-radius:6px;transition:width .5s cubic-bezier(.3,.7,.3,1)}
 .reset{border:0;background:none;text-decoration:underline;color:var(--mut);cursor:pointer;min-height:44px;padding:0 4px}
 .gx{margin:0 0 22px}
 .gx h2{font-size:26px;font-weight:600;margin:34px 0 8px}
@@ -6315,8 +6318,10 @@ function openGuide(id){if(PATHS){location.href=gurl(id);return}go(id);try{histor
 function catsHTML(act){return [ALL,...CATS].map(c=>`<button class="cat" data-c="${c.id}" aria-current="${c.id===act}"><span class="ic">${c.svg}</span><span>${c.name}</span></button>`).join('')}
 
 function renderGuide(){
-  const g=cur,s=st(g.id);
-  $('#main').innerHTML=guideHTML(g,s);chatSync();tocMark();
+  const g=cur,s=st(g.id),o=$('.blade i'),was=o&&o.style.width,same=$('#main').dataset.g===g.id;
+  $('#main').innerHTML=guideHTML(g,s);$('#main').dataset.g=g.id;
+  const n=$('.blade i');if(n&&same&&was&&was!==n.style.width){const to=n.style.width;n.style.width=was;n.offsetWidth;n.style.width=to} // the page is redrawn on each tick, so slide the bar from where it was
+ chatSync();tocMark();
   if(g.id==='measure'){calc();planObs.disconnect();planObs.observe($('#plan'));requestAnimationFrame(drawPlan)}
 }
 let qdraft={},qsent={},qans={}; // qans: Yes/No answers for this page view only, so the question is asked fresh on every visit
@@ -6427,9 +6432,10 @@ function guideRaw(g,s){
   const pic=g.id==='measure'?`<div class="fig" id="plan"><svg aria-label="Floor plan of your room"></svg></div>`:`<div class="fig"><svg viewBox="0 0 320 228" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Drawing: ${esc(howTo(g.name))}">${ART[g.id]}</svg></div>`;
   const side=g.id==='measure'?calcHTML():toolsHTML(g,s);
   const cats=CATS.filter(c=>c.ids.includes(g.id)),cat=cats.find(c=>c.id===HOME_CAT[g.id])||cats[0],rel=cat?cat.ids.filter(i=>i!==g.id):[],also=cats.filter(c=>c!==cat);
-  const long=!!g.pre,steps=g.urgent?`<ol class="now">${g.steps.map(x=>`<li><p><b>${esc(x.t)}</b>${esc(x.d.slice(x.t.length))}</p></li>`).join('')}</ol>${g.steps.map(x=>(x.after||[]).map(b=>blockHTML(b,g,s)).join('')).join('')}`:`<div class="tape"><div class="blade" aria-hidden="true"><i style="width:${pct}%"></i></div><output>${done.size} of ${g.steps.length} steps</output>${done.size?'<button class="reset" id="rs">Start over</button>':''}</div>
+  const long=!!g.pre,steps=g.urgent?`<ol class="now">${g.steps.map(x=>`<li><p><b>${esc(x.t)}</b>${esc(x.d.slice(x.t.length))}</p></li>`).join('')}</ol>${g.steps.map(x=>(x.after||[]).map(b=>blockHTML(b,g,s)).join('')).join('')}`:`<div class="stepwrap"><div class="tapetop"><span>Tap a step’s number when you finish it.</span>${done.size?'<button class="reset" id="rs">Start over</button>':''}</div>
+  <div class="tape"><p class="tapen"><span>${next===-1?`All ${g.steps.length} steps done`:`${done.size} of ${g.steps.length} steps done`}</span><span aria-hidden="true">${pct}%</span></p><div class="blade" role="progressbar" aria-label="Steps done" aria-valuemin="0" aria-valuemax="${g.steps.length}" aria-valuenow="${done.size}" aria-valuetext="${done.size} of ${g.steps.length} steps done"><i style="width:${pct}%"></i></div></div>
   <ol class="steps">${g.steps.map((x,i)=>`${x.card?`<li class="cardh"><h3>${esc(x.card.h)}</h3><p>${esc(x.card.m)}</p>${[].concat(x.card.p||[]).map(p=>`<p>${rich(p)}</p>`).join('')}${x.card.fig?blockHTML(x.card.fig,g,s):''}</li>`:''}<li class="step${done.has(i)?' done':''}${i===next?' now':''}"><button data-i="${i}" aria-pressed="${done.has(i)}" aria-label="Mark step ${nos[i]} ${done.has(i)?'not done':'done'}">${done.has(i)?'✓':nos[i]}</button><div><h4>${esc(x.t)}</h4>${hazHTML(x)}<p>${esc(x.d)}</p>${x.tip?`<div class="note"><b>Tip:</b> ${esc(x.tip)}</div>`:''}${x.w?`<div class="note w"><b>Safety:</b> ${esc(x.w)}</div>`:''}${x.why?`<p class="sx"><b>Why:</b> ${esc(x.why)}</p>`:''}${x.ok?`<p class="sx"><b>Looks right when:</b> ${esc(x.ok)}</p>`:''}${stepPic(g,i)}</div></li>${x.check?`<li class="cardc"><b>Check before you go on:</b> ${esc(x.check)}</li>`:''}${x.after?`<li class="carda">${x.after.map(b=>blockHTML(b,g,s)).join('')}</li>`:''}`).join('')}</ol>
-  ${next===-1?'<p class="note"><b>All done.</b> Clean up, put the tools away, and enjoy the fix.</p>':''}`;
+  ${next===-1?'<p class="note"><b>All done.</b> Clean up, put the tools away, and enjoy the fix.</p>':''}</div>`;
   return `${long?'<div class="long">':''}
   <button class="back" data-back>‹ Back to search</button>
   <div class="top"><div><h1>${esc(howTo(g.name))}</h1><p>${esc(g.sum)}</p></div>

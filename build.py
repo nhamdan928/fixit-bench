@@ -6,7 +6,7 @@ index.html is the only file to edit. After changing it, run:
     python3 build.py
 
 This writes guides/<id>/index.html for every guide, guides/index.html (a list
-of all guides), disclaimer/, find-a-pro/, become-a-pro/, glossary/ (its photos folder is kept), sitemap.xml and robots.txt. Commit them along with index.html.
+of all guides), disclaimer/, find-a-pro/, become-a-pro/, pricing/, glossary/ (its photos folder is kept), sitemap.xml and robots.txt. Commit them along with index.html.
 
 The guide text is rendered by the app's own JavaScript (run through macOS's
 built-in JavaScript engine via osascript), so the pages always match the app.
@@ -44,6 +44,7 @@ __OUT = JSON.stringify({
   partner: partnerHTML(),
   privacy: privacyHTML(),
   terms: termsHTML(),
+  pricing: pricingHTML(),
   glossary: glossaryHTML(), gl: GL.map(e => ({id: e.id, n: e.n, d: e.d}))
 });
 }
@@ -152,7 +153,9 @@ for slug, view, title, desc, body in [
     ('privacy', 'privacy', 'Privacy policy | Fix-It Bench',
      'What information Fix-It Bench collects, how it is used, and your choices.', data['privacy']),
     ('terms', 'terms', 'Terms of use | Fix-It Bench',
-     'The terms for using Fix-It Bench, its guides and its pro network.', data['terms'])]:
+     'The terms for using Fix-It Bench, its guides and its pro network.', data['terms']),
+    ('pricing', 'pricing', 'Pricing and membership plans | Fix-It Bench',
+     'Read 2 repair guides free every month. Plans: $3.99 for one guide for a week, $5.99 a month or $49.99 a year for every guide.', data['pricing'])]:
     d = os.path.join(HERE, slug)
     if os.path.isdir(d):
         shutil.rmtree(d)

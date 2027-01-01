@@ -175,8 +175,8 @@ os.makedirs(d, exist_ok=True)
 gl_ld = {'@context': 'https://schema.org', '@type': 'DefinedTermSet', 'name': 'Home repair glossary', 'url': f'{SITE}/glossary/',
          'hasDefinedTerm': [{'@type': 'DefinedTerm', 'name': e['n'], 'description': e['d'], 'url': f"{SITE}/glossary/#t-{e['id']}"} for e in data['gl']]}
 with open(os.path.join(d, 'index.html'), 'w', encoding='utf-8') as f:
-    f.write(page('Home repair glossary: tools, parts and terms with photos | Fix-It Bench',
-                 'Plain-English meanings, with photos, for the tools, parts and words beginners meet in home repair, from circuit breaker to P-trap.',
+    f.write(page('Home repair glossary and basic skills for beginners | Fix-It Bench',
+                 'Simple how-tos for beginners, like drilling a hole or choosing a light bulb, plus plain-English meanings of home repair tools, parts and words.',
                  f'{SITE}/glossary/', 'data-view="glossary"', data['glossary'],
                  '\n<script type="application/ld+json">' + json.dumps(gl_ld, ensure_ascii=False).replace('</', '<\\/') + '</script>'))
 urls.append(f'{SITE}/glossary/')
